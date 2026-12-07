@@ -13,7 +13,8 @@
     "error_title": "Something went wrong",
     "cancel": "Cancel",
     "close": "Close",
-    "open_settings": "Open settings"
+    "open_settings": "Open settings",
+    "back": "Back"
   },
   "auth": {
     "title": "Sign in",
@@ -678,7 +679,13 @@
     "coming_soon_title": "Settings are coming soon",
     "coming_soon_body": "Language, privacy and account settings will appear here.",
     "privacy_title": "Privacy and consent",
-    "give_consent": "Agree"
+    "give_consent": "Agree",
+    "group": {
+      "account": "Account",
+      "preferences": "Preferences",
+      "privacy": "Privacy",
+      "danger": "Danger zone"
+    }
   },
   "meals": {
     "log": {
@@ -906,6 +913,88 @@
     "food_data": {
       "title": "Food data and household measures",
       "body": "Packaged-food values come from the label. Generic foods come from USDA FoodData Central (U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov), which is in the public domain. Katori sizes follow the ICMR-NIN Dietary Guidelines for Indians 2024 (Annexure I). Some cup-based conversions are derived from USDA cup weights and are marked approximate. Glass and other values are our own reference set, pending dietitian review. Where a value is not known, we leave it unknown and never guess. Indian dishes are calculated by SmartNutri from their ingredients and are pending dietitian review. Information, not medical advice."
+    },
+    "rule": {
+      "age_from": "From age {n}",
+      "beverage": "Beverages",
+      "food": "Food",
+      "drink": "Drink",
+      "grade": "Grade",
+      "max_points": "Maximum points",
+      "fat": "Fat",
+      "fat_g": "Fat (g)",
+      "sat_fat_g": "Saturated fat (g)",
+      "salt_g": "Salt (g)",
+      "sugars_g": "Sugars (g)",
+      "sugar_g": "Sugar (g)",
+      "contains": "Contains",
+      "possible": "May contain",
+      "exclude": "Not counted",
+      "terms": "Ingredient names",
+      "applies_to": "Applies to",
+      "avoid_sugars_g": "Avoid above, sugars (g)",
+      "avoid_salt_g": "Avoid above, salt (g)",
+      "caution_sugars_g": "Caution above, sugars (g)",
+      "caution_salt_g": "Caution above, salt (g)",
+      "caution_carbs_per_serving_g": "Caution above, carbohydrate per serving (g)",
+      "caution_energy_kcal": "Caution above, energy (kcal)",
+      "caution_nutriscore": "Caution at Nutri-Score grades",
+      "good_protein_g_per_100kcal": "Good protein, g per 100 kcal",
+      "cardio_high_in": "Also flagged when high in",
+      "avoid_pct_of_limit": "Avoid above, % of daily limit",
+      "caution_pct_of_limit": "Caution above, % of daily limit",
+      "free_sugar_daily_limit_g": "Daily free-sugar limit by age (g)",
+      "max_age": "Under age",
+      "child_max_age": "Child, under age",
+      "infant_max_age": "Infant, under age",
+      "child_status": "Status for children",
+      "infant_status": "Status for infants",
+      "sugar_free_max_g": "Sugar free, up to (g)",
+      "low_sugar_max_g": "Low sugar, up to (g)",
+      "low_fat_max_g": "Low fat, up to (g)",
+      "low_sodium_max_mg": "Low sodium, up to (mg)",
+      "source_of_protein_min_energy_pct": "Source of protein, at least % of energy",
+      "high_protein_min_energy_pct": "High protein, at least % of energy",
+      "protein_amount_shortfall_pct": "Protein claim shortfall allowed (%)",
+      "refined_sugar_terms": "Refined sugar names",
+      "unrefined_sugar_excludes": "Not counted as refined sugar",
+      "whey_terms": "Whey names",
+      "other_protein_terms": "Other protein names",
+      "protein_min_age": "Protein guide from age",
+      "suspect_min_protein_g": "Protein per 100 g that suggests a supplement",
+      "suspect_terms": "Supplement words",
+      "suspect_protein_words": "Protein words",
+      "suspect_whole_food_terms": "Whole-food words",
+      "suspect_whole_food_categories": "Whole-food categories",
+      "jain_exclusions": "Jain exclusions",
+      "animal_other": "Other animal products",
+      "dairy": "Dairy",
+      "added_sugar": "Added sugar",
+      "artificial_sweetener": "Artificial sweeteners",
+      "maida": "Maida (refined flour)",
+      "msg": "MSG",
+      "palm_oil": "Palm oil",
+      "adult": "Adult",
+      "infant": "Infant",
+      "child_salt_g_by_min_age": "Child salt limit by age (g)",
+      "child_sugar_g_by_min_age": "Child sugar limit by age (g)",
+      "near_pct": "Near the limit, %",
+      "energy": "Energy",
+      "protein": "Protein",
+      "carbs": "Carbohydrate",
+      "min": "Minimum",
+      "max": "Maximum",
+      "male": "Male",
+      "female": "Female",
+      "average": "Average",
+      "default": "Default",
+      "light": "Light activity",
+      "moderate": "Moderate activity",
+      "sedentary": "Mostly sitting",
+      "very": "Very active",
+      "minors": "Under 18",
+      "weeks": "Weeks",
+      "rounding": "Rounding"
     }
   },
   "report": {
@@ -1105,7 +1194,8 @@
       "price_scoop": "Price per scoop"
     },
     "guide_lean": "Daily protein guide: {target} g, based on {per_kg} g per kg of lean mass. Information, not medical advice.",
-    "guide_adjusted": "Daily protein guide: {target} g, based on {per_kg} g per kg of an adjusted weight. Information, not medical advice."
+    "guide_adjusted": "Daily protein guide: {target} g, based on {per_kg} g per kg of an adjusted weight. Information, not medical advice.",
+    "swaps_none_logged": "Log something today and we will suggest higher-protein options for it."
   },
   "goal": {
     "healthy_eating": "Eat healthier",
@@ -1309,7 +1399,9 @@
       "time_end": "End time"
     },
     "portion_line": "{quantity} {unit} · {grams} g",
-    "portion_line_ml": "{quantity} {unit} · {amount} ml"
+    "portion_line_ml": "{quantity} {unit} · {amount} ml",
+    "meal_menu": "Meal options",
+    "add_short": "+ Add"
   },
   "foods": {
     "blank_is_unknown": "Leave blank if you don't know. Blank is never counted as 0.",

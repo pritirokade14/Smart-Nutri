@@ -88,9 +88,11 @@ describe("HowWeScore", () => {
     // Live values from the engine config, rendered as sent.
     const highIn = screen.getByTestId("methodology-high_in");
     expect(within(highIn).getByText("22.5")).toBeTruthy();
-    expect(within(highIn).getAllByText("sugars_g").length).toBeGreaterThan(0);
+    expect(
+      within(highIn).getAllByText(en.methodology.rule.sugars_g).length,
+    ).toBeGreaterThan(0);
     const bp = screen.getByTestId("methodology-hypertension");
-    expect(within(bp).getByText("avoid_salt_g")).toBeTruthy();
+    expect(within(bp).getByText(en.methodology.rule.avoid_salt_g)).toBeTruthy();
     expect(within(bp).getByText("1.5")).toBeTruthy();
     expect(
       screen.getByText(
@@ -99,11 +101,15 @@ describe("HowWeScore", () => {
     ).toBeTruthy();
   });
 
-  it("lets long unbroken keys wrap instead of widening the page", () => {
+  it("shows labelled rows, never a raw snake_case key, and starts closed", () => {
     show(FIXTURE);
-    const codes = document.querySelectorAll("code");
-    expect(codes.length).toBeGreaterThan(0);
-    for (const c of codes) expect(c.className).toContain("break-all");
+    for (const d of document.querySelectorAll("details"))
+      expect(d.hasAttribute("open")).toBe(false);
+    const rows = screen.getAllByTestId("rule-row");
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(r.className).toContain("min-h-11");
+    for (const dt of document.querySelectorAll("dt"))
+      expect(dt.textContent).not.toMatch(/^[a-z0-9]+(_[a-z0-9]+)+$/);
   });
 
   it("labels Nutri-Score as calculated by SmartNutri, never as an FSSAI rating", () => {
@@ -126,7 +132,7 @@ describe("HowWeScore", () => {
     expect(screen.getByText(en.common.disclaimer)).toBeTruthy();
   });
 
-  it("lists sources, links each section to its sources, and flags unverified links", () => {
+  it("lists sources and links each section to its sources", () => {
     show(FIXTURE);
     const list = screen.getByTestId("sources");
     for (const src of FIXTURE.sources) {
@@ -139,10 +145,10 @@ describe("HowWeScore", () => {
       } else {
         expect(within(item).queryByRole("link")).toBeNull();
       }
-      if (src.url && !src.url_verified)
-        expect(
-          within(item).getByText(en.methodology.url_unverified),
-        ).toBeTruthy();
+      // The "not yet checked" line is hidden.
+      expect(
+        within(item).queryByText(en.methodology.url_unverified),
+      ).toBeNull();
     }
     const highIn = screen.getByTestId("methodology-high_in");
     expect(

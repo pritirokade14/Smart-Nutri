@@ -51,7 +51,7 @@ function Tile({
       <button
         type="button"
         onClick={() => onPick(tile.date)}
-        className="flex w-full cursor-pointer flex-col items-center gap-1 rounded-md p-1 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-primary"
+        className="flex min-h-11 w-full cursor-pointer flex-col items-center gap-1 rounded-md p-1 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-primary"
       >
         <span
           data-allow-digits
@@ -76,7 +76,7 @@ function Tile({
             <span
               data-testid="week-target-line"
               style={{ bottom: `${Math.round((1 / CEILING) * 100)}%` }}
-              className="absolute inset-x-0 h-0.5 bg-text-primary"
+              className="absolute inset-x-0 h-0 border-t-2 border-dashed border-text-secondary opacity-70"
             />
           ) : null}
         </span>

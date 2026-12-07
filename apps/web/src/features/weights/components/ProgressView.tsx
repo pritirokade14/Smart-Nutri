@@ -191,6 +191,18 @@ export function ProgressView({ today }: { today: string | undefined }) {
   }
   return (
     <div className="space-y-4" data-testid="progress-view">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold text-text-primary">
+          {t("weight.title")}
+        </h2>
+        <Button
+          data-testid="weight-add"
+          disabled={today === undefined}
+          onClick={() => setAdding(true)}
+        >
+          {t("weight.add")}
+        </Button>
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <fieldset
           className="m-0 flex min-w-0 gap-2 border-0 p-0"
@@ -204,7 +216,7 @@ export function ProgressView({ today }: { today: string | undefined }) {
               aria-pressed={days === r}
               onClick={() => setDays(r)}
               className={cn(
-                "min-h-9 cursor-pointer rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
+                "min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
                 days === r
                   ? "bg-brand-primary text-brand-on"
                   : "bg-surface-muted text-text-primary",
@@ -214,13 +226,6 @@ export function ProgressView({ today }: { today: string | undefined }) {
             </button>
           ))}
         </fieldset>
-        <Button
-          data-testid="weight-add"
-          disabled={today === undefined}
-          onClick={() => setAdding(true)}
-        >
-          {t("weight.add")}
-        </Button>
       </div>
       <Card className="space-y-4">
         {trend.isPending ? (

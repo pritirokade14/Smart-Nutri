@@ -265,6 +265,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get claimWheyProtein => 'व्हे प्रोटीन';
 
   @override
+  String get commonBack => 'वापस';
+
+  @override
   String get commonCancel => 'रद्द करें';
 
   @override
@@ -689,6 +692,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get diaryAdd => 'खाना जोड़ें';
 
   @override
+  String get diaryAddShort => '+ जोड़ें';
+
+  @override
   String diaryAddToSlot(String slot) {
     return '$slot में जोड़ें';
   }
@@ -767,6 +773,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get diaryMarkPartial => 'आंशिक रूप से दर्ज किया हुआ चिह्नित करें';
+
+  @override
+  String get diaryMealMenu => 'भोजन के विकल्प';
 
   @override
   String get diaryMove => 'दूसरे भोजन में ले जाएँ';
@@ -2117,6 +2126,263 @@ class AppLocalizationsHi extends AppLocalizations {
       'ये सीमाएँ अभी काम चलाने के मान हैं और किसी चिकित्सक की समीक्षा बाकी है।';
 
   @override
+  String get methodologyRuleAddedSugar => 'अतिरिक्त शर्करा';
+
+  @override
+  String get methodologyRuleAdult => 'वयस्क';
+
+  @override
+  String methodologyRuleAgeFrom(String n) {
+    return '$n साल की उम्र से';
+  }
+
+  @override
+  String get methodologyRuleAnimalOther => 'अन्य पशु उत्पाद';
+
+  @override
+  String get methodologyRuleAppliesTo => 'इन पर लागू';
+
+  @override
+  String get methodologyRuleArtificialSweetener => 'कृत्रिम मिठास';
+
+  @override
+  String get methodologyRuleAverage => 'औसत';
+
+  @override
+  String get methodologyRuleAvoidPctOfLimit => 'इससे ऊपर बचें, दैनिक सीमा का %';
+
+  @override
+  String get methodologyRuleAvoidSaltG => 'इससे ऊपर बचें, नमक (ग्राम)';
+
+  @override
+  String get methodologyRuleAvoidSugarsG => 'इससे ऊपर बचें, शर्करा (ग्राम)';
+
+  @override
+  String get methodologyRuleBeverage => 'पेय पदार्थ';
+
+  @override
+  String get methodologyRuleCarbs => 'कार्बोहाइड्रेट';
+
+  @override
+  String get methodologyRuleCardioHighIn => 'इनकी अधिकता पर भी संकेत';
+
+  @override
+  String get methodologyRuleCautionCarbsPerServingG =>
+      'इससे ऊपर सावधानी, प्रति सर्विंग कार्ब (ग्राम)';
+
+  @override
+  String get methodologyRuleCautionEnergyKcal =>
+      'इससे ऊपर सावधानी, ऊर्जा (किलो कैलोरी)';
+
+  @override
+  String get methodologyRuleCautionNutriscore =>
+      'इन Nutri-Score ग्रेड पर सावधानी';
+
+  @override
+  String get methodologyRuleCautionPctOfLimit =>
+      'इससे ऊपर सावधानी, दैनिक सीमा का %';
+
+  @override
+  String get methodologyRuleCautionSaltG => 'इससे ऊपर सावधानी, नमक (ग्राम)';
+
+  @override
+  String get methodologyRuleCautionSugarsG =>
+      'इससे ऊपर सावधानी, शर्करा (ग्राम)';
+
+  @override
+  String get methodologyRuleChildMaxAge => 'बच्चा, इस उम्र से कम';
+
+  @override
+  String get methodologyRuleChildSaltGByMinAge =>
+      'उम्र के अनुसार बच्चों की नमक सीमा (ग्राम)';
+
+  @override
+  String get methodologyRuleChildStatus => 'बच्चों के लिए स्थिति';
+
+  @override
+  String get methodologyRuleChildSugarGByMinAge =>
+      'उम्र के अनुसार बच्चों की शर्करा सीमा (ग्राम)';
+
+  @override
+  String get methodologyRuleContains => 'इसमें है';
+
+  @override
+  String get methodologyRuleDairy => 'डेयरी';
+
+  @override
+  String get methodologyRuleDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get methodologyRuleDrink => 'पेय';
+
+  @override
+  String get methodologyRuleEnergy => 'ऊर्जा';
+
+  @override
+  String get methodologyRuleExclude => 'गिना नहीं जाता';
+
+  @override
+  String get methodologyRuleFat => 'वसा';
+
+  @override
+  String get methodologyRuleFatG => 'वसा (ग्राम)';
+
+  @override
+  String get methodologyRuleFemale => 'महिला';
+
+  @override
+  String get methodologyRuleFood => 'खाना';
+
+  @override
+  String get methodologyRuleFreeSugarDailyLimitG =>
+      'उम्र के अनुसार दैनिक अतिरिक्त शर्करा सीमा (ग्राम)';
+
+  @override
+  String get methodologyRuleGoodProteinGPer100kcal =>
+      'अच्छा प्रोटीन, ग्राम प्रति 100 किलो कैलोरी';
+
+  @override
+  String get methodologyRuleGrade => 'ग्रेड';
+
+  @override
+  String get methodologyRuleHighProteinMinEnergyPct =>
+      'अधिक प्रोटीन, ऊर्जा का कम से कम %';
+
+  @override
+  String get methodologyRuleInfant => 'शिशु';
+
+  @override
+  String get methodologyRuleInfantMaxAge => 'शिशु, इस उम्र से कम';
+
+  @override
+  String get methodologyRuleInfantStatus => 'शिशुओं के लिए स्थिति';
+
+  @override
+  String get methodologyRuleJainExclusions => 'जैन आहार में वर्जित';
+
+  @override
+  String get methodologyRuleLight => 'हल्की गतिविधि';
+
+  @override
+  String get methodologyRuleLowFatMaxG => 'कम वसा, अधिकतम (ग्राम)';
+
+  @override
+  String get methodologyRuleLowSodiumMaxMg => 'कम सोडियम, अधिकतम (मि.ग्रा.)';
+
+  @override
+  String get methodologyRuleLowSugarMaxG => 'कम शर्करा, अधिकतम (ग्राम)';
+
+  @override
+  String get methodologyRuleMaida => 'मैदा';
+
+  @override
+  String get methodologyRuleMale => 'पुरुष';
+
+  @override
+  String get methodologyRuleMax => 'अधिकतम';
+
+  @override
+  String get methodologyRuleMaxAge => 'इस उम्र से कम';
+
+  @override
+  String get methodologyRuleMaxPoints => 'अधिकतम अंक';
+
+  @override
+  String get methodologyRuleMin => 'न्यूनतम';
+
+  @override
+  String get methodologyRuleMinors => '18 से कम उम्र';
+
+  @override
+  String get methodologyRuleModerate => 'मध्यम गतिविधि';
+
+  @override
+  String get methodologyRuleMsg => 'एमएसजी';
+
+  @override
+  String get methodologyRuleNearPct => 'सीमा के करीब, %';
+
+  @override
+  String get methodologyRuleOtherProteinTerms => 'अन्य प्रोटीन के नाम';
+
+  @override
+  String get methodologyRulePalmOil => 'पाम तेल';
+
+  @override
+  String get methodologyRulePossible => 'इसमें हो सकता है';
+
+  @override
+  String get methodologyRuleProtein => 'प्रोटीन';
+
+  @override
+  String get methodologyRuleProteinAmountShortfallPct =>
+      'प्रोटीन दावे में अनुमत कमी (%)';
+
+  @override
+  String get methodologyRuleProteinMinAge => 'प्रोटीन गाइड इस उम्र से';
+
+  @override
+  String get methodologyRuleRefinedSugarTerms => 'रिफाइंड चीनी के नाम';
+
+  @override
+  String get methodologyRuleRounding => 'पूर्णांक';
+
+  @override
+  String get methodologyRuleSaltG => 'नमक (ग्राम)';
+
+  @override
+  String get methodologyRuleSatFatG => 'संतृप्त वसा (ग्राम)';
+
+  @override
+  String get methodologyRuleSedentary => 'ज़्यादातर बैठना';
+
+  @override
+  String get methodologyRuleSourceOfProteinMinEnergyPct =>
+      'प्रोटीन का स्रोत, ऊर्जा का कम से कम %';
+
+  @override
+  String get methodologyRuleSugarFreeMaxG => 'शुगर फ्री, अधिकतम (ग्राम)';
+
+  @override
+  String get methodologyRuleSugarG => 'शर्करा (ग्राम)';
+
+  @override
+  String get methodologyRuleSugarsG => 'शर्करा (ग्राम)';
+
+  @override
+  String get methodologyRuleSuspectMinProteinG =>
+      'सप्लीमेंट का संकेत देने वाला प्रोटीन प्रति 100 ग्राम';
+
+  @override
+  String get methodologyRuleSuspectProteinWords => 'प्रोटीन के शब्द';
+
+  @override
+  String get methodologyRuleSuspectTerms => 'सप्लीमेंट के शब्द';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodCategories =>
+      'प्राकृतिक भोजन की श्रेणियाँ';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodTerms => 'प्राकृतिक भोजन के शब्द';
+
+  @override
+  String get methodologyRuleTerms => 'सामग्री के नाम';
+
+  @override
+  String get methodologyRuleUnrefinedSugarExcludes =>
+      'रिफाइंड चीनी नहीं गिने जाते';
+
+  @override
+  String get methodologyRuleVery => 'बहुत सक्रिय';
+
+  @override
+  String get methodologyRuleWeeks => 'सप्ताह';
+
+  @override
+  String get methodologyRuleWheyTerms => 'व्हे के नाम';
+
+  @override
   String get methodologySectionAllergensDescription =>
       'हम हर एलर्जी वाले तत्व के सामग्री-नाम और पैक पर लिखी एलर्जी की जानकारी देखते हैं। अगर सामग्री पढ़ी न जा सके, तो हम कहते हैं कि लेबल स्पष्ट नहीं है, कभी ठीक नहीं कहते।';
 
@@ -2408,6 +2674,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileGiveConsent => 'सहमति दें';
 
   @override
+  String get profileGroupAccount => 'खाता';
+
+  @override
+  String get profileGroupDanger => 'जोखिम वाला हिस्सा';
+
+  @override
+  String get profileGroupPreferences => 'पसंद';
+
+  @override
+  String get profileGroupPrivacy => 'गोपनीयता';
+
+  @override
   String get profilePrivacyTitle => 'गोपनीयता और सहमति';
 
   @override
@@ -2489,6 +2767,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get proteinSwapsEmpty =>
       'इस तरह का ज़्यादा प्रोटीन वाला विकल्प नहीं मिला।';
+
+  @override
+  String get proteinSwapsNoneLogged =>
+      'आज कुछ खाना दर्ज करें, हम उसके लिए ज़्यादा प्रोटीन वाले विकल्प सुझाएँगे।';
 
   @override
   String get proteinSwapsTitle => 'ज़्यादा प्रोटीन वाले विकल्प';

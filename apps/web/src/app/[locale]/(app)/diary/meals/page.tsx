@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import { BackLink } from "@/components/BackLink";
 import { pageClass } from "@/components/shell/page";
 import { MealsScreen } from "@/features/diary/components/MealsScreen";
 
@@ -14,6 +15,7 @@ export default function MealsPage({
   setRequestLocale(locale);
   return (
     <main className={pageClass}>
+      <BackLink fallback="/diary" />
       <MealsScreen />
     </main>
   );

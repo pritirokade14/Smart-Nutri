@@ -202,6 +202,16 @@ describe("ConfirmScreen", () => {
     expect(screen.queryByRole("button", { name: c.save })).toBeNull();
   });
 
+  it("manual entry is calm until the user starts: no Retake, no 'Choose one'", async () => {
+    view(null);
+    expect(
+      screen.queryByRole("link", { name: messages.label.retake }),
+    ).toBeNull();
+    expect(screen.queryByText(c.choose_required)).toBeNull();
+    await userEvent.type(screen.getByLabelText(c.name), "Home Chivda");
+    expect(screen.getAllByText(c.choose_required).length).toBeGreaterThan(0);
+  });
+
   it("manual entry (no scan) posts without scan_id", async () => {
     fetchMock.mockResolvedValue(json(201, productOut));
     view(null);

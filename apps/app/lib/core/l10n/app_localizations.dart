@@ -538,6 +538,12 @@ abstract class AppLocalizations {
   /// **'Whey protein'**
   String get claimWheyProtein;
 
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
   /// No description provided for @commonCancel.
   ///
   /// In en, this message translates to:
@@ -1336,6 +1342,12 @@ abstract class AppLocalizations {
   /// **'Add food'**
   String get diaryAdd;
 
+  /// No description provided for @diaryAddShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get diaryAddShort;
+
   /// No description provided for @diaryAddToSlot.
   ///
   /// In en, this message translates to:
@@ -1461,6 +1473,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark as partly logged'**
   String get diaryMarkPartial;
+
+  /// No description provided for @diaryMealMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal options'**
+  String get diaryMealMenu;
 
   /// No description provided for @diaryMove.
   ///
@@ -3778,6 +3796,486 @@ abstract class AppLocalizations {
   /// **'These thresholds are working values, pending review by a clinician.'**
   String get methodologyPendingReview;
 
+  /// No description provided for @methodologyRuleAddedSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Added sugar'**
+  String get methodologyRuleAddedSugar;
+
+  /// No description provided for @methodologyRuleAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get methodologyRuleAdult;
+
+  /// No description provided for @methodologyRuleAgeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From age {n}'**
+  String methodologyRuleAgeFrom(String n);
+
+  /// No description provided for @methodologyRuleAnimalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other animal products'**
+  String get methodologyRuleAnimalOther;
+
+  /// No description provided for @methodologyRuleAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get methodologyRuleAppliesTo;
+
+  /// No description provided for @methodologyRuleArtificialSweetener.
+  ///
+  /// In en, this message translates to:
+  /// **'Artificial sweeteners'**
+  String get methodologyRuleArtificialSweetener;
+
+  /// No description provided for @methodologyRuleAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get methodologyRuleAverage;
+
+  /// No description provided for @methodologyRuleAvoidPctOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, % of daily limit'**
+  String get methodologyRuleAvoidPctOfLimit;
+
+  /// No description provided for @methodologyRuleAvoidSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, salt (g)'**
+  String get methodologyRuleAvoidSaltG;
+
+  /// No description provided for @methodologyRuleAvoidSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, sugars (g)'**
+  String get methodologyRuleAvoidSugarsG;
+
+  /// No description provided for @methodologyRuleBeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Beverages'**
+  String get methodologyRuleBeverage;
+
+  /// No description provided for @methodologyRuleCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrate'**
+  String get methodologyRuleCarbs;
+
+  /// No description provided for @methodologyRuleCardioHighIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Also flagged when high in'**
+  String get methodologyRuleCardioHighIn;
+
+  /// No description provided for @methodologyRuleCautionCarbsPerServingG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, carbohydrate per serving (g)'**
+  String get methodologyRuleCautionCarbsPerServingG;
+
+  /// No description provided for @methodologyRuleCautionEnergyKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, energy (kcal)'**
+  String get methodologyRuleCautionEnergyKcal;
+
+  /// No description provided for @methodologyRuleCautionNutriscore.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution at Nutri-Score grades'**
+  String get methodologyRuleCautionNutriscore;
+
+  /// No description provided for @methodologyRuleCautionPctOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, % of daily limit'**
+  String get methodologyRuleCautionPctOfLimit;
+
+  /// No description provided for @methodologyRuleCautionSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, salt (g)'**
+  String get methodologyRuleCautionSaltG;
+
+  /// No description provided for @methodologyRuleCautionSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, sugars (g)'**
+  String get methodologyRuleCautionSugarsG;
+
+  /// No description provided for @methodologyRuleChildMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child, under age'**
+  String get methodologyRuleChildMaxAge;
+
+  /// No description provided for @methodologyRuleChildSaltGByMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child salt limit by age (g)'**
+  String get methodologyRuleChildSaltGByMinAge;
+
+  /// No description provided for @methodologyRuleChildStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status for children'**
+  String get methodologyRuleChildStatus;
+
+  /// No description provided for @methodologyRuleChildSugarGByMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child sugar limit by age (g)'**
+  String get methodologyRuleChildSugarGByMinAge;
+
+  /// No description provided for @methodologyRuleContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains'**
+  String get methodologyRuleContains;
+
+  /// No description provided for @methodologyRuleDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get methodologyRuleDairy;
+
+  /// No description provided for @methodologyRuleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get methodologyRuleDefault;
+
+  /// No description provided for @methodologyRuleDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink'**
+  String get methodologyRuleDrink;
+
+  /// No description provided for @methodologyRuleEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get methodologyRuleEnergy;
+
+  /// No description provided for @methodologyRuleExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get methodologyRuleExclude;
+
+  /// No description provided for @methodologyRuleFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get methodologyRuleFat;
+
+  /// No description provided for @methodologyRuleFatG.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g)'**
+  String get methodologyRuleFatG;
+
+  /// No description provided for @methodologyRuleFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get methodologyRuleFemale;
+
+  /// No description provided for @methodologyRuleFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get methodologyRuleFood;
+
+  /// No description provided for @methodologyRuleFreeSugarDailyLimitG.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily free-sugar limit by age (g)'**
+  String get methodologyRuleFreeSugarDailyLimitG;
+
+  /// No description provided for @methodologyRuleGoodProteinGPer100kcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Good protein, g per 100 kcal'**
+  String get methodologyRuleGoodProteinGPer100kcal;
+
+  /// No description provided for @methodologyRuleGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get methodologyRuleGrade;
+
+  /// No description provided for @methodologyRuleHighProteinMinEnergyPct.
+  ///
+  /// In en, this message translates to:
+  /// **'High protein, at least % of energy'**
+  String get methodologyRuleHighProteinMinEnergyPct;
+
+  /// No description provided for @methodologyRuleInfant.
+  ///
+  /// In en, this message translates to:
+  /// **'Infant'**
+  String get methodologyRuleInfant;
+
+  /// No description provided for @methodologyRuleInfantMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Infant, under age'**
+  String get methodologyRuleInfantMaxAge;
+
+  /// No description provided for @methodologyRuleInfantStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status for infants'**
+  String get methodologyRuleInfantStatus;
+
+  /// No description provided for @methodologyRuleJainExclusions.
+  ///
+  /// In en, this message translates to:
+  /// **'Jain exclusions'**
+  String get methodologyRuleJainExclusions;
+
+  /// No description provided for @methodologyRuleLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light activity'**
+  String get methodologyRuleLight;
+
+  /// No description provided for @methodologyRuleLowFatMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Low fat, up to (g)'**
+  String get methodologyRuleLowFatMaxG;
+
+  /// No description provided for @methodologyRuleLowSodiumMaxMg.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sodium, up to (mg)'**
+  String get methodologyRuleLowSodiumMaxMg;
+
+  /// No description provided for @methodologyRuleLowSugarMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sugar, up to (g)'**
+  String get methodologyRuleLowSugarMaxG;
+
+  /// No description provided for @methodologyRuleMaida.
+  ///
+  /// In en, this message translates to:
+  /// **'Maida (refined flour)'**
+  String get methodologyRuleMaida;
+
+  /// No description provided for @methodologyRuleMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get methodologyRuleMale;
+
+  /// No description provided for @methodologyRuleMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get methodologyRuleMax;
+
+  /// No description provided for @methodologyRuleMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Under age'**
+  String get methodologyRuleMaxAge;
+
+  /// No description provided for @methodologyRuleMaxPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum points'**
+  String get methodologyRuleMaxPoints;
+
+  /// No description provided for @methodologyRuleMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum'**
+  String get methodologyRuleMin;
+
+  /// No description provided for @methodologyRuleMinors.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get methodologyRuleMinors;
+
+  /// No description provided for @methodologyRuleModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate activity'**
+  String get methodologyRuleModerate;
+
+  /// No description provided for @methodologyRuleMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'MSG'**
+  String get methodologyRuleMsg;
+
+  /// No description provided for @methodologyRuleNearPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the limit, %'**
+  String get methodologyRuleNearPct;
+
+  /// No description provided for @methodologyRuleOtherProteinTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Other protein names'**
+  String get methodologyRuleOtherProteinTerms;
+
+  /// No description provided for @methodologyRulePalmOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm oil'**
+  String get methodologyRulePalmOil;
+
+  /// No description provided for @methodologyRulePossible.
+  ///
+  /// In en, this message translates to:
+  /// **'May contain'**
+  String get methodologyRulePossible;
+
+  /// No description provided for @methodologyRuleProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get methodologyRuleProtein;
+
+  /// No description provided for @methodologyRuleProteinAmountShortfallPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein claim shortfall allowed (%)'**
+  String get methodologyRuleProteinAmountShortfallPct;
+
+  /// No description provided for @methodologyRuleProteinMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein guide from age'**
+  String get methodologyRuleProteinMinAge;
+
+  /// No description provided for @methodologyRuleRefinedSugarTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Refined sugar names'**
+  String get methodologyRuleRefinedSugarTerms;
+
+  /// No description provided for @methodologyRuleRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding'**
+  String get methodologyRuleRounding;
+
+  /// No description provided for @methodologyRuleSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt (g)'**
+  String get methodologyRuleSaltG;
+
+  /// No description provided for @methodologyRuleSatFatG.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated fat (g)'**
+  String get methodologyRuleSatFatG;
+
+  /// No description provided for @methodologyRuleSedentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly sitting'**
+  String get methodologyRuleSedentary;
+
+  /// No description provided for @methodologyRuleSourceOfProteinMinEnergyPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Source of protein, at least % of energy'**
+  String get methodologyRuleSourceOfProteinMinEnergyPct;
+
+  /// No description provided for @methodologyRuleSugarFreeMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar free, up to (g)'**
+  String get methodologyRuleSugarFreeMaxG;
+
+  /// No description provided for @methodologyRuleSugarG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar (g)'**
+  String get methodologyRuleSugarG;
+
+  /// No description provided for @methodologyRuleSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugars (g)'**
+  String get methodologyRuleSugarsG;
+
+  /// No description provided for @methodologyRuleSuspectMinProteinG.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein per 100 g that suggests a supplement'**
+  String get methodologyRuleSuspectMinProteinG;
+
+  /// No description provided for @methodologyRuleSuspectProteinWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein words'**
+  String get methodologyRuleSuspectProteinWords;
+
+  /// No description provided for @methodologyRuleSuspectTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement words'**
+  String get methodologyRuleSuspectTerms;
+
+  /// No description provided for @methodologyRuleSuspectWholeFoodCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-food categories'**
+  String get methodologyRuleSuspectWholeFoodCategories;
+
+  /// No description provided for @methodologyRuleSuspectWholeFoodTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-food words'**
+  String get methodologyRuleSuspectWholeFoodTerms;
+
+  /// No description provided for @methodologyRuleTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient names'**
+  String get methodologyRuleTerms;
+
+  /// No description provided for @methodologyRuleUnrefinedSugarExcludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted as refined sugar'**
+  String get methodologyRuleUnrefinedSugarExcludes;
+
+  /// No description provided for @methodologyRuleVery.
+  ///
+  /// In en, this message translates to:
+  /// **'Very active'**
+  String get methodologyRuleVery;
+
+  /// No description provided for @methodologyRuleWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get methodologyRuleWeeks;
+
+  /// No description provided for @methodologyRuleWheyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Whey names'**
+  String get methodologyRuleWheyTerms;
+
   /// No description provided for @methodologySectionAllergensDescription.
   ///
   /// In en, this message translates to:
@@ -4282,6 +4780,30 @@ abstract class AppLocalizations {
   /// **'Agree'**
   String get profileGiveConsent;
 
+  /// No description provided for @profileGroupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileGroupAccount;
+
+  /// No description provided for @profileGroupDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get profileGroupDanger;
+
+  /// No description provided for @profileGroupPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profileGroupPreferences;
+
+  /// No description provided for @profileGroupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get profileGroupPrivacy;
+
   /// No description provided for @profilePrivacyTitle.
   ///
   /// In en, this message translates to:
@@ -4419,6 +4941,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We did not find a higher-protein option of this kind.'**
   String get proteinSwapsEmpty;
+
+  /// No description provided for @proteinSwapsNoneLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Log something today and we will suggest higher-protein options for it.'**
+  String get proteinSwapsNoneLogged;
 
   /// No description provided for @proteinSwapsTitle.
   ///

@@ -263,6 +263,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get claimWheyProtein => 'Whey protein';
 
   @override
+  String get commonBack => 'Back';
+
+  @override
   String get commonCancel => 'Cancel';
 
   @override
@@ -685,6 +688,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryAdd => 'Add food';
 
   @override
+  String get diaryAddShort => '+ Add';
+
+  @override
   String diaryAddToSlot(String slot) {
     return 'Add to $slot';
   }
@@ -763,6 +769,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diaryMarkPartial => 'Mark as partly logged';
+
+  @override
+  String get diaryMealMenu => 'Meal options';
 
   @override
   String get diaryMove => 'Move to another meal';
@@ -2111,6 +2120,260 @@ class AppLocalizationsEn extends AppLocalizations {
       'These thresholds are working values, pending review by a clinician.';
 
   @override
+  String get methodologyRuleAddedSugar => 'Added sugar';
+
+  @override
+  String get methodologyRuleAdult => 'Adult';
+
+  @override
+  String methodologyRuleAgeFrom(String n) {
+    return 'From age $n';
+  }
+
+  @override
+  String get methodologyRuleAnimalOther => 'Other animal products';
+
+  @override
+  String get methodologyRuleAppliesTo => 'Applies to';
+
+  @override
+  String get methodologyRuleArtificialSweetener => 'Artificial sweeteners';
+
+  @override
+  String get methodologyRuleAverage => 'Average';
+
+  @override
+  String get methodologyRuleAvoidPctOfLimit => 'Avoid above, % of daily limit';
+
+  @override
+  String get methodologyRuleAvoidSaltG => 'Avoid above, salt (g)';
+
+  @override
+  String get methodologyRuleAvoidSugarsG => 'Avoid above, sugars (g)';
+
+  @override
+  String get methodologyRuleBeverage => 'Beverages';
+
+  @override
+  String get methodologyRuleCarbs => 'Carbohydrate';
+
+  @override
+  String get methodologyRuleCardioHighIn => 'Also flagged when high in';
+
+  @override
+  String get methodologyRuleCautionCarbsPerServingG =>
+      'Caution above, carbohydrate per serving (g)';
+
+  @override
+  String get methodologyRuleCautionEnergyKcal => 'Caution above, energy (kcal)';
+
+  @override
+  String get methodologyRuleCautionNutriscore =>
+      'Caution at Nutri-Score grades';
+
+  @override
+  String get methodologyRuleCautionPctOfLimit =>
+      'Caution above, % of daily limit';
+
+  @override
+  String get methodologyRuleCautionSaltG => 'Caution above, salt (g)';
+
+  @override
+  String get methodologyRuleCautionSugarsG => 'Caution above, sugars (g)';
+
+  @override
+  String get methodologyRuleChildMaxAge => 'Child, under age';
+
+  @override
+  String get methodologyRuleChildSaltGByMinAge => 'Child salt limit by age (g)';
+
+  @override
+  String get methodologyRuleChildStatus => 'Status for children';
+
+  @override
+  String get methodologyRuleChildSugarGByMinAge =>
+      'Child sugar limit by age (g)';
+
+  @override
+  String get methodologyRuleContains => 'Contains';
+
+  @override
+  String get methodologyRuleDairy => 'Dairy';
+
+  @override
+  String get methodologyRuleDefault => 'Default';
+
+  @override
+  String get methodologyRuleDrink => 'Drink';
+
+  @override
+  String get methodologyRuleEnergy => 'Energy';
+
+  @override
+  String get methodologyRuleExclude => 'Not counted';
+
+  @override
+  String get methodologyRuleFat => 'Fat';
+
+  @override
+  String get methodologyRuleFatG => 'Fat (g)';
+
+  @override
+  String get methodologyRuleFemale => 'Female';
+
+  @override
+  String get methodologyRuleFood => 'Food';
+
+  @override
+  String get methodologyRuleFreeSugarDailyLimitG =>
+      'Daily free-sugar limit by age (g)';
+
+  @override
+  String get methodologyRuleGoodProteinGPer100kcal =>
+      'Good protein, g per 100 kcal';
+
+  @override
+  String get methodologyRuleGrade => 'Grade';
+
+  @override
+  String get methodologyRuleHighProteinMinEnergyPct =>
+      'High protein, at least % of energy';
+
+  @override
+  String get methodologyRuleInfant => 'Infant';
+
+  @override
+  String get methodologyRuleInfantMaxAge => 'Infant, under age';
+
+  @override
+  String get methodologyRuleInfantStatus => 'Status for infants';
+
+  @override
+  String get methodologyRuleJainExclusions => 'Jain exclusions';
+
+  @override
+  String get methodologyRuleLight => 'Light activity';
+
+  @override
+  String get methodologyRuleLowFatMaxG => 'Low fat, up to (g)';
+
+  @override
+  String get methodologyRuleLowSodiumMaxMg => 'Low sodium, up to (mg)';
+
+  @override
+  String get methodologyRuleLowSugarMaxG => 'Low sugar, up to (g)';
+
+  @override
+  String get methodologyRuleMaida => 'Maida (refined flour)';
+
+  @override
+  String get methodologyRuleMale => 'Male';
+
+  @override
+  String get methodologyRuleMax => 'Maximum';
+
+  @override
+  String get methodologyRuleMaxAge => 'Under age';
+
+  @override
+  String get methodologyRuleMaxPoints => 'Maximum points';
+
+  @override
+  String get methodologyRuleMin => 'Minimum';
+
+  @override
+  String get methodologyRuleMinors => 'Under 18';
+
+  @override
+  String get methodologyRuleModerate => 'Moderate activity';
+
+  @override
+  String get methodologyRuleMsg => 'MSG';
+
+  @override
+  String get methodologyRuleNearPct => 'Near the limit, %';
+
+  @override
+  String get methodologyRuleOtherProteinTerms => 'Other protein names';
+
+  @override
+  String get methodologyRulePalmOil => 'Palm oil';
+
+  @override
+  String get methodologyRulePossible => 'May contain';
+
+  @override
+  String get methodologyRuleProtein => 'Protein';
+
+  @override
+  String get methodologyRuleProteinAmountShortfallPct =>
+      'Protein claim shortfall allowed (%)';
+
+  @override
+  String get methodologyRuleProteinMinAge => 'Protein guide from age';
+
+  @override
+  String get methodologyRuleRefinedSugarTerms => 'Refined sugar names';
+
+  @override
+  String get methodologyRuleRounding => 'Rounding';
+
+  @override
+  String get methodologyRuleSaltG => 'Salt (g)';
+
+  @override
+  String get methodologyRuleSatFatG => 'Saturated fat (g)';
+
+  @override
+  String get methodologyRuleSedentary => 'Mostly sitting';
+
+  @override
+  String get methodologyRuleSourceOfProteinMinEnergyPct =>
+      'Source of protein, at least % of energy';
+
+  @override
+  String get methodologyRuleSugarFreeMaxG => 'Sugar free, up to (g)';
+
+  @override
+  String get methodologyRuleSugarG => 'Sugar (g)';
+
+  @override
+  String get methodologyRuleSugarsG => 'Sugars (g)';
+
+  @override
+  String get methodologyRuleSuspectMinProteinG =>
+      'Protein per 100 g that suggests a supplement';
+
+  @override
+  String get methodologyRuleSuspectProteinWords => 'Protein words';
+
+  @override
+  String get methodologyRuleSuspectTerms => 'Supplement words';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodCategories =>
+      'Whole-food categories';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodTerms => 'Whole-food words';
+
+  @override
+  String get methodologyRuleTerms => 'Ingredient names';
+
+  @override
+  String get methodologyRuleUnrefinedSugarExcludes =>
+      'Not counted as refined sugar';
+
+  @override
+  String get methodologyRuleVery => 'Very active';
+
+  @override
+  String get methodologyRuleWeeks => 'Weeks';
+
+  @override
+  String get methodologyRuleWheyTerms => 'Whey names';
+
+  @override
   String get methodologySectionAllergensDescription =>
       'We look for each allergen\'s ingredient names and for the pack\'s allergen statements. If the ingredients can\'t be read, we say the label is unclear, never OK.';
 
@@ -2400,6 +2663,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileGiveConsent => 'Agree';
 
   @override
+  String get profileGroupAccount => 'Account';
+
+  @override
+  String get profileGroupDanger => 'Danger zone';
+
+  @override
+  String get profileGroupPreferences => 'Preferences';
+
+  @override
+  String get profileGroupPrivacy => 'Privacy';
+
+  @override
   String get profilePrivacyTitle => 'Privacy and consent';
 
   @override
@@ -2481,6 +2756,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get proteinSwapsEmpty =>
       'We did not find a higher-protein option of this kind.';
+
+  @override
+  String get proteinSwapsNoneLogged =>
+      'Log something today and we will suggest higher-protein options for it.';
 
   @override
   String get proteinSwapsTitle => 'Higher-protein options';

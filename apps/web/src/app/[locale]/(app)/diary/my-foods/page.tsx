@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BackLink } from "@/components/BackLink";
 import { pageClass } from "@/components/shell/page";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MyFoods } from "@/features/foods/components/MyFoods";
@@ -14,6 +15,7 @@ export default async function Page({
   const t = await getTranslations({ locale });
   return (
     <main className={pageClass}>
+      <BackLink fallback="/diary" />
       <SectionHeader as="h1" title={t("foods.my_foods")} />
       <MyFoods />
     </main>

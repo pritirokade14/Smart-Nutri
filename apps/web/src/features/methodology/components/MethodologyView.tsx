@@ -21,15 +21,37 @@ function isScalar(v: unknown): boolean {
   return v === null || ["string", "number", "boolean"].includes(typeof v);
 }
 
+type Translate = ReturnType<typeof useTranslations>;
+
+/** "caution_salt_g" -> "Caution salt g": a readable fallback, never the raw key. */
+function humanise(key: string): string {
+  const words = key.replace(/_+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** A rule key's label: a translated one when we have it, else a humanised fallback. */
+function ruleLabel(t: Translate, key: string): string {
+  if (/^\d+$/.test(key)) return t("methodology.rule.age_from", { n: key });
+  for (const ns of ["methodology.rule", "allergen", "diet"]) {
+    const k = `${ns}.${key}`;
+    if (t.has(k as never)) return t(k as never);
+  }
+  return humanise(key);
+}
+
+/** Terms, grades and statuses are config words: shown as sent, but spaced. */
+function formatWord(v: unknown): string {
+  if (typeof v === "string" && /^[a-z]+(_[a-z]+)+$/.test(v)) return humanise(v);
+  return formatScalar(v);
+}
+
 function Value({ value }: { value: unknown }): ReactNode {
-  if (isScalar(value))
-    return <span className="font-mono break-all">{formatScalar(value)}</span>;
+  const t = useTranslations();
+  if (isScalar(value)) return <span>{formatWord(value)}</span>;
   if (Array.isArray(value)) {
     if (value.every(isScalar))
       return (
-        <span className="break-words">
-          {value.map(formatScalar).join(", ")}
-        </span>
+        <span className="break-words">{value.map(formatWord).join(", ")}</span>
       );
     return (
       <ul className="space-y-1">
@@ -44,17 +66,34 @@ function Value({ value }: { value: unknown }): ReactNode {
   const entries = Object.entries(value as Record<string, unknown>);
   if (entries.length === 0) return <span>–</span>;
   return (
-    <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-1">
-      {entries.map(([k, v]) => (
-        <div key={k} className="contents">
-          <dt className="min-w-0">
-            <code className="break-all text-text-secondary">{k}</code>
-          </dt>
-          <dd className="min-w-0">
-            <Value value={v} />
-          </dd>
-        </div>
-      ))}
+    <dl className="divide-y divide-border-default">
+      {entries.map(([k, v]) => {
+        const nested = !isScalar(v) && !(Array.isArray(v) && v.every(isScalar));
+        return (
+          <div
+            key={k}
+            data-testid="rule-row"
+            className={
+              nested
+                ? "min-h-11 space-y-1 py-2"
+                : "flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2"
+            }
+          >
+            <dt className="min-w-0 font-medium text-text-secondary">
+              {ruleLabel(t, k)}
+            </dt>
+            <dd
+              className={
+                nested
+                  ? "min-w-0 border-s-2 border-border-default ps-3"
+                  : "min-w-0 text-end font-semibold tabular-nums"
+              }
+            >
+              <Value value={v} />
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
@@ -103,8 +142,6 @@ function SectionCard({
       ...(section.rationale_sources ?? []),
     ]),
   ];
-  // Long term lists (allergens, diet, alerts) start folded.
-  const open = JSON.stringify(section.thresholds).length < 600;
   return (
     <Card
       as="section"
@@ -121,11 +158,11 @@ function SectionCard({
       {t.has(`${key}.description`) ? (
         <p className="text-md text-text-primary">{t(`${key}.description`)}</p>
       ) : null}
-      <details open={open} className="rounded-md bg-surface-muted p-3 text-sm">
-        <summary className="cursor-pointer font-semibold text-text-primary">
+      <details className="rounded-md bg-surface-muted px-3 text-sm">
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-text-primary">
           {t("values")}
         </summary>
-        <div className="mt-2 text-text-primary">
+        <div className="pb-2 text-text-primary">
           <Value value={section.thresholds} />
         </div>
       </details>
@@ -204,11 +241,6 @@ export function MethodologyView({ data }: { data: Methodology }) {
                 >
                   {s.url}
                 </a>
-              ) : null}
-              {s.url && !s.url_verified ? (
-                <p className="text-text-secondary">
-                  {t("methodology.url_unverified")}
-                </p>
               ) : null}
             </li>
           ))}

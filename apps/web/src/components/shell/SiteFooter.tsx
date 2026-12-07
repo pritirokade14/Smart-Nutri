@@ -14,11 +14,11 @@ export function SiteFooter({ locale }: { locale: string }) {
         </div>
         <div className="space-y-3 md:justify-self-end">
           <nav aria-label={t("app.name")}>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <ul className="flex flex-wrap gap-x-5 text-sm">
               <li>
                 <a
                   href={`/${locale}`}
-                  className="text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
                 >
                   {t("nav.home")}
                 </a>
@@ -26,7 +26,7 @@ export function SiteFooter({ locale }: { locale: string }) {
               <li>
                 <a
                   href={`/${locale}/sign-in`}
-                  className="text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
                 >
                   {t("auth.title")}
                 </a>
