@@ -32,7 +32,7 @@ export function ExplanationCard({
       className="space-y-3"
     >
       <header className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-text-secondary">
           <SparkleIcon />
         </span>
         <div className="min-w-0 space-y-0.5">

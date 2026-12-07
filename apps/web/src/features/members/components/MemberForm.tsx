@@ -45,8 +45,11 @@ const toggle = <T,>(list: readonly T[], item: T): T[] =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
 const chipButton =
-  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
-const chipOn = "border-brand-primary bg-brand-soft text-brand-primary";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary";
+// Selected allergens are neutral ink, never the green brand: a green chip on
+// an allergy could read as "safe".
+const chipOn =
+  "border-text-primary bg-surface-muted font-semibold text-text-primary";
 const chipOff =
   "border-border-default bg-surface-default text-text-primary hover:bg-surface-muted";
 
@@ -427,7 +430,7 @@ export function MemberForm({ member }: { member?: MemberOut }) {
             <label key={c} className="flex min-h-11 items-center gap-3 text-md">
               <input
                 type="checkbox"
-                className="size-5"
+                className="size-5 accent-text-primary"
                 checked={values.conditions.includes(c)}
                 onChange={() => set("conditions", toggle(values.conditions, c))}
               />
