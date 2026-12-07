@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { LoadingState } from "@/components/ui/Skeleton";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { errorKey } from "@/features/members/components/ConsentDialog";
 import type { HomeCard } from "@/features/modes/layouts";
 import type { ApiError } from "@/lib/api/errors";
@@ -59,7 +59,16 @@ export function QueryBody<T>({
         className="border-none p-0 shadow-none sm:p-0"
       />
     );
+  // Inside a titled card: a few text-line placeholders, not page blocks.
   if (query.isPending || query.data === undefined)
-    return <LoadingState label={t("common.loading")} />;
+    return (
+      <div className="space-y-2" data-testid="card-loading">
+        <p role="status" className="sr-only">
+          {t("common.loading")}
+        </p>
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+      </div>
+    );
   return <>{render(query.data)}</>;
 }

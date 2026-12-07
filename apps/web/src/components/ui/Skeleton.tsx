@@ -32,7 +32,7 @@ export function LoadingState({
       <p role="status" className="sr-only">
         {label}
       </p>
-      <Skeleton className="h-8 w-2/3" />
+      <Skeleton className="h-6 w-2/3" />
       {Array.from({ length: lines }, (_, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: static placeholder rows
         <Skeleton key={i} className="h-24 w-full rounded-lg" />
