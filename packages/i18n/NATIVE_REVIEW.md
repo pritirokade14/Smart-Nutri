@@ -346,3 +346,4 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `compare.slot_change`**: "Change"
 - [ ] **hi/mr `compare.pick_both`**: "Choose two products to see them side by side."
 - [ ] **hi/mr `diary.add_recent_favourites`**: "Recent and favourites"
+- [ ] **hi/mr `confirm.label_photo`**: "Your label photo. Tap to enlarge and check the values against it."
