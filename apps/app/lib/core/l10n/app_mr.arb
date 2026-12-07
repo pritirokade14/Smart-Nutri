@@ -1288,6 +1288,14 @@
       }
     }
   },
+  "reasonAllergenIngredientsUnverified": "हे घटक सार्वजनिक डेटाबेसमधून घेतले आहेत आणि पॅकशी जुळवून पाहिलेले नाहीत. लेबलवर {allergen} आहे का ते तपासा.",
+  "@reasonAllergenIngredientsUnverified": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "reasonAllergenMayContain": "यात {allergen} असू शकते, जे तुमच्या टाळण्याच्या यादीत आहे.",
   "@reasonAllergenMayContain": {
     "placeholders": {
@@ -1391,6 +1399,14 @@
   "@reasonCustomAlertUnknown": {
     "placeholders": {
       "alerts": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonDietIngredientsUnverified": "हे घटक सार्वजनिक डेटाबेसमधून घेतले आहेत आणि पॅकशी जुळवून पाहिलेले नाहीत. हे {diet} आहाराला अनुकूल आहे का ते लेबलवर तपासा.",
+  "@reasonDietIngredientsUnverified": {
+    "placeholders": {
+      "diet": {
         "type": "String"
       }
     }

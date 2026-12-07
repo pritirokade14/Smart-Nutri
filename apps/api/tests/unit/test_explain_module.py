@@ -637,8 +637,14 @@ def test_cache_key_is_anonymous_and_versioned(family_result, family_rows, produc
     assert key != explain_mod.cache_key(data, "explanation_v3", "sarvam-105b", "PROMPT edited")
 
 
-# Every engine reason code must be listed in explanation_v3.md. Exemptions: none.
-NOT_IN_RELEASED_PROMPT: set[str] = set()
+# Every engine reason code must be listed in explanation_v3.md, except the codes below, which
+# were added after v3 was released (prompts are never edited in place). The prompt already
+# says "A code you do not recognise: explain it only from its params, or leave it out", and the
+# verdict never depends on the explanation. List them in the next prompt version.
+NOT_IN_RELEASED_PROMPT: set[str] = {
+    "allergen_ingredients_unverified",
+    "diet_ingredients_unverified",
+}
 
 
 def test_prompt_lists_every_engine_reason_code():

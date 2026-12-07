@@ -1,6 +1,16 @@
 # PENDING CLINICIAN REVIEW — defaults from UK FSA (high-in), FSSAI Advertising & Claims Regs 2018 (claims), NHS (child sugar)
 min_extraction_confidence: 0.7
 allergen_may_contain_status: avoid
+# Open Food Facts ingredient lists are crowd-sourced and may be incomplete. Until a user checks
+# them against the pack with a label scan, a member with ANY allergy gets at least `unknown`
+# (allergen_ingredients_unverified) unless an allergen is found, and so does a member on one
+# of these diets (diet_ingredients_unverified) unless a violation is found. Jain and vegan
+# exclusions (onion, garlic, root vegetables; milk, ghee, honey) are the ones most often left
+# off a public list; veg and eggetarian are not listed, so their OFF verdicts are unchanged.
+# PENDING CLINICIAN REVIEW (SmartNutri working values, no external source).
+# The allergy status may be raised to avoid, never lowered below unknown (the engine refuses).
+allergen_unverified_status: unknown
+unverified_ingredients_diets: [jain, vegan]
 high_in:
   food:  {sugars_g: 22.5, fat_g: 17.5, sat_fat_g: 5.0, salt_g: 1.5}
   drink: {sugars_g: 11.25, fat_g: 8.75, sat_fat_g: 2.5, salt_g: 0.75}

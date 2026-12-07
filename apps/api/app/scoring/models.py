@@ -166,6 +166,13 @@ class Product:
     veg_mark: Literal["veg", "non_veg"] | None = None
     contains_sweeteners: bool = False
     extraction_confidence: float = 1.0
+    # False when the ingredients come from Open Food Facts (crowd-sourced, possibly incomplete)
+    # and no user has checked them against the pack with a label scan. A member with an
+    # allergy, or a diet in `unverified_ingredients_diets` (thresholds.yaml), then gets at
+    # least `unknown`, never `ok`, unless an allergen or diet violation is found (AGENTS.md
+    # rule 3). Set only by the Open Food Facts mapping; own-catalogue products (typed in or
+    # confirmed from a label scan) keep True.
+    ingredients_verified: bool = True
     # Nutri-Score 2023 only (EF1): score this GENERAL product with the beverage tables. The
     # official 2023 algorithm counts liquid milk as a beverage, but whether plain milk should
     # also get the per-100 ml drink thresholds of the OTHER rules is pending clinician review,

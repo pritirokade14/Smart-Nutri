@@ -471,6 +471,8 @@ def off_to_product(payload: dict, *, confidence: float) -> Product:
         veg_mark=None,
         contains_sweeteners=_contains_sweeteners(product),
         extraction_confidence=confidence,
+        # Crowd-sourced and not checked against the pack: never clears an allergy (rule 3).
+        ingredients_verified=False,
         nutriscore_beverage=_nutriscore_beverage(tags, category),
     )
 

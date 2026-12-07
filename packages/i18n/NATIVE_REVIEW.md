@@ -444,3 +444,8 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `members.allergy_chip`**: "{allergen} allergy", a chip on a Family row. Check "{allergen} से एलर्जी" / "{allergen} ॲलर्जी" with a typed allergy that is not on our list (shown as typed).
 - [ ] **hi/mr `members.incomplete_birth_year`**: a gentle nudge under a member with no year of birth. Check it reads as an invitation, not an error.
 - [ ] **hi/mr `members.form.section_about`, `members.form.section_health`**: section headings in the add and edit member form ("About them", "Health and allergies").
+
+## Unverified Open Food Facts ingredients (allergy and strict-diet safety)
+Machine drafts in hi and mr. Shown when a product's ingredients come from Open Food Facts and nobody has checked them against the pack with a label scan, for a member with an allergy (`{allergen}`) or a Jain or vegan diet (`{diet}`). The verdict is "Label unclear" (`unknown`).
+- [ ] **hi/mr `reason.allergen_ingredients_unverified`**: "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}." Check it is calm and plain (no alarm), that "सार्वजनिक डेटाबेस" reads naturally, and that the sentence does not agree in gender with `{allergen}` (hi "की जाँच" agrees with जाँच; mr "आहे का" is neutral).
+- [ ] **hi/mr `reason.diet_ingredients_unverified`**: the same for a diet ("Check the label to see if it fits the {diet} diet."). `{diet}` is a `diet.*` label (जैन, वीगन).

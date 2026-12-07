@@ -101,6 +101,7 @@ async def test_rejected_own_product_falls_through_to_off(db_session, fake_off):
     assert r.product_id is None
     assert r.attribution == "attribution.off"
     assert r.product.extraction_confidence == 0.9
+    assert r.product.ingredients_verified is False  # crowd-sourced, not checked against the pack
 
 
 async def test_fresh_cache_hit_no_off_call(db_session, fake_off):
@@ -172,6 +173,7 @@ def test_record_to_product_maps_values_and_never_invents():
     assert p.serving_size_g == 30
     assert p.veg_mark == "veg"
     assert p.extraction_confidence == 0.8
+    assert p.ingredients_verified is True  # own catalogue: typed or confirmed from the pack
 
 
 def test_record_to_product_confidence_defaults():

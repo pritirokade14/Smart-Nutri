@@ -1288,6 +1288,14 @@
       }
     }
   },
+  "reasonAllergenIngredientsUnverified": "ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल पर {allergen} की जाँच कर लें।",
+  "@reasonAllergenIngredientsUnverified": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "reasonAllergenMayContain": "इसमें {allergen} हो सकता है, जो आपकी बचने वाली सूची में है।",
   "@reasonAllergenMayContain": {
     "placeholders": {
@@ -1391,6 +1399,14 @@
   "@reasonCustomAlertUnknown": {
     "placeholders": {
       "alerts": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonDietIngredientsUnverified": "ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल देखकर जाँच लें कि यह {diet} आहार के अनुकूल है या नहीं।",
+  "@reasonDietIngredientsUnverified": {
+    "placeholders": {
+      "diet": {
         "type": "String"
       }
     }
