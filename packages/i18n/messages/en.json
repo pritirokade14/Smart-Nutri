@@ -13,7 +13,9 @@
     "error_title": "Something went wrong",
     "cancel": "Cancel",
     "close": "Close",
-    "open_settings": "Open settings"
+    "open_settings": "Open settings",
+    "decrease_amount": "Decrease amount",
+    "increase_amount": "Increase amount"
   },
   "auth": {
     "title": "Sign in",
@@ -839,7 +841,9 @@
     "no_mic": "We couldn't find a microphone on this device.",
     "you_asked": "You asked: {question}",
     "answer_title": "Answer",
-    "replay": "Play again"
+    "replay": "Play again",
+    "button_tap_start": "Tap to start asking",
+    "button_tap_stop": "Tap to stop and send"
   },
   "methodology": {
     "title": "How we score",

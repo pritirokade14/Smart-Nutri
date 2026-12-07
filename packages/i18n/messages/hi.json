@@ -13,7 +13,9 @@
     "error_title": "कुछ गड़बड़ हो गई",
     "cancel": "रद्द करें",
     "close": "बंद करें",
-    "open_settings": "सेटिंग्स खोलें"
+    "open_settings": "सेटिंग्स खोलें",
+    "decrease_amount": "मात्रा घटाएँ",
+    "increase_amount": "मात्रा बढ़ाएँ"
   },
   "auth": {
     "title": "साइन इन करें",
@@ -839,7 +841,9 @@
     "no_mic": "इस डिवाइस पर माइक्रोफ़ोन नहीं मिला।",
     "you_asked": "आपने पूछा: {question}",
     "answer_title": "जवाब",
-    "replay": "फिर से सुनें"
+    "replay": "फिर से सुनें",
+    "button_tap_start": "पूछना शुरू करने के लिए छुएँ",
+    "button_tap_stop": "रोकने और भेजने के लिए छुएँ"
   },
   "methodology": {
     "title": "हम कैसे जाँचते हैं",

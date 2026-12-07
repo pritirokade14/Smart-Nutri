@@ -353,3 +353,7 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `scan.hold_steady`**: "Hold steady"
 - [ ] **hi/mr `scan.torch_on`**: "Turn the torch on"
 - [ ] **hi/mr `scan.torch_off`**: "Turn the torch off"
+- [ ] **hi/mr `common.decrease_amount`**: "Decrease amount"
+- [ ] **hi/mr `common.increase_amount`**: "Increase amount"
+- [ ] **hi/mr `voice.button_tap_start`**: "Tap to start asking"
+- [ ] **hi/mr `voice.button_tap_stop`**: "Tap to stop and send"

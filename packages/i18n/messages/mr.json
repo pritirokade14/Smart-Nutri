@@ -13,7 +13,9 @@
     "error_title": "काहीतरी चुकले",
     "cancel": "रद्द करा",
     "close": "बंद करा",
-    "open_settings": "सेटिंग्ज उघडा"
+    "open_settings": "सेटिंग्ज उघडा",
+    "decrease_amount": "प्रमाण कमी करा",
+    "increase_amount": "प्रमाण वाढवा"
   },
   "auth": {
     "title": "साइन इन करा",
@@ -839,7 +841,9 @@
     "no_mic": "या डिव्हाइसवर मायक्रोफोन सापडला नाही.",
     "you_asked": "तुम्ही विचारले: {question}",
     "answer_title": "उत्तर",
-    "replay": "पुन्हा ऐका"
+    "replay": "पुन्हा ऐका",
+    "button_tap_start": "विचारणे सुरू करण्यासाठी स्पर्श करा",
+    "button_tap_stop": "थांबवून पाठवण्यासाठी स्पर्श करा"
   },
   "methodology": {
     "title": "आम्ही कसे तपासतो",
