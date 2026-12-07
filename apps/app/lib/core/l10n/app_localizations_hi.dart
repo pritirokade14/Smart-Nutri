@@ -2870,6 +2870,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'कैमरा नहीं मिला। आप बारकोड टाइप कर सकते हैं।';
 
   @override
+  String get scanHoldSteady => 'फ़ोन स्थिर रखें';
+
+  @override
   String get scanInvalid =>
       'बारकोड के नीचे लिखे 8, 12, 13 या 14 अंक दर्ज करें।';
 
@@ -2904,6 +2907,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanTitle => 'बारकोड स्कैन करें';
+
+  @override
+  String get scanTorchOff => 'टॉर्च बंद करें';
+
+  @override
+  String get scanTorchOn => 'टॉर्च चालू करें';
 
   @override
   String get searchHint =>

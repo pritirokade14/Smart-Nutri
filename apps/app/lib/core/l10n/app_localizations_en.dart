@@ -2860,6 +2860,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No camera found. You can type the barcode instead.';
 
   @override
+  String get scanHoldSteady => 'Hold steady';
+
+  @override
   String get scanInvalid =>
       'Enter the 8, 12, 13 or 14 digits under the barcode.';
 
@@ -2894,6 +2897,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanTitle => 'Scan a barcode';
+
+  @override
+  String get scanTorchOff => 'Turn the torch off';
+
+  @override
+  String get scanTorchOn => 'Turn the torch on';
 
   @override
   String get searchHint =>

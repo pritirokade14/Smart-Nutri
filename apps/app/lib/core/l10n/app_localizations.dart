@@ -4990,6 +4990,12 @@ abstract class AppLocalizations {
   /// **'No camera found. You can type the barcode instead.'**
   String get scanCameraUnavailable;
 
+  /// No description provided for @scanHoldSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold steady'**
+  String get scanHoldSteady;
+
   /// No description provided for @scanInvalid.
   ///
   /// In en, this message translates to:
@@ -5055,6 +5061,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan a barcode'**
   String get scanTitle;
+
+  /// No description provided for @scanTorchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch off'**
+  String get scanTorchOff;
+
+  /// No description provided for @scanTorchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch on'**
+  String get scanTorchOn;
 
   /// No description provided for @searchHint.
   ///
