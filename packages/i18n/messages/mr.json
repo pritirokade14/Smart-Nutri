@@ -536,7 +536,10 @@
       "height_invalid": "30 ते 250 सेमी दरम्यान उंची लिहा, किंवा रिकामे ठेवा.",
       "weight_invalid": "2 ते 300 किलो दरम्यान वजन लिहा, किंवा रिकामे ठेवा.",
       "allergen_invalid": "ॲलर्जीचे नाव 2 ते 40 अक्षरांचे असावे.",
-      "remove_allergy": "{allergen} काढा"
+      "remove_allergy": "{allergen} काढा",
+      "section_about": "या सदस्याबद्दल",
+      "section_health": "ॲलर्जी आणि आरोग्य",
+      "section_goal_body": "ध्येय आणि शरीर"
     },
     "relation": {
       "self": "तुम्ही",

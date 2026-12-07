@@ -536,7 +536,10 @@
       "height_invalid": "30 से 250 सेमी के बीच ऊँचाई लिखें, या खाली छोड़ें।",
       "weight_invalid": "2 से 300 किग्रा के बीच वज़न लिखें, या खाली छोड़ें।",
       "allergen_invalid": "एलर्जी का नाम 2 से 40 अक्षरों का होना चाहिए।",
-      "remove_allergy": "{allergen} हटाएँ"
+      "remove_allergy": "{allergen} हटाएँ",
+      "section_about": "इस सदस्य के बारे में",
+      "section_health": "एलर्जी और स्वास्थ्य",
+      "section_goal_body": "लक्ष्य और शरीर"
     },
     "relation": {
       "self": "आप",
