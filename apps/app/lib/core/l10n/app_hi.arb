@@ -792,19 +792,204 @@
   "labelTakePhoto": "फ़ोटो लें",
   "labelTitle": "लेबल की फ़ोटो लें",
   "labelUploading": "फ़ोटो अपलोड हो रही है…",
-  "landingCtaStart": "शुरू करें",
-  "landingEyebrow": "भारतीय परिवारों के लिए",
-  "landingHeroBody": "बारकोड स्कैन करें या लेबल की फ़ोटो लें। SmartNutri उसे पढ़कर हर व्यक्ति की उम्र, एलर्जी और खान-पान के हिसाब से जाँचता है, और कारण भी बताता है।",
-  "landingHeroTitle": "जानिए कि कोई पैकेटबंद खाना आपके परिवार के हर सदस्य के लिए सही है या नहीं",
+  "landingClaimsAltOats": "सादे सीरियल पैकेट के पास ओट्स और बादाम का कटोरा",
+  "landingClaimsAltSfBiscuit": "सादे कागज़ के पैकेट के पास गोल बिस्किट का ढेर",
+  "landingClaimsAltWheyPowder": "स्पोर्ट्स कपड़ों में एक महिला अपनी रसोई में सादा पाउच पकड़े हुए",
+  "landingClaimsBody": "हम पैकेट के सामने लिखे दावों को पोषण तालिका और FSSAI की सीमाओं से जाँचते हैं। हमारे तीन उदाहरण उत्पाद:",
+  "landingClaimsOnFront": "सामने लिखा है",
+  "landingClaimsTitle": "सामने लिखा है “{claim}”। लेबल पर प्रति 100 ग्राम {value} ग्राम चीनी है।",
+  "@landingClaimsTitle": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingCtaBody": "Android और वेब पर, English, हिंदी और मराठी में।",
+  "landingCtaPhotoAlt": "शाम को घर की रसोई में कोई अपने फ़ोन पर पैकेट जाँच रहा है",
+  "landingCtaTitle": "अगला स्नैक खरीदने से पहले उसे जाँच लें।",
+  "landingDemoBody": "कोई उत्पाद चुनें, फिर किसी व्यक्ति पर टैप करके देखें कि उसे यह जवाब क्यों मिला।",
+  "landingDemoExampleNote": "उदाहरण उत्पाद और उदाहरण लोग, SmartNutri के नियमों से जाँचे गए। ये आपके नतीजे नहीं हैं।",
+  "landingDemoHideWhy": "वापस",
+  "landingDemoHint": "स्वाइप करें या ऐरो की दबाएँ",
+  "landingDemoLive": "{product}। {summary}",
+  "@landingDemoLive": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoLiveItem": "{person}: {status}",
+  "@landingDemoLiveItem": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoNext": "अगला उत्पाद",
+  "landingDemoNoReasons": "इस व्यक्ति के लिए किसी नियम ने कुछ भी चिह्नित नहीं किया।",
+  "landingDemoOnFront": "सामने लिखा है: {claim}",
+  "@landingDemoOnFront": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPersonAlertChild": "बच्चा, 9",
+  "landingDemoPersonBpParent": "ब्लड प्रेशर",
+  "landingDemoPersonDetailAlertChild": "9 साल का बच्चा, अतिरिक्त चीनी और कृत्रिम मिठास से परहेज़",
+  "landingDemoPersonDetailBpParent": "70 साल के माता-पिता, हाई ब्लड प्रेशर के साथ",
+  "landingDemoPersonDetailDiabeticAdult": "52 साल के वयस्क, डायबिटीज़ के साथ",
+  "landingDemoPersonDetailPeanutAllergic": "मूँगफली से एलर्जी वाले वयस्क",
+  "landingDemoPersonDetailVeganAdult": "वीगन खाना खाने वाले वयस्क",
+  "landingDemoPersonDetailWeightLossAdult": "वज़न घटा रहे वयस्क",
+  "landingDemoPersonDiabeticAdult": "ब्लड शुगर",
+  "landingDemoPersonPeanutAllergic": "मूँगफली से एलर्जी",
+  "landingDemoPersonVeganAdult": "वीगन",
+  "landingDemoPersonWeightLossAdult": "वज़न घटाना",
+  "landingDemoPhotoAltCola": "बर्फ़ के साथ कोला का गिलास",
+  "landingDemoPhotoAltCurd": "चम्मच के साथ मिट्टी के कटोरे में ताज़ा दही",
+  "landingDemoPhotoAltNamkeen": "मूँगफली और करी पत्ते वाले नमकीन मिक्सचर का कटोरा",
+  "landingDemoPhotoAltSfBiscuit": "चाय के कप के पास प्लेट में गोल बिस्किट",
+  "landingDemoPosition": "{total} में से {current}",
+  "@landingDemoPosition": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPrev": "पिछला उत्पाद",
+  "landingDemoProductCola": "कोला",
+  "landingDemoProductCurd": "दही",
+  "landingDemoProductNamkeen": "नमकीन",
+  "landingDemoProductSfBiscuit": "शुगर-फ़्री बिस्किट",
+  "landingDemoShowWhy": "क्यों?",
+  "landingDemoTitle": "खुद आज़माएँ",
+  "landingGoalsAltAllergyDiet": "दुकान की शेल्फ़ के सामने पैकेट पकड़े हुए हाथ",
+  "landingGoalsAltEatBetter": "दुकान की शेल्फ़ पर स्नैक्स के पैकेट",
+  "landingGoalsAltFamily": "फल, सब्ज़ियों, दूध और राशन से भरी टोकरी",
+  "landingGoalsAltGym": "जिम की बेंच पर प्रोटीन पाउडर का डिब्बा और शेकर",
+  "landingGoalsAltHealthCondition": "एक बुज़ुर्ग महिला अपनी रसोई में पैकेट का लेबल पढ़ रही हैं",
+  "landingGoalsAltWeightLoss": "रोटी, दाल, दही और सलाद वाली थाली",
+  "landingGoalsBody": "साइन अप करते समय अधिकतम तीन चुनें। हर जवाब के पीछे के नियम सबके लिए एक जैसे हैं।",
+  "landingGoalsPanelAllergyDiet": "एलर्जन चिह्नित करता है और शाकाहारी, वीगन और जैन जाँचता है। अगर हम सामग्री नहीं पढ़ पाते, तो साफ़ बताते हैं। कभी ठीक नहीं कहते।",
+  "landingGoalsPanelEatBetter": "उत्पादों की तुलना करें और लेबल की हर पंक्ति समझें।",
+  "landingGoalsPanelFamily": "बच्चों, माता-पिता या दादा-दादी को जोड़ें। एक ही उत्पाद के लिए हर व्यक्ति को अपना जवाब मिलता है।",
+  "landingGoalsPanelGym": "प्रति सर्विंग, प्रति 100 ग्राम और प्रति 100 kcal प्रोटीन, और प्रोटीन के दावे लेबल से जाँचे हुए।",
+  "landingGoalsPanelHealthCondition": "डायबिटीज़, प्री-डायबिटीज़, PCOS या हाई ब्लड प्रेशर के हिसाब से चीनी, नमक और फ़ैट जाँचता है।",
+  "landingGoalsPanelWeightLoss": "कैलोरी, चीनी और प्रोटीन देखें, और कटोरी और रोटी में खाने की डायरी रखें।",
+  "landingGoalsTitle": "आपके लक्ष्य के लिए बना, लक्ष्य जो भी हो।",
+  "landingHeroAnswerNote": "उदाहरण उत्पाद, ऐप वाले नियमों से ही जाँचा गया।",
+  "landingHeroAnswerTitle": "एक पैकेट। तीन जवाब।",
+  "landingHeroCanvasLabel": "Sugar Free लिखा बिस्किट का पैकेट पलटकर अपना लेबल दिखाता है, और SmartNutri उसमें माल्टोडेक्सट्रिन, पाम ऑयल और नमक को चिह्नित करता है।",
+  "landingHeroCtaDemo": "एक उदाहरण आज़माएँ",
+  "landingHeroCtaStart": "शुरू करें",
+  "landingHeroFoundMaltodextrin": "माल्टोडेक्सट्रिन",
+  "landingHeroFoundMaltodextrinNote": "दूसरे नाम से लिखी चीनी",
+  "landingHeroFoundPalm": "पाम ऑयल",
+  "landingHeroFoundPalmNote": "सैचुरेटेड फ़ैट ज़्यादा: प्रति 100 ग्राम {value} ग्राम",
+  "@landingHeroFoundPalmNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundSalt": "नमक",
+  "landingHeroFoundSaltNote": "प्रति 100 ग्राम {value} ग्राम",
+  "@landingHeroFoundSaltNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundTitle": "SmartNutri को लेबल पर क्या मिला",
+  "landingHeroGoalBpParent": "ब्लड प्रेशर",
+  "landingHeroGoalBuildMuscleAdult": "मांसपेशियाँ बनाना",
+  "landingHeroGoalDiabeticAdult": "ब्लड शुगर",
+  "landingHeroLabelTitle": "पैकेट का पिछला हिस्सा",
+  "landingHeroLead": "SmartNutri लेबल पढ़ता है और उसे आपकी सेहत, डाइट और एलर्जी से मिलाकर देखता है, उनके लिए भी जिनके लिए आप खाना खरीदते हैं। English, हिंदी और मराठी में।",
+  "landingHeroScrollHint": "स्क्रॉल करें",
+  "landingHeroStageAnswer": "अपना जवाब पाएँ",
+  "landingHeroStagePick": "पैकेट उठाएँ",
+  "landingHeroStageScan": "लेबल स्कैन करें",
+  "landingHeroStageTurn": "उसे पलटें",
+  "landingHeroStagesLabel": "स्क्रॉल करने पर क्या होता है",
+  "landingHeroTitle": "कोई भी पैकेटबंद खाना स्कैन करें। जानें कि यह आपके लिए सही है या नहीं।",
+  "landingHowAltAnswer": "दुकान के गलियारे में एक आदमी पैकेट पढ़ रहा है",
+  "landingHowAltCheck": "मेज़ पर बैठी एक महिला फ़ोन पर लेबल की जानकारी जाँच रही है",
+  "landingHowAltScan": "दुकान की शेल्फ़ पर एक पैकेट के पास फ़ोन पकड़ा हुआ हाथ",
+  "landingHowStep1Body": "दुकान में या घर पर, फ़ोन को पैकेट की ओर करें। अगर हम उत्पाद को अभी नहीं जानते, तो लेबल की एक फ़ोटो काफ़ी है।",
+  "landingHowStep1Title": "बारकोड स्कैन करें, या लेबल की फ़ोटो लें",
+  "landingHowStep2Body": "हमने लेबल से जो आँकड़े पढ़े, वे आप देखते हैं और उनकी पुष्टि करते हैं। आपकी पुष्टि के बिना कुछ भी सहेजा नहीं जाता।",
+  "landingHowStep2Title": "हमने जो पढ़ा, उसे जाँचें",
+  "landingHowStep3Body": "{ok}, {caution}, {avoid} या {unknown}, आपके और आपके जोड़े हर व्यक्ति के लिए, सरल शब्दों में कारणों के साथ।",
+  "@landingHowStep3Body": {
+    "placeholders": {
+      "avoid": {
+        "type": "String"
+      },
+      "caution": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      },
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHowStep3Title": "हर व्यक्ति के लिए जवाब पाएँ",
+  "landingHowStepLabel": "चरण {n}",
+  "@landingHowStepLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "landingHowTitle": "यह कैसे काम करता है",
   "landingMetaDescription": "पैकेटबंद खाना स्कैन करें और देखें कि यह आपके परिवार के हर सदस्य के लिए ठीक है या नहीं, कारणों के साथ। यह जानकारी है, चिकित्सकीय सलाह नहीं।",
   "landingMetaTitle": "SmartNutri AI – क्या यह पैकेटबंद खाना आपके परिवार के लिए सही है?",
-  "landingStep1Body": "बारकोड स्कैन करें, या पैक पर छपे पोषण लेबल की फ़ोटो लें।",
-  "landingStep1Title": "स्कैन करें या फ़ोटो लें",
-  "landingStep2Body": "कुछ भी सहेजने से पहले आप लेबल की जानकारी की पुष्टि करते हैं।",
-  "landingStep2Title": "हमने जो पढ़ा, उसे जाँचें",
-  "landingStep3Body": "परिवार के हर सदस्य के लिए आसान नतीजा पाएँ, साथ में सरल शब्दों में कारण।",
-  "landingStep3Title": "देखें कि यह किसके लिए ठीक है",
+  "landingNavDemo": "आज़माएँ",
+  "landingNavGoals": "आपका लक्ष्य",
+  "landingNavHow": "यह कैसे काम करता है",
+  "landingPortalWord": "पारदर्शी",
+  "landingTrustAdviceBody": "SmartNutri लेबल पढ़ने में आपकी मदद करता है। यह किसी बीमारी की पहचान या इलाज नहीं करता। अपनी डाइट के बारे में अपने डॉक्टर या डाइटिशियन से पूछें।",
+  "landingTrustAdviceTitle": "यह जानकारी है, चिकित्सकीय सलाह नहीं",
+  "landingTrustBody": "हर जवाब प्रकाशित पोषण नियमों से आता है। AI सिर्फ़ कारण को सरल शब्दों में बताता है। वह जवाब कभी नहीं बदल सकता।",
+  "landingTrustIndiaBody": "आपकी प्रोफ़ाइल मुंबई में रखी जाती हैं। जब कोई AI मॉडल स्वास्थ्य जानकारी देखता है, तो वह भारत में चलता है और नाम हटा दिए जाते हैं।",
+  "landingTrustIndiaTitle": "आपका स्वास्थ्य डेटा भारत में रहता है",
+  "landingTrustRulesLink": "पढ़ें कि हम स्कोर कैसे देते हैं",
+  "landingTrustTitle1": "नियम तय करते हैं।",
+  "landingTrustTitle2": "AI सिर्फ़ समझाता है।",
+  "landingTrustUnknownBody": "अगर हम सामग्री साफ़ नहीं पढ़ पाते, तो जवाब “{unknown}” होता है, कभी ठीक नहीं। अंदाज़े पर किसी एलर्जी को कभी ठीक नहीं कहा जाता।",
+  "@landingTrustUnknownBody": {
+    "placeholders": {
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingTrustUnknownTitle": "अनजान का मतलब सुरक्षित नहीं",
   "languageEn": "English",
   "languageHi": "हिन्दी",
   "languageLabel": "भाषा",

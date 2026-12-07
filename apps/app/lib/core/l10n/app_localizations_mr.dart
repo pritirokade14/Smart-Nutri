@@ -1825,18 +1825,335 @@ class AppLocalizationsMr extends AppLocalizations {
   String get labelUploading => 'फोटो अपलोड होत आहे…';
 
   @override
-  String get landingCtaStart => 'सुरुवात करा';
+  String get landingClaimsAltOats =>
+      'साध्या सिरीयल पाकिटाशेजारी ओट्स आणि बदामांचा वाडगा';
 
   @override
-  String get landingEyebrow => 'भारतीय कुटुंबांसाठी';
+  String get landingClaimsAltSfBiscuit =>
+      'साध्या कागदी पाकिटाशेजारी गोल बिस्किटांची चळत';
 
   @override
-  String get landingHeroBody =>
-      'बारकोड स्कॅन करा किंवा लेबलचा फोटो घ्या. SmartNutri ते वाचून प्रत्येक व्यक्तीचे वय, ॲलर्जी आणि आहार यांनुसार तपासते आणि कारणही सांगते.';
+  String get landingClaimsAltWheyPowder =>
+      'स्पोर्ट्स कपड्यांतील एक महिला स्वयंपाकघरात साधा पाउच धरून आहे';
+
+  @override
+  String get landingClaimsBody =>
+      'पाकिटाच्या समोरील दावे आम्ही पोषण तक्ता आणि FSSAI मर्यादांशी तपासतो. आमची तीन उदाहरण उत्पादने:';
+
+  @override
+  String get landingClaimsOnFront => 'समोर लिहिले आहे';
+
+  @override
+  String landingClaimsTitle(String claim, String value) {
+    return 'समोर लिहिले आहे “$claim”. लेबलवर दर 100 ग्रॅममध्ये $value ग्रॅम साखर आहे.';
+  }
+
+  @override
+  String get landingCtaBody => 'Android आणि वेबवर, English, हिंदी आणि मराठीत.';
+
+  @override
+  String get landingCtaPhotoAlt =>
+      'संध्याकाळी घरच्या स्वयंपाकघरात कोणीतरी फोनवर पाकीट तपासत आहे';
+
+  @override
+  String get landingCtaTitle => 'पुढचा स्नॅक खरेदी करण्यापूर्वी तो तपासा.';
+
+  @override
+  String get landingDemoBody =>
+      'एखादे उत्पादन निवडा, मग एखाद्या व्यक्तीवर टॅप करून त्यांना हे उत्तर का मिळाले ते पाहा.';
+
+  @override
+  String get landingDemoExampleNote =>
+      'उदाहरण उत्पादने आणि उदाहरण व्यक्ती, SmartNutri च्या नियमांनी तपासलेले. हे तुमचे निकाल नाहीत.';
+
+  @override
+  String get landingDemoHideWhy => 'मागे';
+
+  @override
+  String get landingDemoHint => 'स्वाइप करा किंवा ॲरो की वापरा';
+
+  @override
+  String landingDemoLive(String product, String summary) {
+    return '$product. $summary';
+  }
+
+  @override
+  String landingDemoLiveItem(String person, String status) {
+    return '$person: $status';
+  }
+
+  @override
+  String get landingDemoNext => 'पुढील उत्पादन';
+
+  @override
+  String get landingDemoNoReasons =>
+      'या व्यक्तीसाठी कोणत्याही नियमाने काहीही दाखवले नाही.';
+
+  @override
+  String landingDemoOnFront(String claim) {
+    return 'समोर लिहिले आहे: $claim';
+  }
+
+  @override
+  String get landingDemoPersonAlertChild => 'मूल, 9';
+
+  @override
+  String get landingDemoPersonBpParent => 'रक्तदाब';
+
+  @override
+  String get landingDemoPersonDetailAlertChild =>
+      '9 वर्षांचे मूल, जास्तीची साखर आणि कृत्रिम गोडवा टाळणारे';
+
+  @override
+  String get landingDemoPersonDetailBpParent =>
+      '70 वर्षांचे पालक, उच्च रक्तदाब असलेले';
+
+  @override
+  String get landingDemoPersonDetailDiabeticAdult =>
+      '52 वर्षांची प्रौढ व्यक्ती, मधुमेह असलेली';
+
+  @override
+  String get landingDemoPersonDetailPeanutAllergic =>
+      'शेंगदाण्याची ॲलर्जी असलेली प्रौढ व्यक्ती';
+
+  @override
+  String get landingDemoPersonDetailVeganAdult =>
+      'वीगन आहार घेणारी प्रौढ व्यक्ती';
+
+  @override
+  String get landingDemoPersonDetailWeightLossAdult =>
+      'वजन कमी करणारी प्रौढ व्यक्ती';
+
+  @override
+  String get landingDemoPersonDiabeticAdult => 'रक्तातील साखर';
+
+  @override
+  String get landingDemoPersonPeanutAllergic => 'शेंगदाण्याची ॲलर्जी';
+
+  @override
+  String get landingDemoPersonVeganAdult => 'वीगन';
+
+  @override
+  String get landingDemoPersonWeightLossAdult => 'वजन कमी करणे';
+
+  @override
+  String get landingDemoPhotoAltCola => 'बर्फ घातलेला कोलाचा ग्लास';
+
+  @override
+  String get landingDemoPhotoAltCurd => 'चमच्यासह मातीच्या वाडग्यात ताजे दही';
+
+  @override
+  String get landingDemoPhotoAltNamkeen =>
+      'शेंगदाणे आणि कढीपत्ता असलेल्या नमकीन चिवड्याचा वाडगा';
+
+  @override
+  String get landingDemoPhotoAltSfBiscuit =>
+      'चहाच्या कपाशेजारी ताटलीत गोल बिस्किटे';
+
+  @override
+  String landingDemoPosition(String current, String total) {
+    return '$total पैकी $current';
+  }
+
+  @override
+  String get landingDemoPrev => 'मागील उत्पादन';
+
+  @override
+  String get landingDemoProductCola => 'कोला';
+
+  @override
+  String get landingDemoProductCurd => 'दही';
+
+  @override
+  String get landingDemoProductNamkeen => 'नमकीन';
+
+  @override
+  String get landingDemoProductSfBiscuit => 'शुगर-फ्री बिस्किटे';
+
+  @override
+  String get landingDemoShowWhy => 'का?';
+
+  @override
+  String get landingDemoTitle => 'स्वतः वापरून पाहा';
+
+  @override
+  String get landingGoalsAltAllergyDiet =>
+      'दुकानाच्या शेल्फसमोर पाकीट धरलेले हात';
+
+  @override
+  String get landingGoalsAltEatBetter =>
+      'दुकानाच्या शेल्फवरील स्नॅक्सची पाकिटे';
+
+  @override
+  String get landingGoalsAltFamily =>
+      'फळे, भाज्या, दूध आणि किराणा भरलेली टोपली';
+
+  @override
+  String get landingGoalsAltGym =>
+      'जिमच्या बाकावर प्रोटीन पावडरचा डबा आणि शेकर';
+
+  @override
+  String get landingGoalsAltHealthCondition =>
+      'एक ज्येष्ठ महिला स्वयंपाकघरात पाकिटाचे लेबल वाचत आहेत';
+
+  @override
+  String get landingGoalsAltWeightLoss =>
+      'चपाती, वरण, दही आणि कोशिंबीर असलेले ताट';
+
+  @override
+  String get landingGoalsBody =>
+      'साइन अप करताना जास्तीत जास्त तीन निवडा. प्रत्येक उत्तरामागचे नियम सर्वांसाठी सारखेच आहेत.';
+
+  @override
+  String get landingGoalsPanelAllergyDiet =>
+      'ॲलर्जन दाखवते आणि शाकाहारी, वीगन आणि जैन तपासते. घटक वाचता आले नाहीत, तर आम्ही तसे सांगतो. कधीही ठीक म्हणत नाही.';
+
+  @override
+  String get landingGoalsPanelEatBetter =>
+      'उत्पादनांची तुलना करा आणि लेबलची प्रत्येक ओळ समजून घ्या.';
+
+  @override
+  String get landingGoalsPanelFamily =>
+      'मुले, आई-वडील किंवा आजी-आजोबा जोडा. एकाच उत्पादनासाठी प्रत्येकाला स्वतःचे उत्तर मिळते.';
+
+  @override
+  String get landingGoalsPanelGym =>
+      'दर सर्व्हिंग, दर 100 ग्रॅम आणि दर 100 kcal प्रथिने, आणि प्रथिनांचे दावे लेबलशी तपासलेले.';
+
+  @override
+  String get landingGoalsPanelHealthCondition =>
+      'मधुमेह, प्री-डायबिटीस, PCOS किंवा उच्च रक्तदाबानुसार साखर, मीठ आणि फॅट तपासते.';
+
+  @override
+  String get landingGoalsPanelWeightLoss =>
+      'कॅलरी, साखर आणि प्रथिने पाहा, आणि वाटी आणि चपातीमध्ये आहाराची डायरी ठेवा.';
+
+  @override
+  String get landingGoalsTitle =>
+      'तुमच्या ध्येयासाठी बनवलेले, ध्येय कोणतेही असो.';
+
+  @override
+  String get landingHeroAnswerNote =>
+      'उदाहरण उत्पादन, ॲपमधील त्याच नियमांनी तपासलेले.';
+
+  @override
+  String get landingHeroAnswerTitle => 'एक पाकीट. तीन उत्तरे.';
+
+  @override
+  String get landingHeroCanvasLabel =>
+      'Sugar Free लिहिलेले बिस्किटाचे पाकीट उलटून त्याचे लेबल दाखवते, आणि SmartNutri त्यातील माल्टोडेक्स्ट्रिन, पाम तेल आणि मीठ ठळक करते.';
+
+  @override
+  String get landingHeroCtaDemo => 'एक उदाहरण वापरून पाहा';
+
+  @override
+  String get landingHeroCtaStart => 'सुरुवात करा';
+
+  @override
+  String get landingHeroFoundMaltodextrin => 'माल्टोडेक्स्ट्रिन';
+
+  @override
+  String get landingHeroFoundMaltodextrinNote => 'दुसऱ्या नावाने लिहिलेली साखर';
+
+  @override
+  String get landingHeroFoundPalm => 'पाम तेल';
+
+  @override
+  String landingHeroFoundPalmNote(String value) {
+    return 'सॅच्युरेटेड फॅट जास्त: दर 100 ग्रॅममध्ये $value ग्रॅम';
+  }
+
+  @override
+  String get landingHeroFoundSalt => 'मीठ';
+
+  @override
+  String landingHeroFoundSaltNote(String value) {
+    return 'दर 100 ग्रॅममध्ये $value ग्रॅम';
+  }
+
+  @override
+  String get landingHeroFoundTitle => 'SmartNutri ला लेबलवर काय सापडले';
+
+  @override
+  String get landingHeroGoalBpParent => 'रक्तदाब';
+
+  @override
+  String get landingHeroGoalBuildMuscleAdult => 'स्नायू वाढवणे';
+
+  @override
+  String get landingHeroGoalDiabeticAdult => 'रक्तातील साखर';
+
+  @override
+  String get landingHeroLabelTitle => 'पाकिटाची मागची बाजू';
+
+  @override
+  String get landingHeroLead =>
+      'SmartNutri लेबल वाचते आणि ते तुमचे आरोग्य, आहार आणि ॲलर्जी यांच्याशी जुळवून पाहते, ज्यांच्यासाठी तुम्ही खरेदी करता त्यांच्यासाठीही. English, हिंदी आणि मराठीत.';
+
+  @override
+  String get landingHeroScrollHint => 'स्क्रोल करा';
+
+  @override
+  String get landingHeroStageAnswer => 'तुमचे उत्तर मिळवा';
+
+  @override
+  String get landingHeroStagePick => 'पाकीट उचला';
+
+  @override
+  String get landingHeroStageScan => 'लेबल स्कॅन करा';
+
+  @override
+  String get landingHeroStageTurn => 'ते उलटा';
+
+  @override
+  String get landingHeroStagesLabel => 'स्क्रोल करताना काय होते';
 
   @override
   String get landingHeroTitle =>
-      'पॅकबंद अन्न तुमच्या कुटुंबातील प्रत्येक सदस्यासाठी योग्य आहे का, ते जाणून घ्या';
+      'कोणताही पॅकबंद पदार्थ स्कॅन करा. तो तुमच्यासाठी योग्य आहे का ते जाणून घ्या.';
+
+  @override
+  String get landingHowAltAnswer => 'दुकानातील रांगेत एक माणूस पाकीट वाचत आहे';
+
+  @override
+  String get landingHowAltCheck =>
+      'टेबलाजवळ बसलेली एक महिला फोनवर लेबलची माहिती तपासत आहे';
+
+  @override
+  String get landingHowAltScan =>
+      'दुकानाच्या शेल्फवरील पाकिटाशेजारी फोन धरलेला हात';
+
+  @override
+  String get landingHowStep1Body =>
+      'दुकानात किंवा घरी, फोन पाकिटाकडे धरा. आम्हाला उत्पादन अजून माहीत नसेल, तर लेबलचा एक फोटो पुरेसा आहे.';
+
+  @override
+  String get landingHowStep1Title => 'बारकोड स्कॅन करा, किंवा लेबलचा फोटो घ्या';
+
+  @override
+  String get landingHowStep2Body =>
+      'आम्ही लेबलवरून वाचलेले आकडे तुम्ही पाहता आणि त्यांची खात्री करता. तुम्ही खात्री करेपर्यंत काहीही जतन होत नाही.';
+
+  @override
+  String get landingHowStep2Title => 'आम्ही काय वाचले ते तपासा';
+
+  @override
+  String landingHowStep3Body(
+    String avoid,
+    String caution,
+    String ok,
+    String unknown,
+  ) {
+    return '$ok, $caution, $avoid किंवा $unknown, तुमच्यासाठी आणि तुम्ही जोडलेल्या प्रत्येक व्यक्तीसाठी, सोप्या शब्दांतील कारणांसह.';
+  }
+
+  @override
+  String get landingHowStep3Title => 'प्रत्येक व्यक्तीसाठी उत्तर मिळवा';
+
+  @override
+  String landingHowStepLabel(String n) {
+    return 'पायरी $n';
+  }
 
   @override
   String get landingHowTitle => 'हे कसे काम करते';
@@ -1850,25 +2167,51 @@ class AppLocalizationsMr extends AppLocalizations {
       'SmartNutri AI – हे पॅकबंद अन्न तुमच्या कुटुंबासाठी योग्य आहे का?';
 
   @override
-  String get landingStep1Body =>
-      'बारकोड स्कॅन करा, किंवा पाकिटावरील पोषण लेबलचा फोटो घ्या.';
+  String get landingNavDemo => 'वापरून पाहा';
 
   @override
-  String get landingStep1Title => 'स्कॅन करा किंवा फोटो घ्या';
+  String get landingNavGoals => 'तुमचे ध्येय';
 
   @override
-  String get landingStep2Body =>
-      'काहीही जतन करण्यापूर्वी तुम्ही लेबलवरील माहितीची खात्री करता.';
+  String get landingNavHow => 'हे कसे काम करते';
 
   @override
-  String get landingStep2Title => 'आम्ही काय वाचले ते तपासा';
+  String get landingPortalWord => 'पारदर्शक';
 
   @override
-  String get landingStep3Body =>
-      'कुटुंबातील प्रत्येक सदस्यासाठी सोपा निकाल मिळवा, सोप्या शब्दांतील कारणांसह.';
+  String get landingTrustAdviceBody =>
+      'SmartNutri तुम्हाला लेबल वाचायला मदत करते. ते कोणत्याही आजाराचे निदान किंवा उपचार करत नाही. तुमच्या आहाराबद्दल तुमच्या डॉक्टरांना किंवा आहारतज्ज्ञांना विचारा.';
 
   @override
-  String get landingStep3Title => 'हे कोणासाठी योग्य आहे ते पाहा';
+  String get landingTrustAdviceTitle => 'ही माहिती आहे, वैद्यकीय सल्ला नाही';
+
+  @override
+  String get landingTrustBody =>
+      'प्रत्येक उत्तर प्रकाशित पोषण नियमांतून येते. AI फक्त कारण सोप्या शब्दांत सांगते. ते उत्तर कधीही बदलू शकत नाही.';
+
+  @override
+  String get landingTrustIndiaBody =>
+      'तुमच्या प्रोफाइल मुंबईत ठेवल्या जातात. एखादे AI मॉडेल आरोग्याची माहिती पाहते, तेव्हा ते भारतात चालते आणि नावे काढून टाकली जातात.';
+
+  @override
+  String get landingTrustIndiaTitle => 'तुमचा आरोग्य डेटा भारतातच राहतो';
+
+  @override
+  String get landingTrustRulesLink => 'आम्ही स्कोर कसा देतो ते वाचा';
+
+  @override
+  String get landingTrustTitle1 => 'नियम ठरवतात.';
+
+  @override
+  String get landingTrustTitle2 => 'AI फक्त समजावते.';
+
+  @override
+  String landingTrustUnknownBody(String unknown) {
+    return 'घटक स्पष्ट वाचता आले नाहीत, तर उत्तर “$unknown” असते, कधीही ठीक नाही. अंदाजावर कोणत्याही ॲलर्जीला ठीक म्हटले जात नाही.';
+  }
+
+  @override
+  String get landingTrustUnknownTitle => 'अज्ञात म्हणजे सुरक्षित नाही';
 
   @override
   String get languageEn => 'English';
