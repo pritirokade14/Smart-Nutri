@@ -8,6 +8,7 @@ import { chipClass } from "@/components/ui/Chip";
 import { ConfirmDialog } from "@/components/ui/Dialog";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { hintClass, inputClass, labelClass } from "@/components/ui/field";
+import { RadioPill } from "@/components/ui/RadioPill";
 import { LoadingState } from "@/components/ui/Skeleton";
 import { errorKey } from "@/features/members/components/ConsentDialog";
 import type { ApiError } from "@/lib/api/errors";
@@ -232,28 +233,26 @@ function Loaded({ food }: { food?: CustomFoodOut }) {
         />
       </div>
 
-      <fieldset className="m-0 flex flex-wrap gap-4 border-0 p-0">
+      <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
         {(["g", "ml"] as const).map((b) => (
-          <label key={b} className="flex items-center gap-2 text-md">
-            <input
-              type="radio"
-              name="basis"
-              checked={basis === b}
-              onChange={() => setBasis(b)}
-            />
+          <RadioPill
+            key={b}
+            name="basis"
+            checked={basis === b}
+            onChange={() => setBasis(b)}
+          >
             {t(b === "g" ? "custom_food.basis_g" : "custom_food.basis_ml")}
-          </label>
+          </RadioPill>
         ))}
       </fieldset>
-      <fieldset className="m-0 flex flex-wrap gap-4 border-0 p-0">
+      <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
         {(["100", "serving"] as const).map((v) => (
-          <label key={v} className="flex items-center gap-2 text-md">
-            <input
-              type="radio"
-              name="values_per"
-              checked={valuesPer === v}
-              onChange={() => setValuesPer(v)}
-            />
+          <RadioPill
+            key={v}
+            name="values_per"
+            checked={valuesPer === v}
+            onChange={() => setValuesPer(v)}
+          >
             {t(
               v === "serving"
                 ? "foods.values_per.serving"
@@ -261,7 +260,7 @@ function Loaded({ food }: { food?: CustomFoodOut }) {
                   ? "foods.values_per.100ml"
                   : "foods.values_per.100g",
             )}
-          </label>
+          </RadioPill>
         ))}
       </fieldset>
       {valuesPer === "serving" ? (
@@ -280,22 +279,26 @@ function Loaded({ food }: { food?: CustomFoodOut }) {
         </div>
       ) : null}
 
-      {FIELDS.map(([k, label]) => (
-        <div key={k} className="space-y-1">
-          <label htmlFor={`${ids.name}-${k}`} className={labelClass}>
-            {t(label)}
-          </label>
-          <input
-            id={`${ids.name}-${k}`}
-            inputMode="decimal"
-            value={values[k]}
-            aria-invalid={invalid(k)}
-            onChange={(e) => setValues((v) => ({ ...v, [k]: e.target.value }))}
-            data-allow-digits
-            className={inputClass}
-          />
-        </div>
-      ))}
+      <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
+        {FIELDS.map(([k, label]) => (
+          <div key={k} className="space-y-1">
+            <label htmlFor={`${ids.name}-${k}`} className={labelClass}>
+              {t(label)}
+            </label>
+            <input
+              id={`${ids.name}-${k}`}
+              inputMode="decimal"
+              value={values[k]}
+              aria-invalid={invalid(k)}
+              onChange={(e) =>
+                setValues((v) => ({ ...v, [k]: e.target.value }))
+              }
+              data-allow-digits
+              className={inputClass}
+            />
+          </div>
+        ))}
+      </div>
       <p className={hintClass}>{t("foods.blank_is_unknown")}</p>
 
       {basis === "ml" ? (
@@ -399,7 +402,8 @@ function Loaded({ food }: { food?: CustomFoodOut }) {
             : t(errorKey(t, error))}
         </p>
       ) : null}
-      <div className="flex flex-wrap gap-2">
+      {/* Sticky above the bottom tab bar (4rem) on mobile. */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex flex-wrap gap-2 border-t border-border-default bg-surface-default px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
         <Button type="submit" disabled={save.isPending}>
           {t("custom_food.save")}
         </Button>
