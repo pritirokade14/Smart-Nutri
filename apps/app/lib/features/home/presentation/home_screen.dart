@@ -73,7 +73,7 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => refresh(ref),
-          child: ListView(
+          child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(
               SnTokens.space4,
@@ -81,61 +81,64 @@ class HomeScreen extends ConsumerWidget {
               SnTokens.space4,
               SnTokens.space5,
             ),
-            children: [
-              // The header: the brand mark, the greeting, More (every
-              // destination not in the tab bar, P9-R6) and the mode
-              // switcher (2–3 types).
-              Row(
-                children: [
-                  const _BrandMark(),
-                  const SizedBox(width: SnTokens.space3),
-                  Expanded(
-                    child: switch (me) {
-                      AsyncData(value: final m) => Text(
-                        _greeting(l10n, m),
-                        style: theme.textTheme.titleLarge,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      _ => Text(
-                        l10n.appName,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: SnColors.of(context).brandStrong,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // The header: the brand mark, the greeting, More (every
+                // destination not in the tab bar, P9-R6) and the mode
+                // switcher (2–3 types).
+                Row(
+                  children: [
+                    const _BrandMark(),
+                    const SizedBox(width: SnTokens.space3),
+                    Expanded(
+                      child: switch (me) {
+                        AsyncData(value: final m) => Text(
+                          _greeting(l10n, m),
+                          style: theme.textTheme.titleLarge,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    },
-                  ),
-                  IconButton(
-                    key: moreKey,
-                    tooltip: l10n.modesMore,
-                    icon: const Icon(Icons.apps_rounded),
-                    onPressed: () => showMoreMenu(context),
-                  ),
-                ],
-              ),
-              if (me case AsyncError(:final error) when !me.isLoading)
-                Card(
-                  child: ErrorState(
-                    message: localizedApiError(l10n, error),
-                    icon: Icons.cloud_off_rounded,
-                    onRetry: () => ref.invalidate(meProvider),
-                  ),
+                        _ => Text(
+                          l10n.appName,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: SnColors.of(context).brandStrong,
+                          ),
+                        ),
+                      },
+                    ),
+                    IconButton(
+                      key: moreKey,
+                      tooltip: l10n.modesMore,
+                      icon: const Icon(Icons.apps_rounded),
+                      onPressed: () => showMoreMenu(context),
+                    ),
+                  ],
                 ),
-              const Padding(
-                padding: EdgeInsets.only(top: SnTokens.space2),
-                child: ModeSwitcher(),
-              ),
-              const _ConsentUpdatesBanner(),
-              const SizedBox(height: SnTokens.space3),
-              const _CheckHero(),
-              const SizedBox(height: SnTokens.space3),
-              const _QuickActions(),
-              const _FamilyChips(),
-              const SizedBox(height: SnTokens.space4),
-              const HomeCards(),
-              const SizedBox(height: SnTokens.space3),
-              const DisclaimerFooter(),
-            ],
+                if (me case AsyncError(:final error) when !me.isLoading)
+                  Card(
+                    child: ErrorState(
+                      message: localizedApiError(l10n, error),
+                      icon: Icons.cloud_off_rounded,
+                      onRetry: () => ref.invalidate(meProvider),
+                    ),
+                  ),
+                const Padding(
+                  padding: EdgeInsets.only(top: SnTokens.space2),
+                  child: ModeSwitcher(),
+                ),
+                const _ConsentUpdatesBanner(),
+                const SizedBox(height: SnTokens.space3),
+                const _CheckHero(),
+                const SizedBox(height: SnTokens.space3),
+                const _QuickActions(),
+                const _FamilyChips(),
+                const SizedBox(height: SnTokens.space4),
+                const HomeCards(),
+                const SizedBox(height: SnTokens.space3),
+                const DisclaimerFooter(),
+              ],
+            ),
           ),
         ),
       ),
