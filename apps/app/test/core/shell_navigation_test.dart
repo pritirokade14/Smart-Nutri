@@ -134,9 +134,14 @@ void main() {
     await t.tap(_nav(en.navYouAndMore));
     await t.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
-    expect(find.text(en.profilePrivacyTitle), findsOneWidget);
+    expect(find.byKey(ProfileScreen.consentsKey), findsOneWidget);
+    expect(_selected(t), 4);
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
+    await t.pumpAndSettle();
     expect(find.text(en.consentHealthDataTitle), findsOneWidget);
     expect(_selected(t), 4);
+    await t.pageBack();
+    await t.pumpAndSettle();
 
     await t.tap(_nav(en.navHome));
     await t.pumpAndSettle();

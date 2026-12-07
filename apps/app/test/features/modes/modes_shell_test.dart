@@ -152,7 +152,9 @@ void main() {
     expect(find.text(en.errorUserTypeNotSelected), findsOneWidget);
   });
 
-  testWidgets('profile lists More first and the switcher', (t) async {
+  testWidgets('You & more lists every More destination and the switcher', (
+    t,
+  ) async {
     final me = FakeUserTypesMe(userTypesOut(types: ['gym', 'eat_better']));
     await pumpApp(t, FakeUserTypesApi(me: me), initial: '/profile');
     expect(find.byType(ProfileScreen), findsOneWidget);

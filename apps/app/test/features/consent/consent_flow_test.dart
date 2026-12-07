@@ -263,13 +263,15 @@ void main() {
     await _pump(t, consents);
     await t.tap(find.text(_l(t).navYouAndMore));
     await t.pumpAndSettle();
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(ConsentsSection.actionKey('health_data')));
     await t.pumpAndSettle();
     expect(
       [for (final r in consents.recorded) (r.purpose.json, r.granted)],
       [('health_data', false)],
     );
-    expect(find.byType(ProfileScreen), findsOneWidget);
+    expect(find.byType(ConsentsPage), findsOneWidget);
     expect(find.byType(ConsentScreen), findsNothing);
   });
 
@@ -277,6 +279,8 @@ void main() {
     final consents = FakeConsentsClient(granted: {'terms'});
     await _pump(t, consents);
     await t.tap(find.text(_l(t).navYouAndMore));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
     await t.pumpAndSettle();
     await t.tap(find.byKey(ConsentsSection.actionKey('terms')));
     await t.pumpAndSettle();
