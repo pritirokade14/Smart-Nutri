@@ -43,19 +43,19 @@ export type ShownExplanation = { text: string | null; tips: string[] };
  * What the explanation card shows, or null to hide it: hidden when the API
  * says `unavailable`, when there is nothing to show, or when any member token
  * can't be resolved. The account holder (or a member with no name) is
- * `you`; everyone else is their name as sent.
+ * `you`; everyone else is their trimmed name or relation (`memberLabel`).
  */
 export function explanationToShow(
   explanation: ExplanationOut | null | undefined,
   verdicts: readonly VerdictOut[],
-  you: string,
+  label: (v: VerdictOut) => string,
 ): ShownExplanation | null {
   if (explanation?.source !== "llm") return null;
   const byId = new Map(verdicts.map((v) => [v.member_id, v]));
   const nameOf = (id: string) => {
     const v = byId.get(id);
     if (!v) return null;
-    return v.is_primary || v.member_name === "" ? you : v.member_name;
+    return label(v);
   };
   const sub = (s: string) =>
     substituteMembers(s, explanation.member_refs ?? {}, nameOf);

@@ -119,14 +119,17 @@ describe("sf_biscuit per-member verdict cards", () => {
     );
   });
 
-  it("an empty name falls back to 'You' in the headline", () => {
+  it("an empty name falls back to the relation label, never 'You'", () => {
     const c = cases.find((x) => x.member === "no_age");
     if (!c) throw new Error("no_age");
-    renderCard({ ...c.verdict, member_name: "" }, "en");
+    renderCard(
+      { ...c.verdict, is_primary: false, relation: "spouse", member_name: "" },
+      "en",
+    );
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
       MESSAGES.en.verdict.for_member
         .replace("{status}", MESSAGES.en.status.unknown)
-        .replace("{name}", MESSAGES.en.result.you),
+        .replace("{name}", MESSAGES.en.share.relation.spouse),
     );
   });
 
