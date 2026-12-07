@@ -105,7 +105,7 @@ void main() {
     });
   }
 
-  testWidgets('a branch outside the bar shows the bar with Home selected', (
+  testWidgets('a branch outside the bar keeps "You & more" (last tab) lit', (
     t,
   ) async {
     final h = await _pumpMode(t, 'gym');
@@ -114,7 +114,7 @@ void main() {
     expect(find.byType(MembersListScreen), findsOneWidget);
     expect(
       t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      0,
+      layoutFor('gym').tabs.indexOf('profile'),
     );
   });
 

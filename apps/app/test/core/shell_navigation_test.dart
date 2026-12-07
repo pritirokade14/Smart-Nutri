@@ -102,7 +102,7 @@ void main() {
       en.navScan,
       en.navDiary,
       en.navFamily,
-      en.navProfile,
+      en.navYouAndMore,
     ]) {
       expect(_nav(label), findsOneWidget, reason: label);
     }
@@ -131,7 +131,7 @@ void main() {
     expect(find.text(en.membersAdd), findsOneWidget);
     expect(_selected(t), 3);
 
-    await t.tap(_nav(en.navProfile));
+    await t.tap(_nav(en.navYouAndMore));
     await t.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
     expect(find.text(en.profilePrivacyTitle), findsOneWidget);
@@ -161,6 +161,36 @@ void main() {
     expect(_selected(t), 2);
   });
 
+  testWidgets('Android back on another tab goes to Home; Home lets it exit', (
+    t,
+  ) async {
+    await _pump(t);
+    await t.tap(_nav(en.navFamily));
+    await t.pumpAndSettle();
+    expect(find.byType(MembersListScreen), findsOneWidget);
+
+    // The system back button: handled (not exiting) and back on Home.
+    final handled = await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(handled, isTrue);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(_selected(t), 0);
+
+    // On Home the shell no longer blocks the pop: the app may close.
+    final route = ModalRoute.of(t.element(find.byType(AppShell)))!;
+    expect(route.popDisposition, isNot(RoutePopDisposition.doNotPop));
+  });
+
+  testWidgets('large text shows only the selected tab label', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pump(t);
+    expect(
+      t.widget<NavigationBar>(find.byType(NavigationBar)).labelBehavior,
+      NavigationDestinationLabelBehavior.onlyShowSelected,
+    );
+  });
+
   testWidgets('home action cards open the scanner and label capture', (
     t,
   ) async {
@@ -183,7 +213,7 @@ void main() {
 
   testWidgets('sign out from Profile returns to sign-in', (t) async {
     await _pump(t);
-    await t.tap(_nav(en.navProfile));
+    await t.tap(_nav(en.navYouAndMore));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(
       find.text(en.authSignOut),
