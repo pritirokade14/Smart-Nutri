@@ -44,6 +44,7 @@ import { DayHeader } from "./DayHeader";
 import { DayMenu } from "./DayMenu";
 import { DiaryRings, type SummaryView } from "./DiaryRings";
 import { EditEntryDialog } from "./EditEntryDialog";
+import { SlotMenu } from "./SlotMenu";
 import { SlotSection } from "./SlotSection";
 import { WeekView } from "./WeekView";
 
@@ -276,47 +277,36 @@ export function DiaryView({
                 slot={s}
                 onEdit={setEditing}
                 actions={
-                  <span className="flex items-center gap-1">
-                    {s.entries.length > 0 ? (
+                  <span className="flex shrink-0 items-center gap-1">
+                    {!s.archived ? (
                       <Button
-                        variant="ghost"
+                        variant="secondary"
                         size="sm"
-                        onClick={() =>
+                        className="min-h-11"
+                        aria-label={t("diary.add_to_slot", {
+                          slot: slotLabel((k) => t(k), {
+                            labelKey: s.label_key,
+                            customLabel: s.custom_label,
+                          }),
+                        })}
+                        onClick={() => setAdding({ slotId: s.slot_id })}
+                      >
+                        {t("diary.add_short")}
+                      </Button>
+                    ) : null}
+                    {s.entries.length > 0 ? (
+                      <SlotMenu
+                        onCopy={() =>
                           setCopying({
                             kind: "meal",
                             fromDate: d.date,
                             fromSlotId: s.slot_id,
                           })
                         }
-                      >
-                        {t("diary.copy_meal")}
-                      </Button>
-                    ) : null}
-                    {s.entries.length > 0 ? (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        data-testid="save-meal-favourite"
-                        onClick={() =>
+                        onSaveFavourite={() =>
                           setSavingMeal({ date: d.date, slotId: s.slot_id })
                         }
-                      >
-                        {t("favourites.save_meal")}
-                      </Button>
-                    ) : null}
-                    {!s.archived ? (
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => setAdding({ slotId: s.slot_id })}
-                      >
-                        {t("diary.add_to_slot", {
-                          slot: slotLabel((k) => t(k), {
-                            labelKey: s.label_key,
-                            customLabel: s.custom_label,
-                          }),
-                        })}
-                      </Button>
+                      />
                     ) : null}
                   </span>
                 }
@@ -329,7 +319,7 @@ export function DiaryView({
             ) : null}
             {fromOff ? <OffAttribution barcode={null} /> : null}
           </div>
-          <div className="space-y-4 lg:order-2">
+          <div className="space-y-4 max-lg:order-first lg:order-2">
             {d.targets_status === "consent_required" ? (
               <ConsentCard onAgreed={() => void day.refetch()} />
             ) : null}

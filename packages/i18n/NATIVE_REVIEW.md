@@ -337,3 +337,8 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `targets.how.{weight_trend,weight_latest}`**: "Weight used: {value} kg (your trend)" and "(your latest weigh-in)", shown in "How we got this".
 - [ ] **hi/mr `error.{weight_out_of_range,weight_not_found,date_range_too_long}`**: error messages (Marathi uses ४०० and २ ते ३००).
 - [ ] **hi/mr `diary.view.progress`**: "Progress" as a third Diary view next to Day and Week ("प्रगति" in both, with a spelling difference). Check it is not read as a medical outcome.
+
+## UI polish 2026-12-08 (web fixes)
+Machine drafts in hi and mr.
+- [ ] **hi/mr `diary.meal_menu`**: "Meal options"
+- [ ] **hi/mr `diary.add_short`**: "+ Add"

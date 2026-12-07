@@ -288,6 +288,7 @@
   "customFoodServingSize": "सर्विंग का आकार",
   "customFoodTitle": "मेरा खाना",
   "diaryAdd": "खाना जोड़ें",
+  "diaryAddShort": "+ जोड़ें",
   "diaryAddToSlot": "{slot} में जोड़ें",
   "@diaryAddToSlot": {
     "placeholders": {
@@ -337,6 +338,7 @@
     }
   },
   "diaryMarkPartial": "आंशिक रूप से दर्ज किया हुआ चिह्नित करें",
+  "diaryMealMenu": "भोजन के विकल्प",
   "diaryMove": "दूसरे भोजन में ले जाएँ",
   "diaryNextDay": "अगला दिन",
   "diaryNoGuide": "अपनी दैनिक गाइड सेट करें, या बस खाना दर्ज करें।",

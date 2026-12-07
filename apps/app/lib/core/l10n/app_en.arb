@@ -288,6 +288,7 @@
   "customFoodServingSize": "Serving size",
   "customFoodTitle": "My food",
   "diaryAdd": "Add food",
+  "diaryAddShort": "+ Add",
   "diaryAddToSlot": "Add to {slot}",
   "@diaryAddToSlot": {
     "placeholders": {
@@ -337,6 +338,7 @@
     }
   },
   "diaryMarkPartial": "Mark as partly logged",
+  "diaryMealMenu": "Meal options",
   "diaryMove": "Move to another meal",
   "diaryNextDay": "Next day",
   "diaryNoGuide": "Set up your daily guide, or just log food.",

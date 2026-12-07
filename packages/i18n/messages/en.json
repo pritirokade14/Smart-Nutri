@@ -1308,7 +1308,9 @@
       "time_end": "End time"
     },
     "portion_line": "{quantity} {unit} · {grams} g",
-    "portion_line_ml": "{quantity} {unit} · {amount} ml"
+    "portion_line_ml": "{quantity} {unit} · {amount} ml",
+    "meal_menu": "Meal options",
+    "add_short": "+ Add"
   },
   "foods": {
     "blank_is_unknown": "Leave blank if you don't know. Blank is never counted as 0.",
