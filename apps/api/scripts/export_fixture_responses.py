@@ -124,7 +124,7 @@ _OFF_NUTRIMENTS = {
 
 
 def fixture_barcode(name: str) -> str:
-    """A fixed EAN-13 in the GS1 restricted-circulation range (prefix 20): never a real pack."""
+    """A fixed EAN-13 in the GS1 restricted-circulation range (prefix 20): not a GS1-allocated code; tests only use a stubbed OFF payload, never a live lookup."""
     body = f"20{fixture_id('barcode', name).int % 10**10:010d}"
     total = sum(int(d) * (3 if i % 2 else 1) for i, d in enumerate(body))
     return body + str((10 - total % 10) % 10)

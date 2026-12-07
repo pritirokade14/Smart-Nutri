@@ -197,15 +197,34 @@ void main() {
   testWidgets('OFF attribution hidden for our own catalogue products', (
     t,
   ) async {
+    var own = 0;
     for (final product in fixtureProducts()) {
       final body = analyzeFixture(product);
-      expect(body.product.source, ProductOutSource.smartnutri);
+      // Goldens served as an Open Food Facts lookup are covered below.
+      if (body.product.source != ProductOutSource.smartnutri) continue;
+      own++;
       await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
       await t.pumpAndSettle();
       expect(find.byType(OffAttribution), findsNothing, reason: product);
       expect(find.text(en.attributionOff), findsNothing);
       await t.pumpWidget(const SizedBox());
     }
+    expect(own, greaterThan(0));
+  });
+
+  testWidgets('OFF attribution shown for every golden served from Open Food '
+      'Facts', (t) async {
+    var off = 0;
+    for (final product in fixtureProducts()) {
+      final body = analyzeFixture(product);
+      if (body.product.source != ProductOutSource.openfoodfacts) continue;
+      off++;
+      await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
+      await t.pumpAndSettle();
+      expect(find.byType(OffAttribution), findsOneWidget, reason: product);
+      await t.pumpWidget(const SizedBox());
+    }
+    expect(off, greaterThan(0));
   });
 
   testWidgets('OFF attribution shown for openfoodfacts source and links to '
