@@ -290,7 +290,9 @@ OTHER_QUESTIONS: dict[tuple[str, ...], str] = {
     ),
     ("unverified_ingredients_diets",): (
         "Diets treated the same way (unknown unless a violation is found) for unchecked Open "
-        "Food Facts ingredients. Should veg or eggetarian be added?"
+        "Food Facts ingredients. Should veg or eggetarian be added? Custom alerts (for example "
+        "palm oil) are not covered and can still give ok on unchecked ingredients: should they "
+        "give unknown instead?"
     ),
 }
 

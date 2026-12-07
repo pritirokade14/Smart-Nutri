@@ -138,8 +138,7 @@
 |---|---|---|---|---|---|
 | `allergen_may_contain_status` | avoid | Is this rule appropriate? |  |  |  |
 | `allergen_unverified_status` | unknown | Open Food Facts ingredients nobody checked against the pack: a member with any allergy gets this status (never ok) unless the allergen is found. Keep unknown, or use avoid? (It can never be lower than unknown.) |  |  |  |
-| `unverified_ingredients_diets` | jain, vegan | Diets treated the same way (unknown unless a violation is found) for unchecked Open Food Facts ingredients. Should veg or eggetarian be added? |  |  |  |
-| custom alerts on unchecked ingredients | not applied | Custom alerts (for example palm oil) still give `ok` when Open Food Facts ingredients are unchecked. Should an unchecked list make a matching alert `unknown` instead? |  |  |  |
+| `unverified_ingredients_diets` | jain, vegan | Diets treated the same way (unknown unless a violation is found) for unchecked Open Food Facts ingredients. Should veg or eggetarian be added? Custom alerts (for example palm oil) are not covered and can still give ok on unchecked ingredients: should they give unknown instead? |  |  |  |
 | `conditions.blood_sugar.cardio_high_in` | salt, sat_fat | Is this rule appropriate? |  |  |  |
 | `conditions.weight_loss.caution_nutriscore` | D, E | Is this rule appropriate? |  |  |  |
 | `supplements.child_status` | caution | Is this rule appropriate? |  |  |  |
