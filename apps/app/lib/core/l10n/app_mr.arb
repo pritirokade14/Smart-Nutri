@@ -293,6 +293,7 @@
   "customFoodServingSize": "सर्व्हिंगचा आकार",
   "customFoodTitle": "माझा पदार्थ",
   "diaryAdd": "खाणे जोडा",
+  "diaryAddRecentFavourites": "अलीकडील आणि आवडते",
   "diaryAddToSlot": "{slot} मध्ये जोडा",
   "@diaryAddToSlot": {
     "placeholders": {

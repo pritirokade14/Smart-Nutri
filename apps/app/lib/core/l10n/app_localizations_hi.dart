@@ -705,6 +705,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get diaryAdd => 'खाना जोड़ें';
 
   @override
+  String get diaryAddRecentFavourites => 'हाल के और पसंदीदा';
+
+  @override
   String diaryAddToSlot(String slot) {
     return '$slot में जोड़ें';
   }

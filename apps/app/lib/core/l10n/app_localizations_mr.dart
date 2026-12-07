@@ -705,6 +705,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get diaryAdd => 'खाणे जोडा';
 
   @override
+  String get diaryAddRecentFavourites => 'अलीकडील आणि आवडते';
+
+  @override
   String diaryAddToSlot(String slot) {
     return '$slot मध्ये जोडा';
   }

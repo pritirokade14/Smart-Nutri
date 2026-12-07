@@ -293,6 +293,7 @@
   "customFoodServingSize": "Serving size",
   "customFoodTitle": "My food",
   "diaryAdd": "Add food",
+  "diaryAddRecentFavourites": "Recent and favourites",
   "diaryAddToSlot": "Add to {slot}",
   "@diaryAddToSlot": {
     "placeholders": {

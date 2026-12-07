@@ -700,6 +700,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryAdd => 'Add food';
 
   @override
+  String get diaryAddRecentFavourites => 'Recent and favourites';
+
+  @override
   String diaryAddToSlot(String slot) {
     return 'Add to $slot';
   }

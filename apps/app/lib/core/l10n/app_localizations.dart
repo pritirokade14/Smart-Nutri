@@ -1366,6 +1366,12 @@ abstract class AppLocalizations {
   /// **'Add food'**
   String get diaryAdd;
 
+  /// No description provided for @diaryAddRecentFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent and favourites'**
+  String get diaryAddRecentFavourites;
+
   /// No description provided for @diaryAddToSlot.
   ///
   /// In en, this message translates to:
