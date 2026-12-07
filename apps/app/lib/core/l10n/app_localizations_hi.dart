@@ -1564,6 +1564,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get historyToday => 'आज';
 
   @override
+  String get homeActionsAddMember => 'सदस्य जोड़ें';
+
+  @override
+  String get homeActionsCompare => 'तुलना करें';
+
+  @override
+  String get homeActionsLogFood => 'खाना दर्ज करें';
+
+  @override
+  String get homeActionsLogWeight => 'वज़न दर्ज करें';
+
+  @override
+  String get homeAddShort => 'जोड़ें';
+
+  @override
   String get homeCardsAllergyCheckAddCta => 'एलर्जी जोड़ें';
 
   @override
@@ -1653,14 +1668,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeCardsWeeklyFamilyTitle => 'इस सप्ताह';
 
   @override
+  String get homeCheckingFor => 'इनके लिए जाँच';
+
+  @override
+  String get homeHeroBody => 'एक ही बार में पूरे परिवार के लिए पैक जाँचें।';
+
+  @override
+  String get homeHeroTitle => 'क्या यह खाना हमारे लिए सही है?';
+
+  @override
   String get homeLabelBody =>
       'बारकोड नहीं है, या उत्पाद हमें अभी पता नहीं? लेबल की फ़ोटो लें।';
+
+  @override
+  String get homeLabelPhoto => 'लेबल की फ़ोटो';
 
   @override
   String get homeLabelTitle => 'लेबल की फ़ोटो लें';
 
   @override
   String get homeManualBody => 'पैक पर लिखी पोषण जानकारी खुद टाइप करें।';
+
+  @override
+  String get homeQuickActions => 'झटपट काम';
 
   @override
   String get homeRecentEmptyBody => 'आप जो उत्पाद जाँचेंगे, वे यहाँ दिखेंगे।';
@@ -1670,6 +1700,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeRecentTitle => 'हाल के स्कैन';
+
+  @override
+  String get homeScanBarcode => 'बारकोड स्कैन करें';
 
   @override
   String get homeScanBody =>
@@ -2050,6 +2083,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।';
 
   @override
+  String get membersProfileIncomplete =>
+      'प्रोफ़ाइल अधूरी है: जन्म का साल जोड़ें';
+
+  @override
   String get membersRelationChild => 'बच्चा';
 
   @override
@@ -2319,6 +2356,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navSearch => 'खोजें';
 
   @override
+  String get navYouAndMore => 'आप और बाकी';
+
+  @override
   String get notfoundGoToLabel =>
       'हम इस उत्पाद को अभी नहीं जानते — इसके लेबल की फ़ोटो लें';
 
@@ -2402,6 +2442,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profileGiveConsent => 'सहमति दें';
+
+  @override
+  String get profileHubConsents => 'सहमतियाँ';
+
+  @override
+  String get profileHubConsentsBody =>
+      'आपने किस बात की सहमति दी है, और उसे बदलना';
+
+  @override
+  String get profileHubFeatures => 'सभी सुविधाएँ';
+
+  @override
+  String get profileHubPrivacyTerms => 'गोपनीयता और शर्तें';
+
+  @override
+  String get profileHubQuickAdd => 'झटपट जोड़ें';
+
+  @override
+  String get profileHubSettings => 'सेटिंग्स';
 
   @override
   String get profilePrivacyTitle => 'गोपनीयता और सहमति';
@@ -2798,6 +2857,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String resultGlanceChip(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
+  String get resultGlanceTitle => 'परिवार एक नज़र में';
+
+  @override
   String resultGrade(String grade) {
     return 'न्यूट्री-स्कोर $grade';
   }
@@ -2812,6 +2879,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get resultMembersTitle => 'आपके परिवार के लिए';
 
   @override
+  String get resultMoreActions => 'और विकल्प';
+
+  @override
   String get resultNoIngredients => 'सामग्री उपलब्ध नहीं';
 
   @override
@@ -2819,6 +2889,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resultNutritionTitle => 'प्रति 100 ग्राम/मि.ली. पोषण';
+
+  @override
+  String resultProductPhoto(String name) {
+    return '$name की फ़ोटो';
+  }
 
   @override
   String get resultScanAnother => 'दूसरा उत्पाद स्कैन करें';

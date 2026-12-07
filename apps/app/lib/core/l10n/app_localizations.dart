@@ -2818,6 +2818,36 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get historyToday;
 
+  /// No description provided for @homeActionsAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get homeActionsAddMember;
+
+  /// No description provided for @homeActionsCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get homeActionsCompare;
+
+  /// No description provided for @homeActionsLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log food'**
+  String get homeActionsLogFood;
+
+  /// No description provided for @homeActionsLogWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Log weight'**
+  String get homeActionsLogWeight;
+
+  /// No description provided for @homeAddShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeAddShort;
+
   /// No description provided for @homeCardsAllergyCheckAddCta.
   ///
   /// In en, this message translates to:
@@ -2974,11 +3004,35 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get homeCardsWeeklyFamilyTitle;
 
+  /// No description provided for @homeCheckingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for'**
+  String get homeCheckingFor;
+
+  /// No description provided for @homeHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a pack for everyone in your family at once.'**
+  String get homeHeroBody;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this food right for us?'**
+  String get homeHeroTitle;
+
   /// No description provided for @homeLabelBody.
   ///
   /// In en, this message translates to:
   /// **'No barcode, or a product we don\'t know yet? Photograph the label.'**
   String get homeLabelBody;
+
+  /// No description provided for @homeLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Label photo'**
+  String get homeLabelPhoto;
 
   /// No description provided for @homeLabelTitle.
   ///
@@ -2991,6 +3045,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type the nutrition facts from the pack yourself.'**
   String get homeManualBody;
+
+  /// No description provided for @homeQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickActions;
 
   /// No description provided for @homeRecentEmptyBody.
   ///
@@ -3009,6 +3069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent scans'**
   String get homeRecentTitle;
+
+  /// No description provided for @homeScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get homeScanBarcode;
 
   /// No description provided for @homeScanBody.
   ///
@@ -3658,6 +3724,12 @@ abstract class AppLocalizations {
   /// **'You have 10 family members, the most you can add.'**
   String get membersLimitReached;
 
+  /// No description provided for @membersProfileIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile incomplete: add the year of birth'**
+  String get membersProfileIncomplete;
+
   /// No description provided for @membersRelationChild.
   ///
   /// In en, this message translates to:
@@ -4132,6 +4204,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get navSearch;
 
+  /// No description provided for @navYouAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You & more'**
+  String get navYouAndMore;
+
   /// No description provided for @notfoundGoToLabel.
   ///
   /// In en, this message translates to:
@@ -4275,6 +4353,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agree'**
   String get profileGiveConsent;
+
+  /// No description provided for @profileHubConsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get profileHubConsents;
+
+  /// No description provided for @profileHubConsentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you agreed to, and changing it'**
+  String get profileHubConsentsBody;
+
+  /// No description provided for @profileHubFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'All features'**
+  String get profileHubFeatures;
+
+  /// No description provided for @profileHubPrivacyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and terms'**
+  String get profileHubPrivacyTerms;
+
+  /// No description provided for @profileHubQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get profileHubQuickAdd;
+
+  /// No description provided for @profileHubSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileHubSettings;
 
   /// No description provided for @profilePrivacyTitle.
   ///
@@ -4858,6 +4972,18 @@ abstract class AppLocalizations {
   /// **'For {name}'**
   String resultForMember(String name);
 
+  /// No description provided for @resultGlanceChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {status}'**
+  String resultGlanceChip(String name, String status);
+
+  /// No description provided for @resultGlanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family at a glance'**
+  String get resultGlanceTitle;
+
   /// No description provided for @resultGrade.
   ///
   /// In en, this message translates to:
@@ -4882,6 +5008,12 @@ abstract class AppLocalizations {
   /// **'For your family'**
   String get resultMembersTitle;
 
+  /// No description provided for @resultMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get resultMoreActions;
+
   /// No description provided for @resultNoIngredients.
   ///
   /// In en, this message translates to:
@@ -4899,6 +5031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nutrition per 100 g/ml'**
   String get resultNutritionTitle;
+
+  /// No description provided for @resultProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String resultProductPhoto(String name);
 
   /// No description provided for @resultScanAnother.
   ///
