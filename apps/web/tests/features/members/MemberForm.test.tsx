@@ -96,6 +96,25 @@ async function fillBasics(user: ReturnType<typeof userEvent.setup>) {
 const save = () => screen.getByRole("button", { name: en.members.form.save });
 
 describe("MemberForm", () => {
+  it("groups the fields into titled sections with Save pinned on small screens", () => {
+    renderForm(saved());
+    for (const name of [
+      en.members.form.section_about,
+      en.members.form.section_health,
+    ])
+      expect(screen.getByRole("region", { name })).toBeTruthy();
+    const bar = screen.getByTestId("member-save-bar");
+    expect(bar.className).toContain("max-md:sticky");
+    expect(within(bar).getByRole("button", { name: en.members.form.save }));
+    // Remove sits outside the pinned bar, away from Save.
+    expect(
+      within(bar).queryByRole("button", { name: en.members.remove }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("button", { name: en.members.remove }),
+    ).toBeTruthy();
+  });
+
   it("submits normalised other allergen", async () => {
     api
       .on("GET", "/v1/consents", consentStates({ health_data: true }))

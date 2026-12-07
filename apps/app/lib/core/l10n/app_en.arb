@@ -686,6 +686,7 @@
   "historyThisWeek": "This week",
   "historyTitle": "History",
   "historyToday": "Today",
+  "homeAddMemberShort": "Add",
   "homeCardsAllergyCheckAddCta": "Add allergies",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -729,15 +730,32 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "This week",
+  "homeCheckingFor": "Checking for",
+  "homeFocus": "Focus: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "Change",
+  "homeFocusChangeLabel": "Change your focus",
   "homeLabelBody": "No barcode, or a product we don't know yet? Photograph the label.",
   "homeLabelTitle": "Photograph a label",
   "homeManualBody": "Type the nutrition facts from the pack yourself.",
+  "homeQuickAddMember": "Add family member",
+  "homeQuickCompare": "Compare",
+  "homeQuickLogFood": "Log food",
+  "homeQuickLogWeight": "Log weight",
+  "homeQuickTitle": "Quick actions",
   "homeRecentEmptyBody": "Products you check will show up here.",
   "homeRecentEmptyTitle": "No scans yet",
   "homeRecentTitle": "Recent scans",
   "homeScanBody": "Use your camera, or type the number under the barcode.",
   "homeScanCta": "Scan a product",
   "homeSubtitle": "What would you like to check today?",
+  "homeTipsTitle": "Good to know",
   "homeWelcome": "Hello, {name}",
   "@homeWelcome": {
     "placeholders": {
@@ -843,6 +861,14 @@
   "mealsSyncFailed": "Some items could not be added to the log. Please log them again.",
   "mealsSyncing": "Syncing logged items…",
   "membersAdd": "Add a family member",
+  "membersAllergyChip": "{allergen} allergy",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "Born {year}",
   "@membersBorn": {
     "placeholders": {
@@ -924,6 +950,8 @@
     }
   },
   "membersFormSave": "Save",
+  "membersFormSectionAbout": "About them",
+  "membersFormSectionHealth": "Health and allergies",
   "membersFormSex": "Sex (optional)",
   "membersFormWeightInvalid": "Enter a weight between 2 and 300 kg, or leave it blank.",
   "membersFormWeightKg": "Weight (kg, optional)",
@@ -932,6 +960,7 @@
   "membersGoalHealthyEating": "Eat better",
   "membersGoalWeightGain": "Gain weight",
   "membersGoalWeightLoss": "Lose weight",
+  "membersIncompleteBirthYear": "Add a year of birth to complete this profile",
   "membersLimitReached": "You have 10 family members, the most you can add.",
   "membersRelationChild": "Child",
   "membersRelationOther": "Other",
@@ -1536,6 +1565,7 @@
   "reportSweeteners": "Contains sweeteners",
   "reportThanks": "Thanks. We'll review this product's data.",
   "reportTitle": "What's wrong with this product's data?",
+  "resultFactsLabel": "Product facts",
   "resultFamilyTitle": "For your family",
   "resultForMember": "For {name}",
   "@resultForMember": {
@@ -1555,12 +1585,25 @@
   },
   "resultHighInTitle": "High in",
   "resultIngredients": "Ingredients",
+  "resultLoadingTitle": "Checking it for your family…",
   "resultMembersTitle": "For your family",
   "resultNoIngredients": "Ingredients not available",
   "resultNotOnLabel": "Not on the label",
   "resultNutritionTitle": "Nutrition per 100 g/ml",
   "resultScanAnother": "Scan another product",
+  "resultSuitsJump": "{name}: {status}. Go to the result",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "Result",
+  "resultWhoItSuits": "Who it suits",
   "resultYou": "You",
   "scanCameraDenied": "Camera access is off. You can type the barcode instead.",
   "scanCameraUnavailable": "No camera found. You can type the barcode instead.",

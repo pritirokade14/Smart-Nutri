@@ -98,7 +98,20 @@
       "today_targets": {
         "title": "Today"
       }
-    }
+    },
+    "checking_for": "Checking for",
+    "add_member_short": "Add",
+    "focus": "Focus: {mode}",
+    "focus_change": "Change",
+    "focus_change_label": "Change your focus",
+    "quick_title": "Quick actions",
+    "quick": {
+      "log_food": "Log food",
+      "add_member": "Add family member",
+      "compare": "Compare",
+      "log_weight": "Log weight"
+    },
+    "tips_title": "Good to know"
   },
   "verdict": {
     "status": {
@@ -378,7 +391,11 @@
     "members_title": "For your family",
     "family_title": "For your family",
     "nutrition_title": "Nutrition per 100 g/ml",
-    "not_on_label": "Not on the label"
+    "not_on_label": "Not on the label",
+    "who_it_suits": "Who it suits",
+    "suits_jump": "{name}: {status}. Go to the result",
+    "facts_label": "Product facts",
+    "loading_title": "Checking it for your family…"
   },
   "product": {
     "public_cta": "Check it for your family",
@@ -537,7 +554,9 @@
       "height_invalid": "Enter a height between 30 and 250 cm, or leave it blank.",
       "weight_invalid": "Enter a weight between 2 and 300 kg, or leave it blank.",
       "allergen_invalid": "An allergy must be 2 to 40 characters.",
-      "remove_allergy": "Remove {allergen}"
+      "remove_allergy": "Remove {allergen}",
+      "section_about": "About them",
+      "section_health": "Health and allergies"
     },
     "relation": {
       "self": "You",
@@ -559,7 +578,9 @@
       "build_muscle_adults_only": "Build muscle is a goal for adults (18 and over). Pick another goal for this member."
     },
     "born": "Born {year}",
-    "limit_reached": "You have 10 family members, the most you can add."
+    "limit_reached": "You have 10 family members, the most you can add.",
+    "incomplete_birth_year": "Add a year of birth to complete this profile",
+    "allergy_chip": "{allergen} allergy"
   },
   "consent": {
     "health_data": {

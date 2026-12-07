@@ -2842,6 +2842,12 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get historyToday;
 
+  /// No description provided for @homeAddMemberShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeAddMemberShort;
+
   /// No description provided for @homeCardsAllergyCheckAddCta.
   ///
   /// In en, this message translates to:
@@ -2998,6 +3004,30 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get homeCardsWeeklyFamilyTitle;
 
+  /// No description provided for @homeCheckingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for'**
+  String get homeCheckingFor;
+
+  /// No description provided for @homeFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus: {mode}'**
+  String homeFocus(String mode);
+
+  /// No description provided for @homeFocusChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get homeFocusChange;
+
+  /// No description provided for @homeFocusChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your focus'**
+  String get homeFocusChangeLabel;
+
   /// No description provided for @homeLabelBody.
   ///
   /// In en, this message translates to:
@@ -3015,6 +3045,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type the nutrition facts from the pack yourself.'**
   String get homeManualBody;
+
+  /// No description provided for @homeQuickAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family member'**
+  String get homeQuickAddMember;
+
+  /// No description provided for @homeQuickCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get homeQuickCompare;
+
+  /// No description provided for @homeQuickLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log food'**
+  String get homeQuickLogFood;
+
+  /// No description provided for @homeQuickLogWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Log weight'**
+  String get homeQuickLogWeight;
+
+  /// No description provided for @homeQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickTitle;
 
   /// No description provided for @homeRecentEmptyBody.
   ///
@@ -3051,6 +3111,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What would you like to check today?'**
   String get homeSubtitle;
+
+  /// No description provided for @homeTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get homeTipsTitle;
 
   /// No description provided for @homeWelcome.
   ///
@@ -3430,6 +3496,12 @@ abstract class AppLocalizations {
   /// **'Add a family member'**
   String get membersAdd;
 
+  /// No description provided for @membersAllergyChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{allergen} allergy'**
+  String membersAllergyChip(String allergen);
+
   /// No description provided for @membersBorn.
   ///
   /// In en, this message translates to:
@@ -3628,6 +3700,18 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get membersFormSave;
 
+  /// No description provided for @membersFormSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About them'**
+  String get membersFormSectionAbout;
+
+  /// No description provided for @membersFormSectionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and allergies'**
+  String get membersFormSectionHealth;
+
   /// No description provided for @membersFormSex.
   ///
   /// In en, this message translates to:
@@ -3675,6 +3759,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lose weight'**
   String get membersGoalWeightLoss;
+
+  /// No description provided for @membersIncompleteBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a year of birth to complete this profile'**
+  String get membersIncompleteBirthYear;
 
   /// No description provided for @membersLimitReached.
   ///
@@ -5380,6 +5470,12 @@ abstract class AppLocalizations {
   /// **'What\'s wrong with this product\'s data?'**
   String get reportTitle;
 
+  /// No description provided for @resultFactsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product facts'**
+  String get resultFactsLabel;
+
   /// No description provided for @resultFamilyTitle.
   ///
   /// In en, this message translates to:
@@ -5409,6 +5505,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ingredients'**
   String get resultIngredients;
+
+  /// No description provided for @resultLoadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking it for your family…'**
+  String get resultLoadingTitle;
 
   /// No description provided for @resultMembersTitle.
   ///
@@ -5440,11 +5542,23 @@ abstract class AppLocalizations {
   /// **'Scan another product'**
   String get resultScanAnother;
 
+  /// No description provided for @resultSuitsJump.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {status}. Go to the result'**
+  String resultSuitsJump(String name, String status);
+
   /// No description provided for @resultTitle.
   ///
   /// In en, this message translates to:
   /// **'Result'**
   String get resultTitle;
+
+  /// No description provided for @resultWhoItSuits.
+  ///
+  /// In en, this message translates to:
+  /// **'Who it suits'**
+  String get resultWhoItSuits;
 
   /// No description provided for @resultYou.
   ///

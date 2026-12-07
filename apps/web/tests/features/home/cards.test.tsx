@@ -428,6 +428,28 @@ describe("home cards (T13)", () => {
           .map((b) => b.dataset.band),
       ).toEqual(["near", "unknown"]),
     );
+    // "Not enough data" once (the badge), not again as the value line.
+    expect(within(card).getAllByText(en.summary.band.unknown)).toHaveLength(1);
+  });
+
+  it("consecutive tips share one quiet row, each keeping its card id and order", async () => {
+    home("health_condition", [member()]);
+    const row = await screen.findByTestId("home-tips");
+    expect(
+      within(row)
+        .getAllByTestId(/^home-card-/)
+        .map((c) => c.dataset.testid),
+    ).toEqual(["home-card-claims_tip", "home-card-not_covered"]);
+    expect(within(row).getByText(en.home.cards.not_covered.body)).toBeTruthy();
+    expect(screen.getAllByTestId("home-tips")).toHaveLength(1);
+  });
+
+  it("recent scans, empty: the next step is Scan, not the Diary", async () => {
+    home("eat_better", [member()]);
+    const card = await screen.findByTestId("home-card-recent_scans");
+    await within(card).findByText(en.home.recent_empty_title);
+    const links = within(card).getAllByRole("link");
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/en/scan"]);
   });
 
   it("family cards: members with Add member, and the week's count only", async () => {

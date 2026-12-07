@@ -431,3 +431,16 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `profile.group.preferences`**: "Preferences"
 - [ ] **hi/mr `profile.group.privacy`**: "Privacy"
 - [ ] **hi/mr `profile.group.danger`**: "Danger zone"
+
+## UI polish 2026-12-08 (web look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `result.who_it_suits`**: the heading over the row of per-member status chips on a result ("Who it suits"). Drafted as "किसके लिए कैसा है" / "कोणासाठी कसे आहे" ("how it is for whom") because the row also shows Avoid; check it reads neutrally and not as "who it is safe for".
+- [ ] **hi/mr `result.suits_jump`**: screen-reader label of one chip, "{name}: {status}. Go to the result". Check the word order with a status word such as "टालें" / "टाळा".
+- [ ] **hi/mr `result.facts_label`, `result.loading_title`**: "Product facts" (the side panel) and "Checking it for your family…" (shown while a result loads). Check the progressive form reads naturally.
+- [ ] **hi/mr `home.checking_for`, `home.add_member_short`**: "Checking for" before the row of family names on Home, and the short "Add" chip after them. Check "किसके लिए जाँच" / "कोणासाठी तपासणी" reads as a label, not a question.
+- [ ] **hi/mr `home.focus`, `home.focus_change`, `home.focus_change_label`**: "Focus: {mode}" and its "Change" link (opens Profile). "फ़ोकस" / "फोकस" is a loanword; check whether "ध्यान" / "लक्ष" reads better.
+- [ ] **hi/mr `home.quick_title`, `home.quick.{log_food,add_member,compare,log_weight}`**: the four Home shortcuts. "झटपट काम" / "झटपट कामे" is a screen-reader heading only; check the action labels fit on two short lines.
+- [ ] **hi/mr `home.tips_title`**: "Good to know", heading of the Home tip row.
+- [ ] **hi/mr `members.allergy_chip`**: "{allergen} allergy", a chip on a Family row. Check "{allergen} से एलर्जी" / "{allergen} ॲलर्जी" with a typed allergy that is not on our list (shown as typed).
+- [ ] **hi/mr `members.incomplete_birth_year`**: a gentle nudge under a member with no year of birth. Check it reads as an invitation, not an error.
+- [ ] **hi/mr `members.form.section_about`, `members.form.section_health`**: section headings in the add and edit member form ("About them", "Health and allergies").

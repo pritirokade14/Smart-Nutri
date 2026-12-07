@@ -1577,6 +1577,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get historyToday => 'आज';
 
   @override
+  String get homeAddMemberShort => 'जोडा';
+
+  @override
   String get homeCardsAllergyCheckAddCta => 'अॅलर्जी जोडा';
 
   @override
@@ -1665,6 +1668,20 @@ class AppLocalizationsMr extends AppLocalizations {
   String get homeCardsWeeklyFamilyTitle => 'या आठवड्यात';
 
   @override
+  String get homeCheckingFor => 'कोणासाठी तपासणी';
+
+  @override
+  String homeFocus(String mode) {
+    return 'फोकस: $mode';
+  }
+
+  @override
+  String get homeFocusChange => 'बदला';
+
+  @override
+  String get homeFocusChangeLabel => 'तुमचा फोकस बदला';
+
+  @override
   String get homeLabelBody =>
       'बारकोड नाही, किंवा उत्पादन आम्हाला अजून माहीत नाही? लेबलचा फोटो घ्या.';
 
@@ -1673,6 +1690,21 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get homeManualBody => 'पाकिटावरील पोषण माहिती स्वतः टाइप करा.';
+
+  @override
+  String get homeQuickAddMember => 'कुटुंबातील सदस्य जोडा';
+
+  @override
+  String get homeQuickCompare => 'तुलना करा';
+
+  @override
+  String get homeQuickLogFood => 'जेवण नोंदवा';
+
+  @override
+  String get homeQuickLogWeight => 'वजन नोंदवा';
+
+  @override
+  String get homeQuickTitle => 'झटपट कामे';
 
   @override
   String get homeRecentEmptyBody => 'तुम्ही तपासलेली उत्पादने इथे दिसतील.';
@@ -1692,6 +1724,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get homeSubtitle => 'आज तुम्हाला काय तपासायचे आहे?';
+
+  @override
+  String get homeTipsTitle => 'जाणून घेण्यासारखे';
 
   @override
   String homeWelcome(String name) {
@@ -1913,6 +1948,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get membersAdd => 'कुटुंबातील सदस्य जोडा';
 
   @override
+  String membersAllergyChip(String allergen) {
+    return '$allergen ॲलर्जी';
+  }
+
+  @override
   String membersBorn(String year) {
     return 'जन्म वर्ष $year';
   }
@@ -2031,6 +2071,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String get membersFormSave => 'जतन करा';
 
   @override
+  String get membersFormSectionAbout => 'त्यांच्याबद्दल';
+
+  @override
+  String get membersFormSectionHealth => 'आरोग्य आणि ॲलर्जी';
+
+  @override
   String get membersFormSex => 'लिंग (ऐच्छिक)';
 
   @override
@@ -2055,6 +2101,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get membersGoalWeightLoss => 'वजन कमी करणे';
+
+  @override
+  String get membersIncompleteBirthYear =>
+      'प्रोफाइल पूर्ण करण्यासाठी जन्मवर्ष जोडा';
 
   @override
   String get membersLimitReached =>
@@ -3075,6 +3125,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportTitle => 'या उत्पादनाच्या माहितीत काय चूक आहे?';
 
   @override
+  String get resultFactsLabel => 'उत्पादनाची माहिती';
+
+  @override
   String get resultFamilyTitle => 'तुमच्या कुटुंबासाठी';
 
   @override
@@ -3094,6 +3147,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get resultIngredients => 'घटक';
 
   @override
+  String get resultLoadingTitle => 'तुमच्या कुटुंबासाठी तपासत आहोत…';
+
+  @override
   String get resultMembersTitle => 'तुमच्या कुटुंबासाठी';
 
   @override
@@ -3109,7 +3165,15 @@ class AppLocalizationsMr extends AppLocalizations {
   String get resultScanAnother => 'दुसरे उत्पादन स्कॅन करा';
 
   @override
+  String resultSuitsJump(String name, String status) {
+    return '$name: $status. निकालाकडे जा';
+  }
+
+  @override
   String get resultTitle => 'निकाल';
+
+  @override
+  String get resultWhoItSuits => 'कोणासाठी कसे आहे';
 
   @override
   String get resultYou => 'तुम्ही';

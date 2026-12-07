@@ -12,6 +12,15 @@ import {
 } from "../lib/reasons";
 import { ReasonLine } from "./ReasonLine";
 
+// Static class names (the CSP blocks style attributes): the card's place in
+// the reveal sequence, 60ms apart, capped so the last card shows by ~300ms.
+const MOTION_INDEX = [
+  "[--motion-index:0]",
+  "[--motion-index:1]",
+  "[--motion-index:2]",
+  "[--motion-index:3]",
+] as const;
+
 /**
  * One member's verdict, exactly as the API returned it. The colour comes from
  * CSS keyed on data-verdict (globals.css → --color-verdict-*, default unknown
@@ -22,14 +31,24 @@ import { ReasonLine } from "./ReasonLine";
  * otherwise "<status> for <name>". reasons[0], the engine's top reason, leads
  * the visible reasons; avoid, unknown and allergen_* reasons are always
  * visible (R22); only the remaining caution/ok reasons sit behind the toggle.
+ *
+ * Reveal (motion only, never the content): the card fades and rises 8px in
+ * sequence (`index`) and the badge settles from 0.96; with reduced motion
+ * nothing moves (globals.css).
  */
 export function VerdictCard({
   verdict,
   footer,
+  id,
+  index = 0,
 }: {
   verdict: VerdictOut;
-  /** Extra actions for this member (e.g. push-to-talk); never changes the verdict. */
+  /** Actions for this member (I ate this, push-to-talk); never change the verdict. */
   footer?: ReactNode;
+  /** Anchor for the "Who it suits" chips. */
+  id?: string;
+  /** Place in the reveal sequence (0 = first). */
+  index?: number;
 }) {
   const t = useTranslations();
   const listId = useId();
@@ -53,18 +72,25 @@ export function VerdictCard({
       content: <ReasonLine reason={r} />,
     }));
 
+  const motionIndex =
+    MOTION_INDEX[Math.min(Math.max(index, 0), MOTION_INDEX.length - 1)];
   return (
     <article
+      id={id}
       data-testid="verdict-card"
       data-status={status}
       data-verdict={status}
-      className="overflow-hidden rounded-lg border border-s-[6px] border-border-default border-s-(--verdict-color) bg-surface-default shadow-sm"
+      className={`motion-rise ${motionIndex} scroll-mt-24 overflow-hidden rounded-lg border border-s-[6px] border-border-default border-s-(--verdict-color) bg-surface-default shadow-sm`}
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 bg-(--verdict-soft) px-4 py-3 sm:px-5">
-        <h2 className="min-w-0 text-lg font-semibold break-words text-text-primary">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-(--verdict-color) bg-(--verdict-soft) px-4 py-4 sm:px-5">
+        <h2 className="min-w-0 text-title font-bold break-words text-text-primary">
           {headline}
         </h2>
-        <VerdictBadge status={status} />
+        <VerdictBadge
+          status={status}
+          size="lg"
+          className={`motion-settle ${motionIndex}`}
+        />
       </header>
       <div className="space-y-3 px-4 py-4 sm:px-5">
         {verdict.profile_set_up === false ? (
@@ -97,8 +123,12 @@ export function VerdictCard({
             />
           </div>
         ) : null}
-        {footer}
       </div>
+      {footer ? (
+        <footer className="flex flex-wrap items-center gap-2 border-t border-border-default px-4 py-3 sm:px-5">
+          {footer}
+        </footer>
+      ) : null}
     </article>
   );
 }

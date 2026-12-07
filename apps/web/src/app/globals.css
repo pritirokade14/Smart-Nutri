@@ -6,6 +6,10 @@
 @theme inline {
   --font-sans:
     var(--font-latin), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  /* Type scale: page titles text-2xl (28px), card and section titles
+     text-title (18px, derived from the md token), labels text-sm (14px). */
+  --text-title: calc(var(--text-md) * 1.125);
+  --text-title--line-height: 1.4;
 }
 
 :root {
@@ -114,4 +118,87 @@
 [data-band="unknown"] {
   --band-color: var(--color-verdict-unknown);
   --band-soft: var(--color-verdict-soft-unknown);
+}
+
+/* Motion. Small, shared and CSS only. Everything sits behind
+   prefers-reduced-motion: no-preference, so with reduced motion nothing
+   moves and every element is visible at once. A status (verdict, allergy)
+   is never hidden for longer than a short fade. */
+@keyframes sn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes sn-settle {
+  from {
+    transform: scale(0.96);
+  }
+}
+@keyframes sn-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes sn-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sn-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The result page's "Who it suits" chips glide to the member's card. */
+  html:has([data-testid="suits-strip"]) {
+    scroll-behavior: smooth;
+  }
+  /* Fade and rise 8px, in sequence: set --motion-index (0, 1, 2 …) on each
+     item. The delay steps 60ms and stops at 180ms, so the last card is
+     readable within about 300ms. */
+  .motion-rise {
+    animation: sn-rise 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: min(calc(var(--motion-index, 0) * 60ms), 180ms);
+  }
+  /* A badge settling into place: scale only, so it is never hidden. */
+  .motion-settle {
+    animation: sn-settle 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: min(calc(var(--motion-index, 0) * 60ms), 180ms);
+  }
+  /* Played once when the page loads (the landing example card). */
+  .motion-hero {
+    animation: sn-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+  }
+  .motion-backdrop {
+    animation: sn-fade 180ms ease-out both;
+  }
+  .motion-dialog {
+    animation: sn-fade-scale 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* A bottom sheet on small screens, a dialog on wide ones. */
+  .motion-sheet {
+    animation: sn-sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @media (min-width: 40rem) {
+    .motion-sheet {
+      animation-name: sn-fade-scale;
+      animation-duration: 180ms;
+    }
+  }
+}
+
+/* A scroll-driven reveal where the browser supports it; elsewhere the
+   content is simply shown. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-reveal {
+      animation: sn-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
 }

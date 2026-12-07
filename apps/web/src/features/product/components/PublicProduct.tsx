@@ -20,8 +20,8 @@ import {
 } from "@/features/protein/lib/reportProtein";
 import { PublicReportButton } from "@/features/reports/components/PublicReportButton";
 import type { PublicProductOut } from "../api/public-product";
+import { ProductImage } from "./ProductImage";
 
-const OFF_IMAGE_PREFIX = "https://images.openfoodfacts.org/";
 const HIGH_IN = new Set(["sugar", "fat", "sat_fat", "salt"]);
 const CLAIM_VERDICTS = new Set(["supported", "contradicted", "unverifiable"]);
 
@@ -89,27 +89,18 @@ export function PublicProduct({
   const { product } = data;
   const { grade, highIn, claims } = readReport(data.report);
   const name = product.name ?? barcode;
-  const image = product.image_url?.startsWith(OFF_IMAGE_PREFIX)
-    ? product.image_url
-    : null;
   const shownClaims = claims.filter((c) => t.has(`claim.${c.claim}`));
 
   return (
     <main className={`${pageClass} max-w-3xl px-4 py-8 md:py-12`}>
       <Card as="section" className="space-y-5">
         <header className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          {image ? (
-            <div className="flex size-48 shrink-0 items-center justify-center self-center rounded-lg bg-surface-muted p-3 sm:self-start">
-              {/* biome-ignore lint/performance/noImgElement: next/image injects inline styles, blocked by our CSP */}
-              <img
-                src={image}
-                alt={name}
-                width={192}
-                height={192}
-                className="h-full w-full rounded-md object-contain"
-              />
-            </div>
-          ) : null}
+          <ProductImage
+            src={product.image_url}
+            name={name}
+            size="lg"
+            className="self-center sm:self-start"
+          />
           <div className="min-w-0 space-y-4">
             <div className="space-y-1">
               <h1 className="text-xl font-bold break-words text-text-primary sm:text-2xl">

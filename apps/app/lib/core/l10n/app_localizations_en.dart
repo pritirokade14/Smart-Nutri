@@ -1571,6 +1571,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyToday => 'Today';
 
   @override
+  String get homeAddMemberShort => 'Add';
+
+  @override
   String get homeCardsAllergyCheckAddCta => 'Add allergies';
 
   @override
@@ -1659,6 +1662,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCardsWeeklyFamilyTitle => 'This week';
 
   @override
+  String get homeCheckingFor => 'Checking for';
+
+  @override
+  String homeFocus(String mode) {
+    return 'Focus: $mode';
+  }
+
+  @override
+  String get homeFocusChange => 'Change';
+
+  @override
+  String get homeFocusChangeLabel => 'Change your focus';
+
+  @override
   String get homeLabelBody =>
       'No barcode, or a product we don\'t know yet? Photograph the label.';
 
@@ -1668,6 +1685,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeManualBody =>
       'Type the nutrition facts from the pack yourself.';
+
+  @override
+  String get homeQuickAddMember => 'Add family member';
+
+  @override
+  String get homeQuickCompare => 'Compare';
+
+  @override
+  String get homeQuickLogFood => 'Log food';
+
+  @override
+  String get homeQuickLogWeight => 'Log weight';
+
+  @override
+  String get homeQuickTitle => 'Quick actions';
 
   @override
   String get homeRecentEmptyBody => 'Products you check will show up here.';
@@ -1687,6 +1719,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSubtitle => 'What would you like to check today?';
+
+  @override
+  String get homeTipsTitle => 'Good to know';
 
   @override
   String homeWelcome(String name) {
@@ -1909,6 +1944,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersAdd => 'Add a family member';
 
   @override
+  String membersAllergyChip(String allergen) {
+    return '$allergen allergy';
+  }
+
+  @override
   String membersBorn(String year) {
     return 'Born $year';
   }
@@ -2027,6 +2067,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersFormSave => 'Save';
 
   @override
+  String get membersFormSectionAbout => 'About them';
+
+  @override
+  String get membersFormSectionHealth => 'Health and allergies';
+
+  @override
   String get membersFormSex => 'Sex (optional)';
 
   @override
@@ -2051,6 +2097,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersGoalWeightLoss => 'Lose weight';
+
+  @override
+  String get membersIncompleteBirthYear =>
+      'Add a year of birth to complete this profile';
 
   @override
   String get membersLimitReached =>
@@ -3064,6 +3114,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportTitle => 'What\'s wrong with this product\'s data?';
 
   @override
+  String get resultFactsLabel => 'Product facts';
+
+  @override
   String get resultFamilyTitle => 'For your family';
 
   @override
@@ -3083,6 +3136,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultIngredients => 'Ingredients';
 
   @override
+  String get resultLoadingTitle => 'Checking it for your family…';
+
+  @override
   String get resultMembersTitle => 'For your family';
 
   @override
@@ -3098,7 +3154,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultScanAnother => 'Scan another product';
 
   @override
+  String resultSuitsJump(String name, String status) {
+    return '$name: $status. Go to the result';
+  }
+
+  @override
   String get resultTitle => 'Result';
+
+  @override
+  String get resultWhoItSuits => 'Who it suits';
 
   @override
   String get resultYou => 'You';

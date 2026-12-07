@@ -686,6 +686,7 @@
   "historyThisWeek": "या आठवड्यात",
   "historyTitle": "इतिहास",
   "historyToday": "आज",
+  "homeAddMemberShort": "जोडा",
   "homeCardsAllergyCheckAddCta": "अॅलर्जी जोडा",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -729,15 +730,32 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "या आठवड्यात",
+  "homeCheckingFor": "कोणासाठी तपासणी",
+  "homeFocus": "फोकस: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "बदला",
+  "homeFocusChangeLabel": "तुमचा फोकस बदला",
   "homeLabelBody": "बारकोड नाही, किंवा उत्पादन आम्हाला अजून माहीत नाही? लेबलचा फोटो घ्या.",
   "homeLabelTitle": "लेबलचा फोटो घ्या",
   "homeManualBody": "पाकिटावरील पोषण माहिती स्वतः टाइप करा.",
+  "homeQuickAddMember": "कुटुंबातील सदस्य जोडा",
+  "homeQuickCompare": "तुलना करा",
+  "homeQuickLogFood": "जेवण नोंदवा",
+  "homeQuickLogWeight": "वजन नोंदवा",
+  "homeQuickTitle": "झटपट कामे",
   "homeRecentEmptyBody": "तुम्ही तपासलेली उत्पादने इथे दिसतील.",
   "homeRecentEmptyTitle": "अजून एकही स्कॅन नाही",
   "homeRecentTitle": "अलीकडील स्कॅन",
   "homeScanBody": "कॅमेरा वापरा, किंवा बारकोडखालील क्रमांक टाइप करा.",
   "homeScanCta": "उत्पादन स्कॅन करा",
   "homeSubtitle": "आज तुम्हाला काय तपासायचे आहे?",
+  "homeTipsTitle": "जाणून घेण्यासारखे",
   "homeWelcome": "नमस्कार, {name}",
   "@homeWelcome": {
     "placeholders": {
@@ -843,6 +861,14 @@
   "mealsSyncFailed": "काही गोष्टी नोंदीत जोडता आल्या नाहीत. कृपया त्या पुन्हा नोंदवा.",
   "mealsSyncing": "नोंदवलेल्या गोष्टी सिंक होत आहेत…",
   "membersAdd": "कुटुंबातील सदस्य जोडा",
+  "membersAllergyChip": "{allergen} ॲलर्जी",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "जन्म वर्ष {year}",
   "@membersBorn": {
     "placeholders": {
@@ -924,6 +950,8 @@
     }
   },
   "membersFormSave": "जतन करा",
+  "membersFormSectionAbout": "त्यांच्याबद्दल",
+  "membersFormSectionHealth": "आरोग्य आणि ॲलर्जी",
   "membersFormSex": "लिंग (ऐच्छिक)",
   "membersFormWeightInvalid": "2 ते 300 किलो दरम्यान वजन लिहा, किंवा रिकामे ठेवा.",
   "membersFormWeightKg": "वजन (किलो, ऐच्छिक)",
@@ -932,6 +960,7 @@
   "membersGoalHealthyEating": "चांगला आहार",
   "membersGoalWeightGain": "वजन वाढवणे",
   "membersGoalWeightLoss": "वजन कमी करणे",
+  "membersIncompleteBirthYear": "प्रोफाइल पूर्ण करण्यासाठी जन्मवर्ष जोडा",
   "membersLimitReached": "तुमच्या कुटुंबात 10 सदस्य आहेत, यापेक्षा जास्त जोडता येणार नाहीत.",
   "membersRelationChild": "मूल",
   "membersRelationOther": "इतर",
@@ -1536,6 +1565,7 @@
   "reportSweeteners": "यात गोडवा देणारे पदार्थ आहेत",
   "reportThanks": "धन्यवाद. आम्ही या उत्पादनाच्या माहितीचे पुनरावलोकन करू.",
   "reportTitle": "या उत्पादनाच्या माहितीत काय चूक आहे?",
+  "resultFactsLabel": "उत्पादनाची माहिती",
   "resultFamilyTitle": "तुमच्या कुटुंबासाठी",
   "resultForMember": "{name} साठी",
   "@resultForMember": {
@@ -1555,12 +1585,25 @@
   },
   "resultHighInTitle": "यामध्ये जास्त",
   "resultIngredients": "घटक",
+  "resultLoadingTitle": "तुमच्या कुटुंबासाठी तपासत आहोत…",
   "resultMembersTitle": "तुमच्या कुटुंबासाठी",
   "resultNoIngredients": "घटक उपलब्ध नाहीत",
   "resultNotOnLabel": "लेबलवर नाही",
   "resultNutritionTitle": "प्रति 100 ग्रॅम/मि.ली. पोषण",
   "resultScanAnother": "दुसरे उत्पादन स्कॅन करा",
+  "resultSuitsJump": "{name}: {status}. निकालाकडे जा",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "निकाल",
+  "resultWhoItSuits": "कोणासाठी कसे आहे",
   "resultYou": "तुम्ही",
   "scanCameraDenied": "कॅमेरा परवानगी बंद आहे. तुम्ही बारकोड टाइप करू शकता.",
   "scanCameraUnavailable": "कॅमेरा सापडला नाही. तुम्ही बारकोड टाइप करू शकता.",

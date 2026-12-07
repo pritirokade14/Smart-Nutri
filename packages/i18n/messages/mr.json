@@ -98,7 +98,20 @@
       "today_targets": {
         "title": "आज"
       }
-    }
+    },
+    "checking_for": "कोणासाठी तपासणी",
+    "add_member_short": "जोडा",
+    "focus": "फोकस: {mode}",
+    "focus_change": "बदला",
+    "focus_change_label": "तुमचा फोकस बदला",
+    "quick_title": "झटपट कामे",
+    "quick": {
+      "log_food": "जेवण नोंदवा",
+      "add_member": "कुटुंबातील सदस्य जोडा",
+      "compare": "तुलना करा",
+      "log_weight": "वजन नोंदवा"
+    },
+    "tips_title": "जाणून घेण्यासारखे"
   },
   "verdict": {
     "status": {
@@ -378,7 +391,11 @@
     "members_title": "तुमच्या कुटुंबासाठी",
     "family_title": "तुमच्या कुटुंबासाठी",
     "nutrition_title": "प्रति 100 ग्रॅम/मि.ली. पोषण",
-    "not_on_label": "लेबलवर नाही"
+    "not_on_label": "लेबलवर नाही",
+    "who_it_suits": "कोणासाठी कसे आहे",
+    "suits_jump": "{name}: {status}. निकालाकडे जा",
+    "facts_label": "उत्पादनाची माहिती",
+    "loading_title": "तुमच्या कुटुंबासाठी तपासत आहोत…"
   },
   "product": {
     "public_cta": "तुमच्या कुटुंबासाठी तपासा",
@@ -537,7 +554,9 @@
       "height_invalid": "30 ते 250 सेमी दरम्यान उंची लिहा, किंवा रिकामे ठेवा.",
       "weight_invalid": "2 ते 300 किलो दरम्यान वजन लिहा, किंवा रिकामे ठेवा.",
       "allergen_invalid": "ॲलर्जीचे नाव 2 ते 40 अक्षरांचे असावे.",
-      "remove_allergy": "{allergen} काढा"
+      "remove_allergy": "{allergen} काढा",
+      "section_about": "त्यांच्याबद्दल",
+      "section_health": "आरोग्य आणि ॲलर्जी"
     },
     "relation": {
       "self": "तुम्ही",
@@ -559,7 +578,9 @@
       "build_muscle_adults_only": "स्नायू बळकट करणे हे प्रौढांसाठी (18 वर्षे आणि त्याहून अधिक) असलेले ध्येय आहे. या सदस्यासाठी दुसरे ध्येय निवडा."
     },
     "born": "जन्म वर्ष {year}",
-    "limit_reached": "तुमच्या कुटुंबात 10 सदस्य आहेत, यापेक्षा जास्त जोडता येणार नाहीत."
+    "limit_reached": "तुमच्या कुटुंबात 10 सदस्य आहेत, यापेक्षा जास्त जोडता येणार नाहीत.",
+    "incomplete_birth_year": "प्रोफाइल पूर्ण करण्यासाठी जन्मवर्ष जोडा",
+    "allergy_chip": "{allergen} ॲलर्जी"
   },
   "consent": {
     "health_data": {
