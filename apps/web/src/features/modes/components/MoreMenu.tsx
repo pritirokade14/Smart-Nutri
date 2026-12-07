@@ -68,6 +68,7 @@ export function MoreButton({ locale }: { locale: string }) {
           title={t("modes.more_title")}
           onClose={() => setOpen(false)}
           testId="more-dialog"
+          variant="sheet"
           actions={
             <Button variant="outline" onClick={() => setOpen(false)}>
               {t("common.close")}
