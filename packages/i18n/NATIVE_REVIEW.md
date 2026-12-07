@@ -350,3 +350,6 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `members.form.section_about`**: "About this person"
 - [ ] **hi/mr `members.form.section_health`**: "Allergies and health"
 - [ ] **hi/mr `members.form.section_goal_body`**: "Goal and body"
+- [ ] **hi/mr `scan.hold_steady`**: "Hold steady"
+- [ ] **hi/mr `scan.torch_on`**: "Turn the torch on"
+- [ ] **hi/mr `scan.torch_off`**: "Turn the torch off"
