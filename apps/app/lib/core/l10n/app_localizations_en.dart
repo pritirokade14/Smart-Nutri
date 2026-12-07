@@ -470,6 +470,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmIngredients => 'Ingredients';
 
   @override
+  String get confirmLabelPhoto =>
+      'Your label photo. Tap to enlarge and check the values against it.';
+
+  @override
   String get confirmLeaveBlankHint => 'Leave blank if it isn\'t printed';
 
   @override

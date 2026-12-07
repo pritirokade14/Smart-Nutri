@@ -222,6 +222,7 @@
   "confirmFieldSugarsG": "Total sugars (g)",
   "confirmFieldTransFatG": "Trans fat (g)",
   "confirmIngredients": "Ingredients",
+  "confirmLabelPhoto": "Your label photo. Tap to enlarge and check the values against it.",
   "confirmLeaveBlankHint": "Leave blank if it isn't printed",
   "confirmMayContainStatement": "May-contain statement",
   "confirmName": "Product name",

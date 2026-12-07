@@ -474,6 +474,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get confirmIngredients => 'सामग्री';
 
   @override
+  String get confirmLabelPhoto =>
+      'आपके लेबल की फ़ोटो। बड़ा करने के लिए छुएँ और मानों को उससे मिलाएँ।';
+
+  @override
   String get confirmLeaveBlankHint => 'अगर छपा न हो तो खाली छोड़ें';
 
   @override

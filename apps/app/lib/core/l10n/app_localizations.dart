@@ -940,6 +940,12 @@ abstract class AppLocalizations {
   /// **'Ingredients'**
   String get confirmIngredients;
 
+  /// No description provided for @confirmLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your label photo. Tap to enlarge and check the values against it.'**
+  String get confirmLabelPhoto;
+
   /// No description provided for @confirmLeaveBlankHint.
   ///
   /// In en, this message translates to:

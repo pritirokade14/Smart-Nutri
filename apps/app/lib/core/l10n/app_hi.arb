@@ -222,6 +222,7 @@
   "confirmFieldSugarsG": "कुल शर्करा (g)",
   "confirmFieldTransFatG": "ट्रांस वसा (g)",
   "confirmIngredients": "सामग्री",
+  "confirmLabelPhoto": "आपके लेबल की फ़ोटो। बड़ा करने के लिए छुएँ और मानों को उससे मिलाएँ।",
   "confirmLeaveBlankHint": "अगर छपा न हो तो खाली छोड़ें",
   "confirmMayContainStatement": "\"हो सकता है\" वाला कथन",
   "confirmName": "उत्पाद का नाम",

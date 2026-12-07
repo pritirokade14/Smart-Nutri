@@ -473,6 +473,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get confirmIngredients => 'घटक';
 
   @override
+  String get confirmLabelPhoto =>
+      'तुमच्या लेबलचा फोटो. मोठा करण्यासाठी स्पर्श करा आणि मूल्ये त्याच्याशी जुळवून पहा.';
+
+  @override
   String get confirmLeaveBlankHint => 'छापलेले नसेल तर रिकामे ठेवा';
 
   @override
