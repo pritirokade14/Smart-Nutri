@@ -32,6 +32,7 @@ import {
   normalizeProductId,
   useAnalyze,
 } from "../api/useAnalyzeBarcode";
+import { memberLabel } from "../lib/memberLabel";
 import { readClaims } from "../lib/report";
 import { ClaimsSection } from "./ClaimsSection";
 import { ExplanationCard } from "./ExplanationCard";
@@ -136,7 +137,7 @@ function Analysis({
             </h2>
           ) : null}
           {data.verdicts.map((v, i) => {
-            const name = v.member_name === "" ? t("result.you") : v.member_name;
+            const name = memberLabel(v, t);
             const actions =
               logProduct || (voice && voiceProduct) ? (
                 <>

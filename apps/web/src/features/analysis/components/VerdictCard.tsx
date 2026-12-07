@@ -5,6 +5,7 @@ import { type ReactNode, useId, useState } from "react";
 import { ReasonList } from "@/components/ui/ReasonList";
 import { VerdictBadge } from "@/components/ui/VerdictBadge";
 import { toneOf } from "@/components/ui/verdict-tone";
+import { memberLabel } from "../lib/memberLabel";
 import {
   partitionReasons,
   type ReasonOut,
@@ -53,9 +54,7 @@ export function VerdictCard({
   const t = useTranslations();
   const listId = useId();
   const [open, setOpen] = useState(false);
-  // Bare member name, untrimmed (same as Android); "You" only when empty.
-  const name =
-    verdict.member_name === "" ? t("result.you") : verdict.member_name;
+  const name = memberLabel(verdict, t);
   // An unexpected status string renders as unknown (grey), never ok.
   const status = toneOf(verdict.status);
   const statusLabel = t(`status.${status}`);

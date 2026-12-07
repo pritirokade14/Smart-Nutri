@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { toneOf, VerdictIcon } from "@/components/ui/verdict-tone";
+import { memberLabel } from "../lib/memberLabel";
 import type { VerdictOut } from "../lib/reasons";
 
 /** The id of a member's verdict card, so a chip can jump to it. */
@@ -31,10 +32,7 @@ export function SuitsStrip({ verdicts }: { verdicts: readonly VerdictOut[] }) {
       <ul className="flex flex-wrap gap-2" data-testid="suits-strip">
         {verdicts.map((v) => {
           const status = toneOf(v.status);
-          const name =
-            v.is_primary || v.member_name === ""
-              ? t("result.you")
-              : v.member_name;
+          const name = memberLabel(v, t);
           const label = t(`status.${status}`);
           return (
             <li key={v.member_id}>
@@ -48,7 +46,9 @@ export function SuitsStrip({ verdicts }: { verdicts: readonly VerdictOut[] }) {
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--verdict-color) text-text-inverse">
                   <VerdictIcon status={status} className="size-4" />
                 </span>
-                <span className="max-w-40 truncate font-semibold" title={name}>{name}</span>
+                <span className="max-w-40 truncate font-semibold" title={name}>
+                  {name}
+                </span>
                 <span className="font-medium">{label}</span>
               </a>
             </li>

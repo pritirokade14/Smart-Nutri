@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
 import { SparkleIcon } from "@/components/ui/icons";
 import { type ExplanationOut, explanationToShow } from "../lib/explanation";
+import { memberLabel } from "../lib/memberLabel";
 import type { VerdictOut } from "../lib/reasons";
 
 /**
@@ -19,7 +20,9 @@ export function ExplanationCard({
   verdicts: readonly VerdictOut[];
 }) {
   const t = useTranslations();
-  const shown = explanationToShow(explanation, verdicts, t("result.you"));
+  const shown = explanationToShow(explanation, verdicts, (v) =>
+    memberLabel(v, t),
+  );
   if (!shown) return null;
   return (
     <Card
