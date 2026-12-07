@@ -2043,6 +2043,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get membersFormSave => 'सहेजें';
 
   @override
+  String get membersFormSectionAbout => 'इस सदस्य के बारे में';
+
+  @override
+  String get membersFormSectionGoalBody => 'लक्ष्य और शरीर';
+
+  @override
+  String get membersFormSectionHealth => 'एलर्जी और स्वास्थ्य';
+
+  @override
   String get membersFormSex => 'लिंग (वैकल्पिक)';
 
   @override

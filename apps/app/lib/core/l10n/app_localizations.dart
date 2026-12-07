@@ -3646,6 +3646,24 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get membersFormSave;
 
+  /// No description provided for @membersFormSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this person'**
+  String get membersFormSectionAbout;
+
+  /// No description provided for @membersFormSectionGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal and body'**
+  String get membersFormSectionGoalBody;
+
+  /// No description provided for @membersFormSectionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies and health'**
+  String get membersFormSectionHealth;
+
   /// No description provided for @membersFormSex.
   ///
   /// In en, this message translates to:

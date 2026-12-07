@@ -2036,6 +2036,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersFormSave => 'Save';
 
   @override
+  String get membersFormSectionAbout => 'About this person';
+
+  @override
+  String get membersFormSectionGoalBody => 'Goal and body';
+
+  @override
+  String get membersFormSectionHealth => 'Allergies and health';
+
+  @override
   String get membersFormSex => 'Sex (optional)';
 
   @override

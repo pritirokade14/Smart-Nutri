@@ -2041,6 +2041,15 @@ class AppLocalizationsMr extends AppLocalizations {
   String get membersFormSave => 'जतन करा';
 
   @override
+  String get membersFormSectionAbout => 'या सदस्याबद्दल';
+
+  @override
+  String get membersFormSectionGoalBody => 'ध्येय आणि शरीर';
+
+  @override
+  String get membersFormSectionHealth => 'ॲलर्जी आणि आरोग्य';
+
+  @override
   String get membersFormSex => 'लिंग (ऐच्छिक)';
 
   @override

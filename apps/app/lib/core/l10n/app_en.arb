@@ -927,6 +927,9 @@
     }
   },
   "membersFormSave": "Save",
+  "membersFormSectionAbout": "About this person",
+  "membersFormSectionGoalBody": "Goal and body",
+  "membersFormSectionHealth": "Allergies and health",
   "membersFormSex": "Sex (optional)",
   "membersFormWeightInvalid": "Enter a weight between 2 and 300 kg, or leave it blank.",
   "membersFormWeightKg": "Weight (kg, optional)",
