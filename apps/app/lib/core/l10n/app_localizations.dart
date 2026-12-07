@@ -5557,7 +5557,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultWhoItSuits.
   ///
   /// In en, this message translates to:
-  /// **'Who it suits'**
+  /// **'For each person'**
   String get resultWhoItSuits;
 
   /// No description provided for @resultYou.

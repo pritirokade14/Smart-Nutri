@@ -3162,7 +3162,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultTitle => 'Result';
 
   @override
-  String get resultWhoItSuits => 'Who it suits';
+  String get resultWhoItSuits => 'For each person';
 
   @override
   String get resultYou => 'You';

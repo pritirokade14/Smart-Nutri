@@ -10,7 +10,7 @@ export function memberCardId(memberId: string): string {
 }
 
 /**
- * "Who it suits": one chip per member, in the order the API sent them, each
+ * "For each person": one chip per member, in the order the API sent them, each
  * with the member's name, the status icon and the status label on that
  * status's token colour (never colour alone). The status is the API's,
  * guarded only so an unexpected value renders as unknown grey. A chip links
@@ -48,7 +48,7 @@ export function SuitsStrip({ verdicts }: { verdicts: readonly VerdictOut[] }) {
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--verdict-color) text-text-inverse">
                   <VerdictIcon status={status} className="size-4" />
                 </span>
-                <span className="max-w-40 truncate font-semibold">{name}</span>
+                <span className="max-w-40 truncate font-semibold" title={name}>{name}</span>
                 <span className="font-medium">{label}</span>
               </a>
             </li>

@@ -45,7 +45,7 @@ export function VerdictCard({
   verdict: VerdictOut;
   /** Actions for this member (I ate this, push-to-talk); never change the verdict. */
   footer?: ReactNode;
-  /** Anchor for the "Who it suits" chips. */
+  /** Anchor for the "For each person" chips. */
   id?: string;
   /** Place in the reveal sequence (0 = first). */
   index?: number;

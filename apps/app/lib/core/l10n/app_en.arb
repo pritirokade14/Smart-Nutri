@@ -1603,7 +1603,7 @@
     }
   },
   "resultTitle": "Result",
-  "resultWhoItSuits": "Who it suits",
+  "resultWhoItSuits": "For each person",
   "resultYou": "You",
   "scanCameraDenied": "Camera access is off. You can type the barcode instead.",
   "scanCameraUnavailable": "No camera found. You can type the barcode instead.",

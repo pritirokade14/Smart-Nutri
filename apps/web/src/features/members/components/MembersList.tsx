@@ -85,8 +85,8 @@ function MemberRow({ m }: { m: MemberOut }) {
             ) : null}
           </div>
           <ul className="flex flex-wrap gap-1.5" data-testid="member-chips">
-            {chips.map((c) => (
-              <li key={c} className={chipClass}>
+            {chips.map((c, i) => (
+              <li key={`${i}-${c}`} className={chipClass}>
                 {c}
               </li>
             ))}
