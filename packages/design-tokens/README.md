@@ -31,7 +31,7 @@ build/                  # GENERATED, don't edit
 | `elevation.*` | `none` 0, `low` 1, `medium` 3, `high` 6 px | Shadow depth (Material elevation on Android). |
 | `font.size.*` | `xs` 12 … `3xl` 34 px | Type scale. Android bundles Mukta (Latin + Devanagari). |
 
-`scripts/tokens.test.mjs` checks WCAG AA for every text, brand and verdict colour on its backgrounds (light and dark, including a brand contrast table), that no `unknown` colour is green, that the brand stays far from the `ok` verdict, and that the neutrals painted inside verdict UI (`surface.default`, `surface.muted`, `text.secondary`, `text.inverse`, `border.*`) carry no green tint.
+`scripts/tokens.test.mjs` checks WCAG AA for every text, brand and verdict colour on its backgrounds (light and dark, including a brand contrast table), that no `unknown` colour is green, that the brand stays far from the `ok` verdict, that `brand.soft` stays apart from the `ok` verdict tints, and that the neutrals painted inside verdict UI (`surface.default`, `surface.muted`, `text.primary`, `text.secondary`, `text.inverse`, `border.*`) carry no green tint.
 
 ## Generating
 

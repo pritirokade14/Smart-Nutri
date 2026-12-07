@@ -23,8 +23,8 @@ abstract final class SnTokens {
   static const Color brandPrimary = Color(0xFF1F5C47);
   static const Color brandStrong = Color(0xFF13322A);
   static const Color brandOn = Color(0xFFFFFFFF);
-  static const Color brandSoft = Color(0xFFE3EDE7);
-  static const Color textPrimary = Color(0xFF13322A);
+  static const Color brandSoft = Color(0xFFD1DBDA);
+  static const Color textPrimary = Color(0xFF1A1D1B);
   static const Color textSecondary = Color(0xFF525855);
   static const Color textInverse = Color(0xFFFFFFFF);
   static const Color surfaceDefault = Color(0xFFFFFFFF);
@@ -48,7 +48,7 @@ abstract final class SnTokens {
   static const Color darkBrandStrong = Color(0xFFC8EBDB);
   static const Color darkBrandOn = Color(0xFF0B2A1F);
   static const Color darkBrandSoft = Color(0xFF1F3934);
-  static const Color darkTextPrimary = Color(0xFFEEF3EF);
+  static const Color darkTextPrimary = Color(0xFFEEF0EF);
   static const Color darkTextSecondary = Color(0xFFB7C0BB);
   static const Color darkTextInverse = Color(0xFF131414);
   static const Color darkSurfaceDefault = Color(0xFF1C1E1D);

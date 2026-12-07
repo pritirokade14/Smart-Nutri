@@ -186,14 +186,21 @@ for (const [mode, p] of PALETTES) {
       assert.ok(contrast(tok(fg), tok(bg)) >= min, `${fg} on ${bg}: ${contrast(tok(fg), tok(bg)).toFixed(2)} < ${min}`);
   });
 }
-// The neutrals that are painted inside verdict UI (the card body, muted chips,
+// The neutrals that are painted inside verdict UI (the card body, body text, muted chips,
 // secondary text and icons, text on a verdict fill, hairlines) carry no green
 // tint, so an unknown or caution card never picks up the Forest green. The
 // green lives only in brand.* and the page canvas.
 test("neutrals painted inside verdict UI are never green (light and dark)", () => {
   for (const p of ["color", "color.dark"])
-    for (const n of ["surface.default", "surface.muted", "text.secondary", "text.inverse", "border.default", "border.strong"])
+    for (const n of ["surface.default", "surface.muted", "text.primary", "text.secondary", "text.inverse", "border.default", "border.strong"])
       assert.ok(!isGreenish(tok(`${p}.${n}`)), `${p}.${n}`);
+});
+// The soft brand fill (nav indicator, secondary buttons) must not look like
+// the ok tint behind a verdict card.
+test("brand.soft stays apart from the ok verdict tints (light and dark)", () => {
+  for (const p of ["color", "color.dark"])
+    for (const tint of [`${p}.surface.verdict.ok`, `${p}.verdict.soft.ok`])
+      assert.ok(deltaE(tok(`${p}.brand.soft`), tok(tint)) >= 10, `${p}.brand.soft vs ${tint}`);
 });
 // The forest-tinted dark surfaces must not swallow the ok tint behind a
 // verdict card (the light tints are pale by design and rely on the badge).

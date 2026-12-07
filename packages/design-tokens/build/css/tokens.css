@@ -21,8 +21,8 @@
   --color-brand-primary: #1F5C47;
   --color-brand-strong: #13322A;
   --color-brand-on: #FFFFFF;
-  --color-brand-soft: #E3EDE7;
-  --color-text-primary: #13322A;
+  --color-brand-soft: #D1DBDA;
+  --color-text-primary: #1A1D1B;
   --color-text-secondary: #525855;
   --color-text-inverse: #FFFFFF;
   --color-surface-default: #FFFFFF;
@@ -46,7 +46,7 @@
   --color-dark-brand-strong: #C8EBDB;
   --color-dark-brand-on: #0B2A1F;
   --color-dark-brand-soft: #1F3934;
-  --color-dark-text-primary: #EEF3EF;
+  --color-dark-text-primary: #EEF0EF;
   --color-dark-text-secondary: #B7C0BB;
   --color-dark-text-inverse: #131414;
   --color-dark-surface-default: #1C1E1D;
