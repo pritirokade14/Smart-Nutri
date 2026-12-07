@@ -424,3 +424,7 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `methodology.rule.weeks`**: "Weeks"
 - [ ] **hi/mr `methodology.rule.rounding`**: "Rounding"
 - [ ] **hi/mr `common.back`**: "Back"
+- [ ] **hi/mr `profile.group.account`**: "Account"
+- [ ] **hi/mr `profile.group.preferences`**: "Preferences"
+- [ ] **hi/mr `profile.group.privacy`**: "Privacy"
+- [ ] **hi/mr `profile.group.danger`**: "Danger zone"

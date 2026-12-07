@@ -678,7 +678,13 @@
     "coming_soon_title": "सेटिंग्स जल्द आ रही हैं",
     "coming_soon_body": "भाषा, गोपनीयता और खाते की सेटिंग्स यहाँ दिखेंगी।",
     "privacy_title": "गोपनीयता और सहमति",
-    "give_consent": "सहमति दें"
+    "give_consent": "सहमति दें",
+    "group": {
+      "account": "खाता",
+      "preferences": "पसंद",
+      "privacy": "गोपनीयता",
+      "danger": "जोखिम वाला हिस्सा"
+    }
   },
   "meals": {
     "log": {

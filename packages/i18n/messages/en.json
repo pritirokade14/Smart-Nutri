@@ -678,7 +678,13 @@
     "coming_soon_title": "Settings are coming soon",
     "coming_soon_body": "Language, privacy and account settings will appear here.",
     "privacy_title": "Privacy and consent",
-    "give_consent": "Agree"
+    "give_consent": "Agree",
+    "group": {
+      "account": "Account",
+      "preferences": "Preferences",
+      "privacy": "Privacy",
+      "danger": "Danger zone"
+    }
   },
   "meals": {
     "log": {

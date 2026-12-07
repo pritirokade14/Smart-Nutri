@@ -187,5 +187,22 @@ describe("app pages", () => {
     expect(
       await screen.findByRole("button", { name: en.auth.signOut }),
     ).toBeTruthy();
+    // Grouped Account, Preferences, Privacy, Danger zone; the daily guide and
+    // weight are chevron links, and Delete account is last.
+    const groups = [
+      en.profile.group.account,
+      en.profile.group.preferences,
+      en.profile.group.privacy,
+      en.profile.group.danger,
+    ].map((g) => screen.getByText(g));
+    for (let i = 1; i < groups.length; i++)
+      expect(
+        groups[i - 1].compareDocumentPosition(groups[i]) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    expect(screen.getByTestId("profile-guide-link").getAttribute("href")).toBe(
+      "/en/profile/guide",
+    );
+    expect(screen.getByTestId("profile-weight-link")).toBeTruthy();
   });
 });
