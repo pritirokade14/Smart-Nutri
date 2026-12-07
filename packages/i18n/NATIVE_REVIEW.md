@@ -342,3 +342,4 @@ All of these are machine drafts in hi and mr.
 Machine drafts in hi and mr.
 - [ ] **hi/mr `diary.meal_menu`**: "Meal options"
 - [ ] **hi/mr `diary.add_short`**: "+ Add"
+- [ ] **hi/mr `protein.swaps_none_logged`**: "Log something today and we will suggest higher-protein options for it."

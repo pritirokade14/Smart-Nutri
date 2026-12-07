@@ -1146,6 +1146,7 @@
   },
   "proteinSortHigher": "जास्त प्रथिने",
   "proteinSwapsEmpty": "या प्रकारचा जास्त प्रथिनांचा पर्याय सापडला नाही.",
+  "proteinSwapsNoneLogged": "आज काहीतरी नोंदवा, आम्ही त्यासाठी जास्त प्रथिने असलेले पर्याय सुचवू.",
   "proteinSwapsTitle": "जास्त प्रथिनांचे पर्याय",
   "proteinTitle": "प्रथिने",
   "reasonAddedSugars": "यात वरून घातलेली साखर आहे: {ingredients}.",

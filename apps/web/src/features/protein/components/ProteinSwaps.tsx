@@ -128,7 +128,7 @@ export function ProteinSwaps({ memberId }: { memberId: string }) {
           render={(list) =>
             list.length === 0 ? (
               <p className="text-md text-text-secondary">
-                {t("history.empty")}
+                {t("protein.swaps_none_logged")}
               </p>
             ) : (
               <ul className="divide-y divide-border-default">

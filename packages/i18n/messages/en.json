@@ -1104,7 +1104,8 @@
       "price_scoop": "Price per scoop"
     },
     "guide_lean": "Daily protein guide: {target} g, based on {per_kg} g per kg of lean mass. Information, not medical advice.",
-    "guide_adjusted": "Daily protein guide: {target} g, based on {per_kg} g per kg of an adjusted weight. Information, not medical advice."
+    "guide_adjusted": "Daily protein guide: {target} g, based on {per_kg} g per kg of an adjusted weight. Information, not medical advice.",
+    "swaps_none_logged": "Log something today and we will suggest higher-protein options for it."
   },
   "goal": {
     "healthy_eating": "Eat healthier",

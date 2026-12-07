@@ -1146,6 +1146,7 @@
   },
   "proteinSortHigher": "ज़्यादा प्रोटीन",
   "proteinSwapsEmpty": "इस तरह का ज़्यादा प्रोटीन वाला विकल्प नहीं मिला।",
+  "proteinSwapsNoneLogged": "आज कुछ खाना दर्ज करें, हम उसके लिए ज़्यादा प्रोटीन वाले विकल्प सुझाएँगे।",
   "proteinSwapsTitle": "ज़्यादा प्रोटीन वाले विकल्प",
   "proteinTitle": "प्रोटीन",
   "reasonAddedSugars": "इसमें अतिरिक्त शर्करा मिलाई गई है: {ingredients}।",

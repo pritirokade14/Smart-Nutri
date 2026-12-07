@@ -1146,6 +1146,7 @@
   },
   "proteinSortHigher": "Higher protein",
   "proteinSwapsEmpty": "We did not find a higher-protein option of this kind.",
+  "proteinSwapsNoneLogged": "Log something today and we will suggest higher-protein options for it.",
   "proteinSwapsTitle": "Higher-protein options",
   "proteinTitle": "Protein",
   "reasonAddedSugars": "Contains added sugars: {ingredients}.",
