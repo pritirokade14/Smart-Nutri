@@ -24,10 +24,14 @@ class FoodSearchView extends ConsumerStatefulWidget {
     required this.onPick,
     this.enabled = true,
     this.ingredientMode = false,
+    this.autofocus = false,
   });
 
   final void Function(FoodHit hit) onPick;
   final bool enabled;
+
+  /// Focus the field when it appears (the add-food sheet's search).
+  final bool autofocus;
 
   /// Picking an ingredient for a recipe: a recipe cannot hold a recipe, so
   /// recipe hits are left out.
@@ -74,6 +78,7 @@ class _FoodSearchViewState extends ConsumerState<FoodSearchView> {
       children: [
         TextField(
           key: FoodSearchView.fieldKey,
+          autofocus: widget.autofocus,
           controller: _controller,
           maxLength: 80,
           textInputAction: TextInputAction.search,

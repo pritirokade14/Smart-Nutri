@@ -86,7 +86,7 @@ void main() {
     env.slots.error = networkError();
     await pumpDiary(t, env);
     await _open(t);
-    expect(find.byType(ChoiceChip), findsNWidgets(7)); // segments only
+    expect(find.byType(ChoiceChip), findsNWidgets(2)); // recent, favourites
     expect(
       find.byKey(AddFoodSheet.chipKey(env.diary.day.slots.first.slotId)),
       findsNothing,
@@ -134,9 +134,24 @@ void main() {
     await _open(t);
     await t.tap(find.byKey(AddFoodSheet.segmentKey('search')));
     await t.pumpAndSettle();
-    // Search is a segment of the sheet now: one box, no navigation.
+    // Search is a view of the sheet: one focused box, no navigation.
     expect(find.byKey(FoodSearchView.fieldKey), findsOneWidget);
-    expect(find.byKey(AddFoodSheet.segmentKey('search')), findsOneWidget);
+    expect(find.byKey(AddFoodSheet.segmentKey('search')), findsNothing);
     expect(env.meals.logged, isEmpty);
+  });
+
+  testWidgets('the four tiles and the label path are all reachable', (t) async {
+    final env = _env();
+    await pumpDiary(t, env);
+    await _open(t);
+    for (final k in ['barcode', 'recentfav', 'create', 'quick', 'label']) {
+      expect(find.byKey(AddFoodSheet.segmentKey(k)), findsOneWidget, reason: k);
+    }
+    await t.tap(find.byKey(AddFoodSheet.segmentKey('quick')));
+    await t.pumpAndSettle();
+    expect(find.byKey(AddFoodSheet.segmentKey('recent')), findsNothing);
+    await t.tap(find.byKey(AddFoodSheet.segmentKey('recentfav')));
+    await t.pumpAndSettle();
+    expect(find.byKey(AddFoodSheet.segmentKey('favourites')), findsOneWidget);
   });
 }
