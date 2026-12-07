@@ -29,7 +29,7 @@ export function CardShell({
     >
       <h2
         id={`home-card-${card}-title`}
-        className="text-md font-semibold text-text-primary"
+        className="text-title font-semibold text-text-primary"
       >
         {title}
       </h2>

@@ -6,6 +6,10 @@
 @theme inline {
   --font-sans:
     var(--font-latin), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+  /* Type scale: page titles text-2xl (28px), card and section titles
+     text-title (18px, derived from the md token), labels text-sm (14px). */
+  --text-title: calc(var(--text-md) * 1.125);
+  --text-title--line-height: 1.4;
 }
 
 :root {
