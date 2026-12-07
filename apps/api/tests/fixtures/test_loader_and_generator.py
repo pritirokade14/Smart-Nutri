@@ -53,6 +53,46 @@ def test_extraction_confidence_passed_through(tmp_path):
     assert load_product("x", base).extraction_confidence == 0.5
 
 
+def test_ingredients_verified_defaults_to_true(tmp_path):
+    base = _tree(tmp_path)
+    _put(base, "products", "x", {"name": "X", "category": "general"})
+    assert load_product("x", base).ingredients_verified is True
+
+
+def test_ingredients_verified_false_passed_through(tmp_path):
+    base = _tree(tmp_path)
+    _put(
+        base,
+        "products",
+        "x",
+        {
+            "name": "X",
+            "category": "general",
+            "ingredients": ["rice"],
+            "ingredients_verified": False,
+        },
+    )
+    assert load_product("x", base).ingredients_verified is False
+
+
+@pytest.mark.parametrize("value", ["false", 0, None])
+def test_ingredients_verified_must_be_a_bool(tmp_path, value):
+    base = _tree(tmp_path)
+    _put(base, "products", "x", {"name": "X", "category": "general", "ingredients_verified": value})
+    with pytest.raises(ValueError, match=r"x\.json.*ingredients_verified"):
+        load_product("x", base)
+
+
+def test_committed_products_keep_verified_except_unverified_fixtures():
+    """Only fixtures that say so are unverified; every other product stays verified."""
+    unverified = {
+        p.stem
+        for p in (FIXTURES / "products").glob("*.json")
+        if not load_product(p.stem).ingredients_verified
+    }
+    assert unverified == {"off_roasted_chana"}
+
+
 def test_unknown_member_key_rejected(tmp_path):
     base = _tree(tmp_path)
     _put(base, "members", "m", {"id": "m", "name": "M", "diet": "veg", "label": "x"})

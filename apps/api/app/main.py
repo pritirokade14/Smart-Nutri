@@ -38,6 +38,7 @@ from app.features.voice.router import require_voice_enabled
 from app.features.voice.router import router as voice_router
 from app.features.weights.router import router as weights_router
 from app.integrations.openfoodfacts import SearchThrottle
+from app.scoring.config import load_config
 
 ROUTERS: list[APIRouter] = [
     health_router,
@@ -112,6 +113,9 @@ def _version() -> str:
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the app. Request-time code reads these settings via `get_app_settings`."""
     settings = settings or get_settings()
+    # Load (and validate) the bundled scoring data now: a bad thresholds.yaml stops the app
+    # from starting instead of failing every analysis with a 500. The result is cached.
+    load_config()
     configure_logging(settings.log_level)
     init_observability(settings)
     engine = build_engine(settings)

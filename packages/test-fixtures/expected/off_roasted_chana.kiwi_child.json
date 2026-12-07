@@ -1,0 +1,13 @@
+{
+  "status": "unknown",
+  "reasons": [
+    {
+      "code": "allergen_ingredients_unverified",
+      "severity": "unknown"
+    },
+    {
+      "code": "allergen_unrecognised",
+      "severity": "unknown"
+    }
+  ]
+}
