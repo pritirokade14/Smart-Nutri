@@ -82,7 +82,9 @@ class Settings(BaseSettings):
     off_user_agent: str = "SmartNutri/0.1"
     off_base_url: str = "https://world.openfoodfacts.org"
     off_cache_ttl_hours: int = 168
-    # Confidence passed to the engine for OFF data (crowd-sourced; < 1.0, >= 0.7 so allergen rules still run).
+    # Confidence passed to the engine for OFF data (crowd-sourced; < 1.0, >= 0.7 so allergen rules
+    # still run). OFF products are also marked ingredients_verified=False, so an allergic member
+    # never gets `ok` from an unchecked list (see scoring.Product).
     off_data_confidence: float = 0.9
     # Process-wide cap on Open Food Facts search calls (text and category), a token bucket
     # (I4). OFF allows about 10 search requests a minute per client; cache hits are free.

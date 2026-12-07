@@ -51,4 +51,13 @@ def diet_reasons(product: Product, member: Member, cfg: ScoringConfig) -> list[R
         trusted_mark = diet in (Diet.VEG, Diet.EGGETARIAN) and product.veg_mark == "veg"
         if not trusted_mark:
             reasons.append(Reason("diet_unknown", Status.UNKNOWN, {"diet": diet.value}))
+    elif not reasons and not product.ingredients_verified and diet in _unverified_diets(cfg):
+        # A readable list nobody checked against the pack (Open Food Facts) may be missing
+        # an excluded ingredient, so "none found" is not "fits the diet" (AGENTS.md rule 3).
+        reasons.append(Reason("diet_ingredients_unverified", Status.UNKNOWN, {"diet": diet.value}))
     return reasons
+
+
+def _unverified_diets(cfg: ScoringConfig) -> frozenset[Diet]:
+    """Diets checked like an allergy when the ingredients are unverified (thresholds.yaml)."""
+    return frozenset(Diet(d) for d in cfg.thresholds["unverified_ingredients_diets"])

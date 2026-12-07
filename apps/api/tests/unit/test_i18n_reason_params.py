@@ -254,6 +254,14 @@ PRODUCTS = [
         ingredients=("carbonated water", "acidity regulator (ins 338)"),
         contains_sweeteners=True,
     ),
+    # Open Food Facts ingredients not checked against the pack: allergen_ingredients_unverified
+    # (allergic members) and diet_ingredients_unverified (Jain and vegan members).
+    Product(
+        name="off-unverified",
+        per_100g=Nutrients(energy_kcal=380, protein_g=12, carbs_g=70, sugars_g=2, salt_g=0.1),
+        ingredients=("whole grain rolled oats",),
+        ingredients_verified=False,
+    ),
 ]
 
 _ALLERGIES = ("milk", "peanut", "kiwi", "sesame")

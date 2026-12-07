@@ -1,7 +1,7 @@
 # Clinician review: SmartNutri scoring thresholds
 
 > **Generated** by `scripts/clinician_review_sheet.py` from `apps/api/app/scoring/data/thresholds.yaml` and `targets.yaml`. Do not edit by hand.
-> Scoring version: `85abc9fe4967`. Pending clinician review: **True**.
+> Scoring version: `62748eaea91e`. Pending clinician review: **True**.
 
 **For the reviewer.** SmartNutri shows packaged-food verdicts per family member: `ok`, `caution`, `unknown` or `avoid`. It is information, not medical advice. Values are per 100 g (food) or per 100 ml (drink) unless the unit says otherwise. For each row, tick Approved, or write the value you recommend in Change to, then initial the Signed column. Sign and date the bottom of the sheet.
 
@@ -137,6 +137,8 @@
 | Path | Setting | Question | Approved | Change to | Signed |
 |---|---|---|---|---|---|
 | `allergen_may_contain_status` | avoid | Is this rule appropriate? |  |  |  |
+| `allergen_unverified_status` | unknown | Is this rule appropriate? |  |  |  |
+| `unverified_ingredients_diets` | jain, vegan | Is this rule appropriate? |  |  |  |
 | `conditions.blood_sugar.cardio_high_in` | salt, sat_fat | Is this rule appropriate? |  |  |  |
 | `conditions.weight_loss.caution_nutriscore` | D, E | Is this rule appropriate? |  |  |  |
 | `supplements.child_status` | caution | Is this rule appropriate? |  |  |  |

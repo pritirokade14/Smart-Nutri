@@ -170,7 +170,12 @@ def detect_allergens(
 
 
 def _state_reasons(
-    key: str, state: AllergenState | None, known: bool, may_status: Status
+    key: str,
+    state: AllergenState | None,
+    known: bool,
+    may_status: Status,
+    verified: bool = True,
+    unverified_status: Status = Status.UNKNOWN,
 ) -> list[Reason]:
     params = {"allergen": key}
     if state == AllergenState.CONTAINS:
@@ -180,7 +185,19 @@ def _state_reasons(
         out.append(Reason("allergen_may_contain", may_status, params))
     if not known:
         out.append(Reason("allergen_unknown", Status.UNKNOWN, {"allergen": key}))
+    elif not verified:
+        # A readable list nobody checked against the pack (Open Food Facts): it may be
+        # incomplete, so "not found" is not "absent" (AGENTS.md rule 3).
+        out.append(Reason("allergen_ingredients_unverified", unverified_status, params))
     return out
+
+
+def _unverified_status(cfg: ScoringConfig) -> Status:
+    """`allergen_unverified_status` from thresholds.yaml; never weaker than `unknown`."""
+    status = Status(cfg.thresholds["allergen_unverified_status"])
+    if status.rank < Status.UNKNOWN.rank:
+        raise ValueError(f"allergen_unverified_status must be unknown or avoid, not {status}")
+    return status
 
 
 def allergen_reasons(product: Product, member: Member, cfg: ScoringConfig) -> list[Reason]:
@@ -191,6 +208,8 @@ def allergen_reasons(product: Product, member: Member, cfg: ScoringConfig) -> li
         return []
     detected = detect_allergens(product, cfg, raw_keys)
     known = ingredients_known(product, cfg)
+    verified = product.ingredients_verified
+    unverified_status = _unverified_status(cfg)
     may_status = Status(cfg.thresholds.get("allergen_may_contain_status", "avoid"))
     reasons: list[Reason] = []
     seen: set[str] = set()
@@ -198,7 +217,11 @@ def allergen_reasons(product: Product, member: Member, cfg: ScoringConfig) -> li
         for key in mk.canonical:
             if key not in seen:
                 seen.add(key)
-                reasons.extend(_state_reasons(key, detected.get(key), known, may_status))
+                reasons.extend(
+                    _state_reasons(
+                        key, detected.get(key), known, may_status, verified, unverified_status
+                    )
+                )
         lit = mk.literal_key
         if lit is None or lit in seen:
             continue
@@ -210,7 +233,7 @@ def allergen_reasons(product: Product, member: Member, cfg: ScoringConfig) -> li
             if state and not any(detected.get(k) == AllergenState.CONTAINS for k in mk.canonical):
                 reasons.extend(_state_reasons(lit, state, True, may_status))
             continue
-        reasons.extend(_state_reasons(lit, state, known, may_status))
+        reasons.extend(_state_reasons(lit, state, known, may_status, verified, unverified_status))
         if state != AllergenState.CONTAINS:
             reasons.append(Reason("allergen_unrecognised", Status.UNKNOWN, {"allergen": lit}))
     return reasons
