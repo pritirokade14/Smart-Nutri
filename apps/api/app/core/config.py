@@ -87,6 +87,9 @@ class Settings(BaseSettings):
     # Process-wide cap on Open Food Facts search calls (text and category), a token bucket
     # (I4). OFF allows about 10 search requests a minute per client; cache hits are free.
     off_search_per_minute: int = Field(default=8, ge=1)
+    # Free-beta seat cap: only the first N accounts get an `accounts` row; the next get 403
+    # `beta_full`. None = no cap (env BETA_MAX_ACCOUNTS).
+    beta_max_accounts: int | None = Field(default=None, ge=1)
     rate_limit_label_scans_per_day: int = 30
     rate_limit_voice_per_day: int = 20
     rate_limit_reports_per_day: int = 10

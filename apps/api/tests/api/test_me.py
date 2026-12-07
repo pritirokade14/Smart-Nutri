@@ -96,3 +96,74 @@ async def test_me_requires_auth(client):
     r = await client.get("/v1/me")
     assert (r.status_code, r.json()["error"]["code"]) == (401, "auth_required")
     assert r.headers["www-authenticate"] == "Bearer"
+
+
+# --- beta seat cap -------------------------------------------------------------------------
+
+B = "22222222-2222-2222-2222-222222222222"
+C = "33333333-3333-3333-3333-333333333333"
+
+
+async def _count(db_session) -> int:
+    return (await db_session.execute(text("select count(*) from accounts"))).scalar_one()
+
+
+def _cap(app, n):
+    app.state.settings = app.state.settings.model_copy(update={"beta_max_accounts": n})
+
+
+async def _seed(db_session, *ids):
+    for i in ids:
+        await db_session.execute(text("insert into accounts (id) values (:i)"), {"i": i})
+
+
+async def test_beta_under_cap_creates_account(app, client, db_session):
+    _cap(app, 2)
+    await _seed(db_session, B)
+    _login(app, db_session)
+    assert (await client.get("/v1/me")).status_code == 200
+    assert await _count(db_session) == 2
+
+
+async def test_beta_at_cap_new_account_gets_403_and_no_row(app, client, db_session):
+    _cap(app, 1)
+    await _seed(db_session, B)
+    _login(app, db_session)
+    r = await client.get("/v1/me")
+    assert r.status_code == 403
+    assert r.json()["error"]["code"] == "beta_full"
+    assert r.json()["error"]["message_key"] == "error.beta_full"
+    assert await _count(db_session) == 1
+
+
+async def test_beta_existing_account_still_works_over_cap(app, client, db_session):
+    _cap(app, 1)
+    await _seed(db_session, A, B)
+    _login(app, db_session)
+    assert (await client.get("/v1/me")).status_code == 200
+
+
+async def test_beta_no_cap_is_unlimited(app, client, db_session):
+    _cap(app, None)
+    await _seed(db_session, B, C)
+    _login(app, db_session)
+    assert (await client.get("/v1/me")).status_code == 200
+    assert await _count(db_session) == 3
+
+
+async def test_beta_deleted_account_frees_a_seat(app, client, db_session):
+    _cap(app, 1)
+    await _seed(db_session, B)
+    await db_session.execute(text("delete from accounts where id = :i"), {"i": B})
+    await db_session.execute(text("insert into deleted_accounts (id) values (:i)"), {"i": B})
+    _login(app, db_session)
+    assert (await client.get("/v1/me")).status_code == 200
+
+
+async def test_beta_full_blocks_rate_limited_routes_without_storing_usage(app, client, db_session):
+    _cap(app, 1)
+    await _seed(db_session, B)
+    _login(app, db_session)
+    r = await client.get("/v1/products/barcode/8901058000290")
+    assert r.status_code == 403 and r.json()["error"]["code"] == "beta_full"
+    assert await _count(db_session) == 1

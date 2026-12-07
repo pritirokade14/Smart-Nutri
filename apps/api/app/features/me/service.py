@@ -57,15 +57,44 @@ async def is_deleted(session: AsyncSession, account_id: UUID) -> bool:
     return found is not None
 
 
-async def ensure_account(session: AsyncSession, ctx: AccountContext) -> Account:
+async def assert_beta_seat(
+    session: AsyncSession, account_id: UUID, max_accounts: int | None
+) -> None:
+    """Beta seat cap: 403 `beta_full` for a NEW account once `max_accounts` rows exist.
+
+    No cap (None) or an existing account always passes. Erased accounts have no `accounts`
+    row (erasure deletes it, only a tombstone stays), so they do not count and free a seat.
+    Never creates a row. The caller holds `_lock_beta_seats` when it will insert after this.
+    """
+    if max_accounts is None:
+        return
+    if await session.scalar(select(Account.id).where(Account.id == account_id)) is not None:
+        return
+    count = await session.scalar(select(func.count()).select_from(Account))
+    if (count or 0) >= max_accounts:
+        raise ApiError("beta_full", 403)
+
+
+async def _lock_beta_seats(session: AsyncSession) -> None:
+    """Serialise seat count + insert across requests until the transaction ends."""
+    await session.execute(text("select pg_advisory_xact_lock(hashtextextended('beta_seats', 0))"))
+
+
+async def ensure_account(
+    session: AsyncSession, ctx: AccountContext, max_accounts: int | None = None
+) -> Account:
     """Create the account row on first login (idempotent), then return it.
 
     Raises 401 `auth_invalid` for an erased account (ruling D1/B1): its access token may
-    still be valid, but it must never bring the account back.
+    still be valid, but it must never bring the account back. With `max_accounts` set, a
+    new account over the beta cap gets 403 `beta_full` and no row.
     """
     await _lock_account_id(session, ctx.account_id)
     if await is_deleted(session, ctx.account_id):
         raise auth_invalid_error()  # the lock goes when the request's session closes
+    if max_accounts is not None:
+        await _lock_beta_seats(session)
+        await assert_beta_seat(session, ctx.account_id, max_accounts)
     await session.execute(
         insert(Account)
         .values(id=ctx.account_id, display_name=_default_display_name(ctx.email))

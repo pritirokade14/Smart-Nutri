@@ -179,6 +179,8 @@ def limit(bucket: str, *, allow_deleted: bool = False) -> Callable[..., Awaitabl
     ) -> None:
         if not allow_deleted and await me_service.is_deleted(session, account.account_id):
             raise auth_invalid_error()
+        # Over the beta cap: refuse before any usage row is stored for this id.
+        await me_service.assert_beta_seat(session, account.account_id, settings.beta_max_accounts)
         await _hit(session, settings, f"acct:{account.account_id}", bucket)
 
     return _by_account
