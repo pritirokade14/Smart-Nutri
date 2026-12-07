@@ -2507,6 +2507,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String reasonAllergenIngredientsUnverified(String allergen) {
+    return 'ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल पर $allergen की जाँच कर लें।';
+  }
+
+  @override
   String reasonAllergenMayContain(String allergen) {
     return 'इसमें $allergen हो सकता है, जो आपकी बचने वाली सूची में है।';
   }
@@ -2575,6 +2580,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String reasonCustomAlertUnknown(String alerts) {
     return 'इन अलर्ट की जाँच नहीं हो सकी: $alerts।';
+  }
+
+  @override
+  String reasonDietIngredientsUnverified(String diet) {
+    return 'ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल देखकर जाँच लें कि यह $diet आहार के अनुकूल है या नहीं।';
   }
 
   @override

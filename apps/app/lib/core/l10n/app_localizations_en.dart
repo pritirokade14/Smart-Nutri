@@ -2499,6 +2499,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String reasonAllergenIngredientsUnverified(String allergen) {
+    return 'These ingredients come from a public database and were not checked against the pack. Check the label for $allergen.';
+  }
+
+  @override
   String reasonAllergenMayContain(String allergen) {
     return 'May contain $allergen, which is on your avoid list.';
   }
@@ -2567,6 +2572,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String reasonCustomAlertUnknown(String alerts) {
     return 'These alerts couldn\'t be checked: $alerts.';
+  }
+
+  @override
+  String reasonDietIngredientsUnverified(String diet) {
+    return 'These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the $diet diet.';
   }
 
   @override

@@ -1163,6 +1163,14 @@
       }
     }
   },
+  "reasonAllergenIngredientsUnverified": "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}.",
+  "@reasonAllergenIngredientsUnverified": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "reasonAllergenMayContain": "May contain {allergen}, which is on your avoid list.",
   "@reasonAllergenMayContain": {
     "placeholders": {
@@ -1266,6 +1274,14 @@
   "@reasonCustomAlertUnknown": {
     "placeholders": {
       "alerts": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonDietIngredientsUnverified": "These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the {diet} diet.",
+  "@reasonDietIngredientsUnverified": {
+    "placeholders": {
+      "diet": {
         "type": "String"
       }
     }

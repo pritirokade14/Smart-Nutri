@@ -4444,6 +4444,12 @@ abstract class AppLocalizations {
   /// **'Contains {allergen}, which is on your avoid list.'**
   String reasonAllergenContains(String allergen);
 
+  /// No description provided for @reasonAllergenIngredientsUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}.'**
+  String reasonAllergenIngredientsUnverified(String allergen);
+
   /// No description provided for @reasonAllergenMayContain.
   ///
   /// In en, this message translates to:
@@ -4515,6 +4521,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These alerts couldn\'t be checked: {alerts}.'**
   String reasonCustomAlertUnknown(String alerts);
+
+  /// No description provided for @reasonDietIngredientsUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the {diet} diet.'**
+  String reasonDietIngredientsUnverified(String diet);
 
   /// No description provided for @reasonDietUnknown.
   ///
