@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartnutri_ai/core/theme/app_theme.dart';
+import 'package:smartnutri_ai/core/theme/page_transitions.dart';
 import 'package:smartnutri_ai/core/theme/sn_colors.dart';
+import 'package:smartnutri_ai/core/theme/sn_text_styles.dart';
+import 'package:smartnutri_ai/core/theme/tokens.g.dart';
 import 'package:smartnutri_ai/core/theme/verdict_colors.dart';
 
 bool greenish(Color c) {
@@ -58,5 +61,63 @@ void main() {
       verdictColor(s);
     }
     expect(() => verdictColor('green'), throwsArgumentError);
+  });
+
+  test('one fade-through page transition, cards and sheets have depth, and '
+      'the verdict headline is a named style', () {
+    for (final theme in [buildAppTheme(), buildDarkAppTheme()]) {
+      expect(
+        theme.pageTransitionsTheme.builders[TargetPlatform.android],
+        isA<SnPageTransitionsBuilder>(),
+      );
+      expect(theme.cardTheme.elevation, SnTokens.elevationLow);
+      expect(theme.bottomSheetTheme.modalElevation, SnTokens.elevationHigh);
+      final headline = theme.extension<SnTextStyles>()!.verdictHeadline;
+      expect(headline.fontSize, SnTokens.fontSizeLg);
+      expect(headline.fontWeight, FontWeight.w700);
+    }
+  });
+
+  testWidgets('page transitions are skipped when animations are disabled', (
+    t,
+  ) async {
+    Future<void> pumpWith({required bool disable}) async {
+      final nav = GlobalKey<NavigatorState>();
+      await t.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(disableAnimations: disable),
+          child: MaterialApp(
+            theme: buildAppTheme(),
+            navigatorKey: nav,
+            home: const Text('first'),
+          ),
+        ),
+      );
+      nav.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('second')),
+      );
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 16));
+    }
+
+    await pumpWith(disable: true);
+    expect(
+      find.ancestor(
+        of: find.text('second'),
+        matching: find.byType(FadeThroughTransition),
+      ),
+      findsNothing,
+    );
+    await t.pumpAndSettle();
+
+    await pumpWith(disable: false);
+    expect(
+      find.ancestor(
+        of: find.text('second'),
+        matching: find.byType(FadeThroughTransition),
+      ),
+      findsOneWidget,
+    );
+    await t.pumpAndSettle();
   });
 }
