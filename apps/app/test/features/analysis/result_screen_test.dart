@@ -7,6 +7,9 @@ import 'package:smartnutri_ai/features/meals/presentation/log_meal_sheet.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartnutri_ai/core/l10n/app_localizations.dart';
+import 'package:smartnutri_ai/core/theme/tokens.g.dart';
+import 'package:smartnutri_ai/core/theme/verdict_colors.dart';
+import 'package:smartnutri_ai/features/analysis/domain/report.dart';
 import 'package:smartnutri_ai/features/analysis/data/analysis_repository.dart';
 import 'package:smartnutri_ai/features/analysis/presentation/result_screen.dart';
 import 'package:smartnutri_ai/features/analysis/presentation/verdict_card.dart';
@@ -127,8 +130,8 @@ void main() {
 
     expect(find.byType(VerdictCard), findsNWidgets(body.verdicts.length));
     final ys = [
-      for (final v in body.verdicts)
-        t.getTopLeft(find.text(verdictHeadline(en, v))).dy,
+      for (final e in find.byType(VerdictCard).evaluate())
+        t.getTopLeft(find.byWidget(e.widget)).dy,
     ];
     expect(ys, [...ys]..sort(), reason: 'cards keep the API order');
     final cards = t.widgetList<VerdictCard>(find.byType(VerdictCard)).toList();
@@ -228,7 +231,10 @@ void main() {
       _app(FakeAnalysisRepository([() => analyzeFixture('namkeen')])),
     );
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(ResultScreen.reportKey));
+    // Report sits in the app bar's overflow menu.
+    expect(find.byKey(ResultScreen.reportKey), findsNothing);
+    await t.tap(find.byKey(ResultScreen.menuKey));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(ResultScreen.reportKey));
     await t.pumpAndSettle();
     final dialog = t.widget<ReportDialog>(find.byType(ReportDialog));
@@ -240,6 +246,9 @@ void main() {
   ) async {
     await t.pumpWidget(_app(FakeAnalysisRepository([_offProduct])));
     await t.pumpAndSettle();
+    await t.tap(find.byKey(ResultScreen.menuKey));
+    await t.pumpAndSettle();
+    expect(find.byKey(ResultScreen.methodologyKey), findsOneWidget);
     expect(find.byKey(ResultScreen.reportKey), findsNothing);
   });
 
@@ -247,6 +256,8 @@ void main() {
     await t.pumpWidget(
       _app(FakeAnalysisRepository([() => analyzeFixture('water')])),
     );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ResultScreen.menuKey));
     await t.pumpAndSettle();
     expect(find.byKey(ResultScreen.methodologyKey), findsOneWidget);
     expect(find.text(en.methodologyTitle), findsOneWidget);
@@ -374,22 +385,29 @@ void main() {
     expect(find.text(mr.commonDisclaimer), findsOneWidget);
   });
 
-  testWidgets('each member card has "I ate this"; it logs for that member', (
-    t,
-  ) async {
+  testWidgets('one "I ate this" in the bottom bar; it logs for the account '
+      'holder, who can be changed in the sheet', (t) async {
     final body = analyzeFixture('sf_biscuit');
     final meals = FakeMealsClient();
     await t.pumpWidget(
       _app(FakeAnalysisRepository([() => body]), meals: meals),
     );
     await t.pumpAndSettle();
-    expect(find.text(en.mealsLogCta), findsNWidgets(body.verdicts.length));
+    expect(find.text(en.mealsLogCta), findsOneWidget);
+    expect(find.byKey(ResultScreen.scanAnotherKey), findsOneWidget);
+    // In the bottom bar, not inside a verdict card.
+    expect(
+      find.descendant(
+        of: find.byType(VerdictCard),
+        matching: find.text(en.mealsLogCta),
+      ),
+      findsNothing,
+    );
 
-    final target = body.verdicts[4];
-    final button = find.byKey(Key('i-ate-this-${target.memberId}'));
-    await t.ensureVisible(button);
-    await t.pumpAndSettle();
-    await t.tap(button);
+    final target =
+        body.verdicts.where((v) => v.isPrimary).firstOrNull ??
+        body.verdicts.first;
+    await t.tap(find.byKey(Key('i-ate-this-${target.memberId}')));
     await t.pumpAndSettle();
     final save = find.byKey(const Key('log-meal-save'));
     await t.ensureVisible(save);
@@ -402,25 +420,30 @@ void main() {
     expect(sent.productId, body.product.productId);
     expect(sent.barcode, isNull);
     expect(sent.servings, 1, reason: 'the product has a serving size');
-    expect(find.text(en.mealsLogSaved(target.memberName)), findsOneWidget);
+    expect(
+      find.text(en.mealsLogSaved(memberLabel(en, target))),
+      findsOneWidget,
+    );
 
     await t.tap(find.text(en.mealsLogUndo));
     await t.pumpAndSettle();
     expect(meals.deleted, ['meal-1']);
   });
 
-  testWidgets('"I ate this" has a per-member semantics label', (t) async {
+  testWidgets('"I ate this" says who it is for', (t) async {
     final h = t.ensureSemantics();
     final body = analyzeFixture('sf_biscuit');
     await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
     await t.pumpAndSettle();
-    for (final v in body.verdicts.take(2)) {
-      final name = memberLabel(en, v);
-      expect(
-        find.bySemanticsLabel(RegExp(RegExp.escape(en.mealsLogCtaFor(name)))),
-        findsOneWidget,
-      );
-    }
+    final who =
+        body.verdicts.where((v) => v.isPrimary).firstOrNull ??
+        body.verdicts.first;
+    expect(
+      find.bySemanticsLabel(
+        RegExp(RegExp.escape(en.mealsLogCtaFor(memberLabel(en, who)))),
+      ),
+      findsOneWidget,
+    );
     h.dispose();
   });
 
@@ -452,10 +475,7 @@ void main() {
       _app(FakeAnalysisRepository([() => body]), shared: shared),
     );
     await t.pumpAndSettle();
-    final button = find.widgetWithText(OutlinedButton, en.shareButton);
-    await t.ensureVisible(button);
-    await t.pumpAndSettle();
-    await t.tap(button);
+    await t.tap(find.byKey(ResultScreen.shareKey));
     await t.pumpAndSettle();
     final tiles = t
         .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
@@ -481,10 +501,7 @@ void main() {
       _app(FakeAnalysisRepository([() => body]), shared: shared, siteUrl: ''),
     );
     await t.pumpAndSettle();
-    final button = find.widgetWithText(OutlinedButton, en.shareButton);
-    await t.ensureVisible(button);
-    await t.pumpAndSettle();
-    await t.tap(button);
+    await t.tap(find.byKey(ResultScreen.shareKey));
     await t.pumpAndSettle();
     expect(find.text(en.shareCopyLink), findsNothing);
     final send = find.byKey(ShareSheet.shareKey);
@@ -504,10 +521,7 @@ void main() {
       _app(FakeAnalysisRepository([() => body]), shared: shared),
     );
     await t.pumpAndSettle();
-    final button = find.widgetWithText(OutlinedButton, en.shareButton);
-    await t.ensureVisible(button);
-    await t.pumpAndSettle();
-    await t.tap(button);
+    await t.tap(find.byKey(ResultScreen.shareKey));
     await t.pumpAndSettle();
     expect(find.text(en.sharePrivacyNote), findsOneWidget);
     expect(find.byType(CheckboxListTile), findsNWidgets(body.verdicts.length));
@@ -528,5 +542,153 @@ void main() {
           'Checked with SmartNutri: https://site.example/en',
     ]);
     expect(first.status, VerdictOutStatus.caution);
+  });
+
+  group('look', () {
+    testWidgets('family at a glance: one chip per member with the engine '
+        'status, unknown never green; a tap scrolls to the card', (t) async {
+      t.view.physicalSize = const Size(800, 1400);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final h = t.ensureSemantics();
+      final body = analyzeFixture('no_ingredients');
+      await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
+      await t.pumpAndSettle();
+      expect(find.text(en.resultGlanceTitle), findsOneWidget);
+      for (final v in body.verdicts) {
+        final chip = find.byKey(ResultScreen.glanceKey(v.memberId));
+        expect(chip, findsOneWidget);
+        final status = displayStatus(v.status);
+        final shape = t.widget<Material>(chip).shape! as StadiumBorder;
+        expect(shape.side.color, verdictColor(status));
+        if (status == 'unknown') {
+          expect(shape.side.color, isNot(SnTokens.verdictOk));
+        }
+        expect(
+          find.bySemanticsLabel(verdictHeadline(en, v)),
+          findsWidgets,
+          reason: 'chip and card read "<status> for <name>"',
+        );
+      }
+      expect(
+        body.verdicts.map((v) => displayStatus(v.status)),
+        contains('unknown'),
+      );
+      h.dispose();
+
+      // The last card starts off screen; its chip brings it into view.
+      final last = body.verdicts.last;
+      final card = find.byWidgetPredicate(
+        (w) => w is VerdictCard && w.verdict.memberId == last.memberId,
+      );
+      await t.tap(find.byKey(ResultScreen.glanceKey(last.memberId)));
+      await t.pumpAndSettle();
+      final top = t.getTopLeft(card).dy;
+      expect(top, greaterThanOrEqualTo(0));
+      expect(top, lessThan(700));
+    });
+
+    testWidgets('verdict cards fade in staggered, all within 300ms', (t) async {
+      final body = analyzeFixture('sf_biscuit');
+      await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
+      await t.pump();
+      await t.pump();
+      double opacity(int i) => t
+          .widget<FadeTransition>(
+            find
+                .ancestor(
+                  of: find.byType(VerdictCard).at(i),
+                  matching: find.byKey(ResultScreen.revealKey),
+                )
+                .first,
+          )
+          .opacity
+          .value;
+      await t.pump(const Duration(milliseconds: 100));
+      expect(opacity(0), greaterThan(opacity(3)));
+      await t.pump(const Duration(milliseconds: 200));
+      for (var i = 0; i < 4; i++) {
+        expect(opacity(i), 1);
+      }
+      await t.pumpAndSettle();
+    });
+
+    testWidgets('no reveal animation when animations are off', (t) async {
+      final body = analyzeFixture('sf_biscuit');
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
+      await t.pump();
+      await t.pump();
+      expect(find.byType(VerdictCard), findsWidgets);
+      expect(find.byKey(ResultScreen.revealKey), findsNothing);
+    });
+
+    testWidgets('product photo falls back to the first letter', (t) async {
+      await t.pumpWidget(
+        _app(FakeAnalysisRepository([() => analyzeFixture('sf_biscuit')])),
+      );
+      await t.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(ResultScreen.imageKey),
+          matching: find.text('S'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('nutrition opens on tap; claims start open; the OFF credit '
+        'stays visible', (t) async {
+      await t.pumpWidget(_app(FakeAnalysisRepository([_offProduct])));
+      await t.pumpAndSettle();
+      expect(find.text(en.confirmFieldSaltG), findsNothing);
+      expect(find.byType(OffAttribution), findsOneWidget);
+      await t.ensureVisible(find.text(en.resultNutritionTitle));
+      await t.tap(find.text(en.resultNutritionTitle));
+      await t.pumpAndSettle();
+      expect(find.text(en.confirmFieldSaltG), findsOneWidget);
+      final sf = analyzeFixture('sf_biscuit');
+      await t.pumpWidget(_app(FakeAnalysisRepository([() => sf])));
+      await t.pumpAndSettle();
+      if (claimChecks(sf.report).isNotEmpty) {
+        expect(find.text(en.productClaimsHeading), findsOneWidget);
+      }
+    });
+
+    testWidgets('pull to refresh asks the API again and keeps the result', (
+      t,
+    ) async {
+      t.view.physicalSize = const Size(400, 800);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final repo = FakeAnalysisRepository([() => analyzeFixture('water')]);
+      await t.pumpWidget(_app(repo));
+      await t.pumpAndSettle();
+      await t.fling(
+        find.byKey(ResultScreen.imageKey),
+        const Offset(0, 500),
+        1000,
+      );
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.pumpAndSettle();
+      expect(repo.calls, hasLength(2));
+      expect(find.byType(VerdictCard), findsWidgets);
+    });
+
+    testWidgets('no overflow at 2x text on a small phone', (t) async {
+      t.view.physicalSize = const Size(360, 640);
+      t.view.devicePixelRatio = 1;
+      t.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await t.pumpWidget(
+        _app(FakeAnalysisRepository([() => analyzeFixture('sf_biscuit')])),
+      );
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    });
   });
 }
