@@ -63,11 +63,15 @@ test("dark-theme and tint unknown colours are never green", () => {
     assert.ok(!isGreenish(tok(p)), p);
   assert.ok(deltaE(tok("color.dark.verdict.unknown"), tok("color.dark.verdict.ok")) >= MIN_DELTA_E_FROM_OK);
 });
-test("brand colours are not green and are far from the ok verdict", () => {
-  for (const p of ["color.brand.primary", "color.brand.soft", "color.brand.strong", "color.dark.brand.primary"])
-    assert.ok(!isGreenish(tok(p)), p);
+// The Forest brand is a deep green, so "not green" no longer holds. What must
+// hold is that it never reads as the ok verdict: it stays far from verdict.ok
+// in colour distance, and darker than ok in light mode (a deep forest ink,
+// not a status green). UI that sits next to a verdict uses neutral tokens.
+test("brand colours are far from the ok verdict", () => {
   assert.ok(deltaE(tok("color.brand.primary"), tok("color.verdict.ok")) >= MIN_DELTA_E_FROM_OK);
+  assert.ok(deltaE(tok("color.brand.strong"), tok("color.verdict.ok")) >= MIN_DELTA_E_FROM_OK);
   assert.ok(deltaE(tok("color.dark.brand.primary"), tok("color.dark.verdict.ok")) >= MIN_DELTA_E_FROM_OK);
+  assert.ok(lum(tok("color.brand.primary")) < lum(tok("color.verdict.ok")), "light brand is darker than ok");
 });
 test("light text, brand and verdict colours meet WCAG AA on their backgrounds", () => {
   const aa = (fg, bg) => assert.ok(contrast(tok(fg), tok(bg)) >= 4.5, `${fg} on ${bg}`);
@@ -167,11 +171,37 @@ for (const [mode, p] of PALETTES) {
   });
   test(`${mode}: the brand accent never reads as a verdict colour`, () => {
     const brand = tok(`${p}.brand.primary`);
-    assert.ok(!isGreenish(brand), "brand is not green");
     for (const v of VERDICTS)
       assert.ok(deltaE(brand, tok(`${p}.verdict.${v}`)) >= MIN_DELTA_E_FROM_OK, `brand vs ${v}`);
   });
+  // The WCAG AA table for the brand palette: 4.5:1 for text, 3:1 for UI.
+  test(`${mode}: brand palette contrast table (AA)`, () => {
+    const pairs = [[`${p}.brand.on`, `${p}.brand.primary`, 4.5]];
+    for (const s of [`${p}.surface.canvas`, `${p}.surface.default`, `${p}.surface.muted`, `${p}.brand.soft`])
+      for (const fg of [`${p}.text.primary`, `${p}.text.secondary`, `${p}.brand.primary`]) pairs.push([fg, s, 4.5]);
+    // A filled brand button and a focus ring must stand out from the page.
+    for (const s of [`${p}.surface.canvas`, `${p}.surface.default`, `${p}.surface.muted`])
+      pairs.push([`${p}.brand.primary`, s, 3]);
+    for (const [fg, bg, min] of pairs)
+      assert.ok(contrast(tok(fg), tok(bg)) >= min, `${fg} on ${bg}: ${contrast(tok(fg), tok(bg)).toFixed(2)} < ${min}`);
+  });
 }
+// The neutrals that are painted inside verdict UI (the card body, muted chips,
+// secondary text and icons, text on a verdict fill, hairlines) carry no green
+// tint, so an unknown or caution card never picks up the Forest green. The
+// green lives only in brand.* and the page canvas.
+test("neutrals painted inside verdict UI are never green (light and dark)", () => {
+  for (const p of ["color", "color.dark"])
+    for (const n of ["surface.default", "surface.muted", "text.secondary", "text.inverse", "border.default", "border.strong"])
+      assert.ok(!isGreenish(tok(`${p}.${n}`)), `${p}.${n}`);
+});
+// The forest-tinted dark surfaces must not swallow the ok tint behind a
+// verdict card (the light tints are pale by design and rely on the badge).
+test("dark: the ok verdict tint stays distinct from the forest surfaces", () => {
+  for (const tint of ["color.dark.surface.verdict.ok", "color.dark.verdict.soft.ok"])
+    for (const s of ["canvas", "default", "muted"])
+      assert.ok(deltaE(tok(tint), tok(`color.dark.surface.${s}`)) >= 10, `${tint} vs ${s}`);
+});
 test("grade tiles carry a fixed on-colour (not swapped in dark mode)", () => {
   for (const g of ["a", "b", "c", "d", "e"])
     assert.ok(contrast(tok(`color.grade.on.${g}`), tok(`color.grade.${g}`)) >= 3, g); // large bold text
