@@ -780,7 +780,12 @@
       "sat_fat_g": "Saturated fat (per 100 g/ml)",
       "protein_g": "Protein (per 100 g/ml)",
       "fiber_g": "Fibre (per 100 g/ml)"
-    }
+    },
+    "slot_a": "Product A",
+    "slot_b": "Product B",
+    "slot_choose": "Choose a product",
+    "slot_change": "Change",
+    "pick_both": "Choose two products to see them side by side."
   },
   "share": {
     "button": "Share",
