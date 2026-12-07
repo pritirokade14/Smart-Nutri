@@ -53,12 +53,17 @@ function MemberRow({ m }: { m: MemberOut }) {
   ]
     .filter(Boolean)
     .join(" · ");
+  // Keyed by source id, so React keys stay stable even if two labels match.
   const chips = [
-    t(`diet.${m.diet}`),
-    ...m.conditions.map((c) => t(`condition.${c}`)),
-    ...m.allergens.map((a) =>
-      t("members.allergy_chip", { allergen: allergen(a) }),
-    ),
+    { key: `diet:${m.diet}`, label: t(`diet.${m.diet}`) },
+    ...m.conditions.map((c) => ({
+      key: `condition:${c}`,
+      label: t(`condition.${c}`),
+    })),
+    ...m.allergens.map((a) => ({
+      key: `allergen:${a}`,
+      label: t("members.allergy_chip", { allergen: allergen(a) }),
+    })),
   ];
   return (
     <li data-testid="member-row">
@@ -85,9 +90,9 @@ function MemberRow({ m }: { m: MemberOut }) {
             ) : null}
           </div>
           <ul className="flex flex-wrap gap-1.5" data-testid="member-chips">
-            {chips.map((c, i) => (
-              <li key={`${i}-${c}`} className={chipClass}>
-                {c}
+            {chips.map((c) => (
+              <li key={c.key} className={chipClass}>
+                {c.label}
               </li>
             ))}
           </ul>
