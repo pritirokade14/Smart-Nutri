@@ -26,9 +26,17 @@ import 'product_discovery_providers.dart';
 /// result; with [compareWith] set, it becomes the second product of a
 /// compare instead.
 class SearchScreen extends ConsumerStatefulWidget {
-  const SearchScreen({super.key, this.compareWith, this.memberId});
+  const SearchScreen({
+    super.key,
+    this.compareWith,
+    this.memberId,
+    this.pick = false,
+  });
 
   final ProductRef? compareWith;
+
+  /// Pick mode: a hit pops back as a [PickedProduct] instead of opening.
+  final bool pick;
   final String? memberId;
 
   static const debounce = Duration(milliseconds: 600);
@@ -72,7 +80,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   void _open(SearchHit hit) {
     final ref = (productId: hit.productId, barcode: hit.barcode);
     final a = widget.compareWith;
-    if (a != null) {
+    if (widget.pick) {
+      context.pop(PickedProduct(ref: ref, name: hit.name));
+    } else if (a != null) {
       context.pushReplacement(
         compareLocation(a, ref, memberId: widget.memberId),
       );
@@ -91,7 +101,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.compareWith == null ? l10n.searchTitle : l10n.compareTitle,
+          widget.compareWith == null && !widget.pick
+              ? l10n.searchTitle
+              : l10n.compareTitle,
         ),
       ),
       body: ListView(

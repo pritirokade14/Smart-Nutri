@@ -240,9 +240,10 @@ void main() {
     final l10n = AppLocalizations.of(
       tester.element(find.byType(CompareScreen)),
     );
-    await tester.tap(find.text(l10n.comparePickSecond));
+    expect(l10n.comparePickBoth, isNotEmpty);
+    await tester.tap(find.byKey(CompareScreen.slotBKey));
     await tester.pumpAndSettle();
     final search = tester.widget<SearchScreen>(find.byType(SearchScreen));
-    expect(search.compareWith, (productId: 'pa', barcode: null));
+    expect(search.pick, isTrue);
   });
 }

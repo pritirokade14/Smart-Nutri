@@ -479,7 +479,7 @@ void main() {
       );
     });
 
-    testWidgets('without a second product it offers the search', (t) async {
+    testWidgets('slot B opens search in pick mode', (t) async {
       final api = FakeProductsClient();
       await _pump(
         t,
@@ -487,10 +487,63 @@ void main() {
         const CompareScreen(a: (productId: 'pa', barcode: null), b: null),
       );
       expect(api.compares, isEmpty);
-      expect(find.text(en.comparePickSecond), findsOneWidget);
-      await t.tap(find.text(en.comparePickSecond));
+      expect(find.text(en.comparePickBoth), findsOneWidget);
+      await t.tap(find.byKey(CompareScreen.slotBKey));
       await t.pumpAndSettle();
-      expect(find.text('at /search?a=pa'), findsOneWidget);
+      expect(find.text('at /search?pick=1'), findsOneWidget);
+    });
+
+    testWidgets('picking both slots shows the comparison', (t) async {
+      final api = FakeProductsClient()
+        ..compareOut = out()
+        ..hits = const [
+          SearchHit(
+            attribution: null,
+            barcode: null,
+            brand: null,
+            grade: NutriScoreGrade.b,
+            name: 'Masala Oats',
+            productId: 'p1',
+            source: SearchHitSource.ours,
+            memberStatus: null,
+            proteinG: null,
+            proteinPer100kcal: null,
+          ),
+        ];
+      final router = GoRouter(
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const CompareScreen(a: null)),
+          GoRoute(
+            path: '/search',
+            builder: (_, s) =>
+                SearchScreen(pick: s.uri.queryParameters['pick'] == '1'),
+          ),
+        ],
+      );
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [apiClientProvider.overrideWithValue(_Api(api))],
+          child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (final slot in [CompareScreen.slotAKey, CompareScreen.slotBKey]) {
+        await t.tap(find.byKey(slot));
+        await t.pumpAndSettle();
+        await t.enterText(find.byType(TextField), 'oats');
+        await t.pump(const Duration(milliseconds: 600));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Masala Oats'));
+        await t.pumpAndSettle();
+      }
+      expect(api.compares.single['a'], 'p1');
+      expect(api.compares.single['b'], 'p1');
+      expect(find.text('Oat Biscuit'), findsOneWidget);
     });
 
     testWidgets('error with retry', (t) async {
