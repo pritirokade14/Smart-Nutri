@@ -93,7 +93,7 @@ test.describe("with health data agreed", () => {
       .getByTestId("confirm-dialog")
       .getByRole("button", { name: "Delete weigh-in" })
       .click();
-    await expect(page.getByTestId("weight-empty")).toBeVisible();
+    await expect(page.getByTestId("weight-empty-chart")).toBeVisible();
   });
 
   test("hiding all numbers leaves no digits on Progress", async ({
