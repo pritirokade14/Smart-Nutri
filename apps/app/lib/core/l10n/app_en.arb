@@ -682,6 +682,7 @@
   "historyThisWeek": "This week",
   "historyTitle": "History",
   "historyToday": "Today",
+  "homeAddMemberShort": "Add",
   "homeCardsAllergyCheckAddCta": "Add allergies",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -725,15 +726,32 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "This week",
+  "homeCheckingFor": "Checking for",
+  "homeFocus": "Focus: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "Change",
+  "homeFocusChangeLabel": "Change your focus",
   "homeLabelBody": "No barcode, or a product we don't know yet? Photograph the label.",
   "homeLabelTitle": "Photograph a label",
   "homeManualBody": "Type the nutrition facts from the pack yourself.",
+  "homeQuickAddMember": "Add family member",
+  "homeQuickCompare": "Compare",
+  "homeQuickLogFood": "Log food",
+  "homeQuickLogWeight": "Log weight",
+  "homeQuickTitle": "Quick actions",
   "homeRecentEmptyBody": "Products you check will show up here.",
   "homeRecentEmptyTitle": "No scans yet",
   "homeRecentTitle": "Recent scans",
   "homeScanBody": "Use your camera, or type the number under the barcode.",
   "homeScanCta": "Scan a product",
   "homeSubtitle": "What would you like to check today?",
+  "homeTipsTitle": "Good to know",
   "homeWelcome": "Hello, {name}",
   "@homeWelcome": {
     "placeholders": {

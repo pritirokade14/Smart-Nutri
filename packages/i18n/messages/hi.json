@@ -97,7 +97,20 @@
       "today_targets": {
         "title": "आज"
       }
-    }
+    },
+    "checking_for": "किसके लिए जाँच",
+    "add_member_short": "जोड़ें",
+    "focus": "फ़ोकस: {mode}",
+    "focus_change": "बदलें",
+    "focus_change_label": "अपना फ़ोकस बदलें",
+    "quick_title": "झटपट काम",
+    "quick": {
+      "log_food": "खाना दर्ज करें",
+      "add_member": "परिवार का सदस्य जोड़ें",
+      "compare": "तुलना करें",
+      "log_weight": "वज़न दर्ज करें"
+    },
+    "tips_title": "जानने लायक बातें"
   },
   "verdict": {
     "status": {

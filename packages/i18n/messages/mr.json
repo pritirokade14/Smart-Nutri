@@ -97,7 +97,20 @@
       "today_targets": {
         "title": "आज"
       }
-    }
+    },
+    "checking_for": "कोणासाठी तपासणी",
+    "add_member_short": "जोडा",
+    "focus": "फोकस: {mode}",
+    "focus_change": "बदला",
+    "focus_change_label": "तुमचा फोकस बदला",
+    "quick_title": "झटपट कामे",
+    "quick": {
+      "log_food": "जेवण नोंदवा",
+      "add_member": "कुटुंबातील सदस्य जोडा",
+      "compare": "तुलना करा",
+      "log_weight": "वजन नोंदवा"
+    },
+    "tips_title": "जाणून घेण्यासारखे"
   },
   "verdict": {
     "status": {

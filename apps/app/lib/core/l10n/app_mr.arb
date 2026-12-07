@@ -682,6 +682,7 @@
   "historyThisWeek": "या आठवड्यात",
   "historyTitle": "इतिहास",
   "historyToday": "आज",
+  "homeAddMemberShort": "जोडा",
   "homeCardsAllergyCheckAddCta": "अॅलर्जी जोडा",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -725,15 +726,32 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "या आठवड्यात",
+  "homeCheckingFor": "कोणासाठी तपासणी",
+  "homeFocus": "फोकस: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "बदला",
+  "homeFocusChangeLabel": "तुमचा फोकस बदला",
   "homeLabelBody": "बारकोड नाही, किंवा उत्पादन आम्हाला अजून माहीत नाही? लेबलचा फोटो घ्या.",
   "homeLabelTitle": "लेबलचा फोटो घ्या",
   "homeManualBody": "पाकिटावरील पोषण माहिती स्वतः टाइप करा.",
+  "homeQuickAddMember": "कुटुंबातील सदस्य जोडा",
+  "homeQuickCompare": "तुलना करा",
+  "homeQuickLogFood": "जेवण नोंदवा",
+  "homeQuickLogWeight": "वजन नोंदवा",
+  "homeQuickTitle": "झटपट कामे",
   "homeRecentEmptyBody": "तुम्ही तपासलेली उत्पादने इथे दिसतील.",
   "homeRecentEmptyTitle": "अजून एकही स्कॅन नाही",
   "homeRecentTitle": "अलीकडील स्कॅन",
   "homeScanBody": "कॅमेरा वापरा, किंवा बारकोडखालील क्रमांक टाइप करा.",
   "homeScanCta": "उत्पादन स्कॅन करा",
   "homeSubtitle": "आज तुम्हाला काय तपासायचे आहे?",
+  "homeTipsTitle": "जाणून घेण्यासारखे",
   "homeWelcome": "नमस्कार, {name}",
   "@homeWelcome": {
     "placeholders": {

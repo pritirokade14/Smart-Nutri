@@ -200,6 +200,20 @@ export const CompareIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const ScaleIcon = (p: IconProps) => (
+  <Icon name="scale" {...p}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+    <path d="M8.5 9a5 5 0 0 1 7 0M12 9.5l1.2-1.7" />
+  </Icon>
+);
+
+export const BowlIcon = (p: IconProps) => (
+  <Icon name="bowl" {...p}>
+    <path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z" />
+    <path d="M9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3" />
+  </Icon>
+);
+
 export const MoreIcon = (p: IconProps) => (
   <Icon name="more" {...p}>
     <circle cx="6" cy="12" r="1.2" />

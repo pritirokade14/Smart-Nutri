@@ -2,30 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { initialOf } from "@/lib/initial";
 
 // The CSP allows product photos only from Open Food Facts (img-src).
 const OFF_IMAGE_PREFIX = "https://images.openfoodfacts.org/";
-
-/** The first letter (grapheme) of the product name, for the fallback tile. */
-export function initialOf(name: string): string {
-  const text = name.trim();
-  if (text === "") return "";
-  const Segmenter = (
-    Intl as typeof Intl & {
-      Segmenter?: new (
-        locale?: string,
-        options?: { granularity: "grapheme" },
-      ) => { segment(s: string): Iterable<{ segment: string }> };
-    }
-  ).Segmenter;
-  const first = Segmenter
-    ? (new Segmenter(undefined, { granularity: "grapheme" })
-        .segment(text)
-        [Symbol.iterator]()
-        .next().value?.segment ?? "")
-    : (Array.from(text)[0] ?? "");
-  return first.toLocaleUpperCase();
-}
 
 /**
  * A product photo, or a tile with the name's first letter when there is no

@@ -97,7 +97,20 @@
       "today_targets": {
         "title": "Today"
       }
-    }
+    },
+    "checking_for": "Checking for",
+    "add_member_short": "Add",
+    "focus": "Focus: {mode}",
+    "focus_change": "Change",
+    "focus_change_label": "Change your focus",
+    "quick_title": "Quick actions",
+    "quick": {
+      "log_food": "Log food",
+      "add_member": "Add family member",
+      "compare": "Compare",
+      "log_weight": "Log weight"
+    },
+    "tips_title": "Good to know"
   },
   "verdict": {
     "status": {
