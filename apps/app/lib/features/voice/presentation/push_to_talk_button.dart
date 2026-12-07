@@ -103,6 +103,20 @@ class _PushToTalkButtonState extends ConsumerState<PushToTalkButton> {
           button: true,
           label: semanticsLabel,
           excludeSemantics: true,
+          // TalkBack users cannot hold: one double-tap starts, the next sends.
+          onTapHint: recording
+              ? l10n.voiceButtonTapStop
+              : l10n.voiceButtonTapStart,
+          onTap: busy
+              ? null
+              : () {
+                  if (recording) {
+                    _controller.stopAndSend();
+                  } else {
+                    _cancelled = false;
+                    _controller.start(widget.target);
+                  }
+                },
           child: GestureDetector(
             onLongPressStart: busy
                 ? null
