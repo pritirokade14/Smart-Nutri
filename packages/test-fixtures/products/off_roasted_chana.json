@@ -1,0 +1,25 @@
+{
+  "name": "Roasted Chana",
+  "category": "general",
+  "per_100g": {
+    "energy_kcal": 369,
+    "protein_g": 22,
+    "carbs_g": 58,
+    "sugars_g": 2,
+    "fat_g": 5.5,
+    "sat_fat_g": 0.8,
+    "fiber_g": 16.8,
+    "salt_g": 1.1
+  },
+  "serving_size_g": 30,
+  "ingredients": [
+    "roasted bengal gram (chana)",
+    "rice bran oil",
+    "salt",
+    "black pepper"
+  ],
+  "claims": [],
+  "extraction_confidence": 0.9,
+  "ingredients_verified": false,
+  "source": "synthetic, shaped like an Open Food Facts import (not real OFF data): ingredients listed but never checked against the pack, served from the OFF cache"
+}
