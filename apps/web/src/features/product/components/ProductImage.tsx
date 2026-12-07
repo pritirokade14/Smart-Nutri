@@ -34,7 +34,7 @@ export function ProductImage({
   }, []);
   const box = cn(
     "flex shrink-0 items-center justify-center overflow-hidden rounded-lg",
-    size === "lg" ? "size-48 p-3" : "size-20 p-1.5 sm:size-24",
+    size === "lg" ? "size-32 p-3 sm:size-48" : "size-20 p-1.5 sm:size-24",
     className,
   );
   if (!usable || failed) {
