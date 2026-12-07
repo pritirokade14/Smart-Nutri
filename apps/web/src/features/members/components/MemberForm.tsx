@@ -216,7 +216,17 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </p>
       ) : null}
 
-      <Card as="section" className="space-y-4">
+      <Card
+        as="section"
+        className="space-y-4"
+        aria-labelledby={id("section-about")}
+      >
+        <h2
+          id={id("section-about")}
+          className="text-title font-semibold text-text-primary"
+        >
+          {t("members.form.section_about")}
+        </h2>
         <Field
           id={id("name")}
           label={t("members.form.name")}
@@ -315,11 +325,22 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </Field>
       </Card>
 
-      <Card as="section" className="space-y-5">
-        <p className="flex gap-2 text-sm text-text-secondary">
-          <InfoIcon className="mt-0.5 size-4 shrink-0" />
-          {t("members.form.health_fields_note")}
-        </p>
+      <Card
+        as="section"
+        className="space-y-5"
+        aria-labelledby={id("section-health")}
+      >
+        <div className="space-y-1">
+          <h2
+            id={id("section-health")}
+            className="text-title font-semibold text-text-primary"
+          >
+            {t("members.form.section_health")}
+          </h2>
+          <p className="text-sm text-text-secondary">
+            {t("members.form.health_fields_note")}
+          </p>
+        </div>
 
         <fieldset
           className="space-y-3"
@@ -478,7 +499,7 @@ export function MemberForm({ member }: { member?: MemberOut }) {
 
       <Card as="section" className="space-y-3">
         <fieldset className="space-y-2">
-          <legend className={labelClass}>
+          <legend className="text-title font-semibold text-text-primary">
             {t("members.form.custom_alerts")}
           </legend>
           <p className={hintClass}>{t("members.form.custom_alerts_help")}</p>
@@ -517,8 +538,18 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="lg" disabled={save.isPending}>
+      {/* Save stays in reach on small screens: a bar pinned just above the
+          tab bar while the long form scrolls. */}
+      <div
+        data-testid="member-save-bar"
+        className="z-20 flex flex-wrap gap-2 max-md:sticky max-md:bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] max-md:-mx-4 max-md:border-t max-md:border-border-default max-md:bg-surface-canvas max-md:px-4 max-md:py-3"
+      >
+        <Button
+          type="submit"
+          size="lg"
+          disabled={save.isPending}
+          className="max-md:flex-1"
+        >
           {t("members.form.save")}
         </Button>
         <Button
@@ -528,17 +559,16 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         >
           {t("members.form.cancel")}
         </Button>
-        {member && !isPrimary ? (
-          <Button
-            variant="ghost"
-            size="lg"
-            className="ms-auto"
-            onClick={() => setConfirmRemoveMember(true)}
-          >
-            {t("members.remove")}
-          </Button>
-        ) : null}
       </div>
+      {member && !isPrimary ? (
+        <Button
+          variant="ghost"
+          size="lg"
+          onClick={() => setConfirmRemoveMember(true)}
+        >
+          {t("members.remove")}
+        </Button>
+      ) : null}
 
       {confirmAllergen !== null ? (
         <ConfirmDialog
