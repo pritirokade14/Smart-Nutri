@@ -16,6 +16,16 @@ from tests.api.members.conftest import (  # noqa: F401  (shared fixtures)
 URL = "/v1/meal-slots"
 
 
+@pytest.fixture(autouse=True)
+def _pinned_clock(clock):  # noqa: F811
+    """Every meal-slot test runs at 2026-11-07 12:00 IST, the day the helpers log on.
+
+    `POST /v1/meals` refuses entries older than 30 days, so a fixed `local_date` against the
+    real clock would expire. Tests that need another time call `clock.set(...)`.
+    """
+    return clock
+
+
 @pytest.fixture
 async def terms_only(login, grant):  # noqa: F811
     """ACC_A with only the `terms` consent (slots need nothing else)."""
