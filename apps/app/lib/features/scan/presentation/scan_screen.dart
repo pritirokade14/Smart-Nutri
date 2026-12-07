@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 // The generated package has no top-level library file, only src/export.dart.
@@ -23,6 +24,8 @@ import 'manual_barcode_field.dart';
 
 class ScanScreen extends ConsumerStatefulWidget {
   const ScanScreen({super.key});
+
+  static const torchKey = Key('scan-torch');
 
   @override
   ConsumerState<ScanScreen> createState() => _ScanScreenState();
@@ -55,6 +58,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   void _onRaw(String raw) {
     final code = normalizeBarcode(raw);
     if (code == null) return;
+    // A short buzz so the user knows it was read (camera scans only).
+    if (!_handled) HapticFeedback.mediumImpact();
     _go(code);
   }
 
@@ -161,12 +166,54 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                   color: c.surface.withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(SnTokens.radiusFull),
                 ),
-                child: Text(
-                  l10n.scanScanning,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.labelLarge,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.scanScanning,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.labelLarge,
+                    ),
+                    Text(
+                      l10n.scanHoldSteady,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: c.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+            ),
+          ),
+          Align(
+            alignment: AlignmentDirectional.topEnd,
+            child: ValueListenableBuilder<bool?>(
+              valueListenable: _source.torchOn,
+              builder: (context, on, _) => on == null
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.all(SnTokens.space2),
+                      child: Semantics(
+                        button: true,
+                        toggled: on,
+                        label: on ? l10n.scanTorchOff : l10n.scanTorchOn,
+                        excludeSemantics: true,
+                        child: IconButton.filledTonal(
+                          key: ScanScreen.torchKey,
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          onPressed: _source.toggleTorch,
+                          icon: Icon(
+                            on
+                                ? Icons.flashlight_off_rounded
+                                : Icons.flashlight_on_rounded,
+                          ),
+                        ),
+                      ),
+                    ),
             ),
           ),
         ],

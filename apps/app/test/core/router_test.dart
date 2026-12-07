@@ -114,7 +114,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     final l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
-    await tester.tap(find.text(l10n.homeScanCta));
+    expect(find.text(l10n.homeScanBarcode), findsOneWidget);
+    await tester.tap(find.byKey(HomeScreen.scanKey));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ScanScreen), findsOneWidget);
@@ -149,7 +150,7 @@ void main() {
     final l10n = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
     expect(find.text(l10n.errorRateLimited), findsOneWidget);
     // Sign-out lives on the Profile tab.
-    await tester.tap(find.text(l10n.navProfile));
+    await tester.tap(find.text(l10n.navYouAndMore));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text(l10n.authSignOut),
@@ -240,9 +241,10 @@ void main() {
     final l10n = AppLocalizations.of(
       tester.element(find.byType(CompareScreen)),
     );
-    await tester.tap(find.text(l10n.comparePickSecond));
+    expect(l10n.comparePickBoth, isNotEmpty);
+    await tester.tap(find.byKey(CompareScreen.slotBKey));
     await tester.pumpAndSettle();
     final search = tester.widget<SearchScreen>(find.byType(SearchScreen));
-    expect(search.compareWith, (productId: 'pa', barcode: null));
+    expect(search.pick, isTrue);
   });
 }

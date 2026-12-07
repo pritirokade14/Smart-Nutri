@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +27,16 @@ class FakeBarcodeSource implements BarcodeSource {
   final BarcodeSourceStatus status;
   final _c = StreamController<String>.broadcast();
   bool disposed = false;
+  final torch = ValueNotifier<bool?>(null);
+  int torchToggles = 0;
+
+  @override
+  ValueListenable<bool?> get torchOn => torch;
+  @override
+  Future<void> toggleTorch() async {
+    torchToggles++;
+    torch.value = !(torch.value ?? false);
+  }
 
   void emit(String v) => _c.add(v);
 
@@ -238,6 +250,45 @@ void main() {
     }
     expect(visited, ['8901063201089']);
     expect(find.byType(ResultScreen), findsOneWidget);
+  });
+
+  testWidgets('hold steady hint, torch toggle and a haptic on detect', (
+    tester,
+  ) async {
+    final haptics = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') haptics.add(call);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    final src = FakeBarcodeSource();
+    await tester.pumpWidget(_app(src, []));
+    await tester.pumpAndSettle();
+    final l10n = AppLocalizations.of(tester.element(find.byType(ScanScreen)));
+    expect(find.text(l10n.scanHoldSteady), findsOneWidget);
+    // No torch on this device: no button.
+    expect(find.byKey(ScanScreen.torchKey), findsNothing);
+    src.torch.value = false;
+    await tester.pump();
+    expect(find.byKey(ScanScreen.torchKey), findsOneWidget);
+    await tester.tap(find.byKey(ScanScreen.torchKey));
+    await tester.pump();
+    expect(src.torchToggles, 1);
+    expect(find.bySemanticsLabel(l10n.scanTorchOff), findsOneWidget);
+    expect(haptics, isEmpty);
+    src.emit('8901063201089');
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    expect(haptics, hasLength(1));
   });
 
   testWidgets('preview is attached while starting, so start() can succeed', (

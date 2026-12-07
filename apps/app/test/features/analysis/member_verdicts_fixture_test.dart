@@ -67,10 +67,15 @@ void main() {
           expect(find.text(l.statusUnknown), findsWidgets);
         }
 
-        // Headline: "<status> for <name>" ("for you" for the primary).
+        // Headline: the member's name ("You" for the primary), read as
+        // "<status> for <name>".
         final label = statusLabel(l, status);
         expect(
-          find.text(
+          find.text(v.isPrimary ? l.resultYou : v.memberName),
+          findsOneWidget,
+        );
+        expect(
+          find.bySemanticsLabel(
             v.isPrimary
                 ? l.verdictForYou(label)
                 : l.verdictForMember(v.memberName, label),
@@ -97,8 +102,13 @@ void main() {
     });
     await t.pumpWidget(wrap(VerdictCard(verdict: v)));
     final label = statusLabel(l, v.status.json!);
-    expect(find.text(l.verdictForYou(label)), findsOneWidget);
-    expect(find.text(l.verdictForMember('Ravi', label)), findsNothing);
+    expect(find.text(l.resultYou), findsOneWidget);
+    expect(find.text('Ravi'), findsNothing);
+    expect(find.bySemanticsLabel(l.verdictForYou(label)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(l.verdictForMember('Ravi', label)),
+      findsNothing,
+    );
   });
 
   testWidgets('reasons[0] shows first even when it would collapse (R22)', (

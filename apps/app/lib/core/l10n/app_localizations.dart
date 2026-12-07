@@ -562,6 +562,12 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get commonComingSoon;
 
+  /// No description provided for @commonDecreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease amount'**
+  String get commonDecreaseAmount;
+
   /// No description provided for @commonDisclaimer.
   ///
   /// In en, this message translates to:
@@ -579,6 +585,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the home page'**
   String get commonGoHome;
+
+  /// No description provided for @commonIncreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase amount'**
+  String get commonIncreaseAmount;
 
   /// No description provided for @commonLoading.
   ///
@@ -640,6 +652,12 @@ abstract class AppLocalizations {
   /// **'Cannot compare: missing on a label'**
   String get compareBetterUnknown;
 
+  /// No description provided for @comparePickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two products to see them side by side.'**
+  String get comparePickBoth;
+
   /// No description provided for @comparePickSecond.
   ///
   /// In en, this message translates to:
@@ -687,6 +705,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sugars (per 100 g/ml)'**
   String get compareRowSugarsG;
+
+  /// No description provided for @compareSlotA.
+  ///
+  /// In en, this message translates to:
+  /// **'Product A'**
+  String get compareSlotA;
+
+  /// No description provided for @compareSlotB.
+  ///
+  /// In en, this message translates to:
+  /// **'Product B'**
+  String get compareSlotB;
+
+  /// No description provided for @compareSlotChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get compareSlotChange;
+
+  /// No description provided for @compareSlotChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product'**
+  String get compareSlotChoose;
 
   /// No description provided for @compareTitle.
   ///
@@ -915,6 +957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ingredients'**
   String get confirmIngredients;
+
+  /// No description provided for @confirmLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your label photo. Tap to enlarge and check the values against it.'**
+  String get confirmLabelPhoto;
 
   /// No description provided for @confirmLeaveBlankHint.
   ///
@@ -1341,6 +1389,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add food'**
   String get diaryAdd;
+
+  /// No description provided for @diaryAddRecentFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent and favourites'**
+  String get diaryAddRecentFavourites;
 
   /// No description provided for @diaryAddShort.
   ///
@@ -3028,11 +3082,29 @@ abstract class AppLocalizations {
   /// **'Change your focus'**
   String get homeFocusChangeLabel;
 
+  /// No description provided for @homeHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a pack for everyone in your family at once.'**
+  String get homeHeroBody;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this food right for us?'**
+  String get homeHeroTitle;
+
   /// No description provided for @homeLabelBody.
   ///
   /// In en, this message translates to:
   /// **'No barcode, or a product we don\'t know yet? Photograph the label.'**
   String get homeLabelBody;
+
+  /// No description provided for @homeLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Label photo'**
+  String get homeLabelPhoto;
 
   /// No description provided for @homeLabelTitle.
   ///
@@ -3093,6 +3165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent scans'**
   String get homeRecentTitle;
+
+  /// No description provided for @homeScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get homeScanBarcode;
 
   /// No description provided for @homeScanBody.
   ///
@@ -3705,6 +3783,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About them'**
   String get membersFormSectionAbout;
+
+  /// No description provided for @membersFormSectionGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal and body'**
+  String get membersFormSectionGoalBody;
 
   /// No description provided for @membersFormSectionHealth.
   ///
@@ -4726,6 +4810,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get navSearch;
 
+  /// No description provided for @navYouAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You & more'**
+  String get navYouAndMore;
+
   /// No description provided for @notfoundGoToLabel.
   ///
   /// In en, this message translates to:
@@ -4893,6 +4983,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy'**
   String get profileGroupPrivacy;
+
+  /// No description provided for @profileHubConsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get profileHubConsents;
+
+  /// No description provided for @profileHubConsentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you agreed to, and changing it'**
+  String get profileHubConsentsBody;
+
+  /// No description provided for @profileHubFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'All features'**
+  String get profileHubFeatures;
+
+  /// No description provided for @profileHubPrivacyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and terms'**
+  String get profileHubPrivacyTerms;
+
+  /// No description provided for @profileHubQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get profileHubQuickAdd;
+
+  /// No description provided for @profileHubSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileHubSettings;
 
   /// No description provided for @profilePrivacyTitle.
   ///
@@ -5530,6 +5656,12 @@ abstract class AppLocalizations {
   /// **'For your family'**
   String get resultMembersTitle;
 
+  /// No description provided for @resultMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get resultMoreActions;
+
   /// No description provided for @resultNoIngredients.
   ///
   /// In en, this message translates to:
@@ -5547,6 +5679,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nutrition per 100 g/ml'**
   String get resultNutritionTitle;
+
+  /// No description provided for @resultProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String resultProductPhoto(String name);
 
   /// No description provided for @resultScanAnother.
   ///
@@ -5589,6 +5727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No camera found. You can type the barcode instead.'**
   String get scanCameraUnavailable;
+
+  /// No description provided for @scanHoldSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold steady'**
+  String get scanHoldSteady;
 
   /// No description provided for @scanInvalid.
   ///
@@ -5655,6 +5799,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan a barcode'**
   String get scanTitle;
+
+  /// No description provided for @scanTorchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch off'**
+  String get scanTorchOff;
+
+  /// No description provided for @scanTorchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch on'**
+  String get scanTorchOn;
 
   /// No description provided for @searchHint.
   ///
@@ -7179,6 +7335,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to ask, {name}'**
   String voiceButtonHoldFor(String name);
+
+  /// No description provided for @voiceButtonTapStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start asking'**
+  String get voiceButtonTapStart;
+
+  /// No description provided for @voiceButtonTapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to stop and send'**
+  String get voiceButtonTapStop;
 
   /// No description provided for @voiceElapsed.
   ///

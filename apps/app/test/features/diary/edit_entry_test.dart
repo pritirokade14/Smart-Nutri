@@ -47,6 +47,14 @@ void main() {
     expect(env.diary.dayDates.length, greaterThan(1));
   });
 
+  testWidgets('the minus and plus buttons are labelled for TalkBack', (
+    t,
+  ) async {
+    await _open(t);
+    expect(find.byTooltip(en.commonDecreaseAmount), findsOneWidget);
+    expect(find.byTooltip(en.commonIncreaseAmount), findsOneWidget);
+  });
+
   testWidgets('save is off until the grams change', (t) async {
     await _open(t);
     expect(

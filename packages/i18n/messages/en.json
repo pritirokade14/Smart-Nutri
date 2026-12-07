@@ -14,7 +14,9 @@
     "cancel": "Cancel",
     "close": "Close",
     "open_settings": "Open settings",
-    "back": "Back"
+    "back": "Back",
+    "decrease_amount": "Decrease amount",
+    "increase_amount": "Increase amount"
   },
   "auth": {
     "title": "Sign in",
@@ -111,7 +113,11 @@
       "compare": "Compare",
       "log_weight": "Log weight"
     },
-    "tips_title": "Good to know"
+    "tips_title": "Good to know",
+    "hero_title": "Is this food right for us?",
+    "hero_body": "Check a pack for everyone in your family at once.",
+    "scan_barcode": "Scan barcode",
+    "label_photo": "Label photo"
   },
   "verdict": {
     "status": {
@@ -379,7 +385,10 @@
     "off_unavailable": "The product database is busy right now. Please try again in a moment.",
     "scanning": "Point the camera at the barcode",
     "subtitle": "Point your camera at the barcode, or type the number below.",
-    "label_hint": "No barcode? Photograph the label instead."
+    "label_hint": "No barcode? Photograph the label instead.",
+    "hold_steady": "Hold steady",
+    "torch_on": "Turn the torch on",
+    "torch_off": "Turn the torch off"
   },
   "result": {
     "title": "Result",
@@ -397,7 +406,9 @@
     "who_it_suits": "For each person",
     "suits_jump": "{name}: {status}. Go to the result",
     "facts_label": "Product facts",
-    "loading_title": "Checking it for your family…"
+    "loading_title": "Checking it for your family…",
+    "more_actions": "More options",
+    "product_photo": "Photo of {name}"
   },
   "product": {
     "public_cta": "Check it for your family",
@@ -489,7 +500,8 @@
     "section_pack": "Claims and marks on the pack",
     "category_suggestion": {
       "supplement": "The ingredients or the protein amount suggest this may be a supplement (protein powder or whey). If it is, pick Supplement as the type."
-    }
+    },
+    "label_photo": "Your label photo. Tap to enlarge and check the values against it."
   },
   "warning": {
     "implausible_value": "This value looks unusual. Please check it against the pack.",
@@ -558,7 +570,8 @@
       "allergen_invalid": "An allergy must be 2 to 40 characters.",
       "remove_allergy": "Remove {allergen}",
       "section_about": "About them",
-      "section_health": "Health and allergies"
+      "section_health": "Health and allergies",
+      "section_goal_body": "Goal and body"
     },
     "relation": {
       "self": "You",
@@ -647,7 +660,8 @@
     "search": "Search",
     "more": "More",
     "how_we_score": "How we score",
-    "diary": "Diary"
+    "diary": "Diary",
+    "you_and_more": "You & more"
   },
   "language": {
     "label": "Language",
@@ -708,6 +722,14 @@
       "preferences": "Preferences",
       "privacy": "Privacy",
       "danger": "Danger zone"
+    },
+    "hub": {
+      "features": "All features",
+      "quick_add": "Quick add",
+      "settings": "Settings",
+      "consents": "Consents",
+      "consents_body": "What you agreed to, and changing it",
+      "privacy_terms": "Privacy and terms"
     }
   },
   "meals": {
@@ -811,7 +833,12 @@
       "sat_fat_g": "Saturated fat (per 100 g/ml)",
       "protein_g": "Protein (per 100 g/ml)",
       "fiber_g": "Fibre (per 100 g/ml)"
-    }
+    },
+    "slot_a": "Product A",
+    "slot_b": "Product B",
+    "slot_choose": "Choose a product",
+    "slot_change": "Change",
+    "pick_both": "Choose two products to see them side by side."
   },
   "share": {
     "button": "Share",
@@ -858,7 +885,9 @@
     "no_mic": "We couldn't find a microphone on this device.",
     "you_asked": "You asked: {question}",
     "answer_title": "Answer",
-    "replay": "Play again"
+    "replay": "Play again",
+    "button_tap_start": "Tap to start asking",
+    "button_tap_stop": "Tap to stop and send"
   },
   "methodology": {
     "title": "How we score",
@@ -1424,7 +1453,8 @@
     "portion_line": "{quantity} {unit} · {grams} g",
     "portion_line_ml": "{quantity} {unit} · {amount} ml",
     "meal_menu": "Meal options",
-    "add_short": "+ Add"
+    "add_short": "+ Add",
+    "add_recent_favourites": "Recent and favourites"
   },
   "foods": {
     "blank_is_unknown": "Leave blank if you don't know. Blank is never counted as 0.",

@@ -449,3 +449,29 @@ All of these are machine drafts in hi and mr.
 Machine drafts in hi and mr. Shown when a product's ingredients come from Open Food Facts and nobody has checked them against the pack with a label scan, for a member with an allergy (`{allergen}`) or a Jain or vegan diet (`{diet}`). The verdict is "Label unclear" (`unknown`).
 - [ ] **hi/mr `reason.allergen_ingredients_unverified`**: "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}." Check it is calm and plain (no alarm), that "सार्वजनिक डेटाबेस" reads naturally, and that the sentence does not agree in gender with `{allergen}` (hi "की जाँच" agrees with जाँच; mr "आहे का" is neutral).
 - [ ] **hi/mr `reason.diet_ingredients_unverified`**: the same for a diet ("Check the label to see if it fits the {diet} diet."). `{diet}` is a `diet.*` label (जैन, वीगन).
+
+## UI polish 2026-12-08 (android fixes)
+Machine drafts in hi and mr.
+- [ ] **hi/mr `compare.slot_a`**: "Product A"
+- [ ] **hi/mr `compare.slot_b`**: "Product B"
+- [ ] **hi/mr `compare.slot_choose`**: "Choose a product"
+- [ ] **hi/mr `compare.slot_change`**: "Change"
+- [ ] **hi/mr `compare.pick_both`**: "Choose two products to see them side by side."
+- [ ] **hi/mr `diary.add_recent_favourites`**: "Recent and favourites"
+- [ ] **hi/mr `confirm.label_photo`**: "Your label photo. Tap to enlarge and check the values against it."
+- [ ] **hi/mr `members.form.section_goal_body`**: "Goal and body"
+- [ ] **hi/mr `scan.hold_steady`**: "Hold steady"
+- [ ] **hi/mr `scan.torch_on`**: "Turn the torch on"
+- [ ] **hi/mr `scan.torch_off`**: "Turn the torch off"
+- [ ] **hi/mr `common.decrease_amount`**: "Decrease amount"
+- [ ] **hi/mr `common.increase_amount`**: "Increase amount"
+- [ ] **hi/mr `voice.button_tap_start`**: "Tap to start asking"
+- [ ] **hi/mr `voice.button_tap_stop`**: "Tap to stop and send"
+
+## UI polish 2026-12-08 (android look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `nav.you_and_more`**: the last tab of the Android app, which holds the account, every feature and the settings ("आप और बाकी" / "तुम्ही आणि इतर"). Check it reads as "you, and everything else", fits a tab label, and is not read as "you and others" (people).
+- [ ] **hi/mr `home.{hero_title,hero_body,scan_barcode,label_photo}`**: the Home hero, "Is this food right for us?" with two buttons. Check the question sounds natural for a family ("हमारे लिए" / "आपल्यासाठी") and makes no medical claim.
+- [ ] **hi/mr `home.checking_for`**: sits before the member chips on Home ("किसके लिए जाँच" / "कोणासाठी तपासणी", shared with the web). The quick actions and the Add chip reuse the web's `home.quick_title`, `home.quick.*` and `home.add_member_short`.
+- [ ] **hi/mr `profile.hub.{features,quick_add,settings,consents,consents_body,privacy_terms}`**: section and tile labels on "You & more".
+- [ ] **hi/mr `result.{more_actions,product_photo}`**: the overflow-menu tooltip and the product photo's spoken label. Check the Marathi "{name} चा फोटो" (the particle does not agree with every name). The per-member chips reuse the web's `result.who_it_suits` and `result.suits_jump`.

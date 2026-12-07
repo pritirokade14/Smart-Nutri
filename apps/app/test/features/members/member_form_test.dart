@@ -29,6 +29,30 @@ Future<void> save(WidgetTester t) async {
 }
 
 void main() {
+  testWidgets('sections collapse and the Save bar stays visible', (t) async {
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await pumpMembers(
+      t,
+      const MemberFormScreen(),
+      members: FakeMembersClient(),
+      consents: FakeConsentsClient(granted: {'health_data'}),
+    );
+    final l = l10nFor('en');
+    expect(find.byKey(MemberFormScreen.saveKey), findsOneWidget);
+    expect(find.byKey(MemberFormScreen.heightKey), findsOneWidget);
+    await t.tap(find.byKey(MemberFormScreen.sectionKey('goal')));
+    await t.pumpAndSettle();
+    expect(find.byKey(MemberFormScreen.heightKey), findsNothing);
+    expect(find.text(l.membersFormSectionGoalBody), findsOneWidget);
+    // Save is still on screen without scrolling.
+    expect(find.byKey(MemberFormScreen.saveKey), findsOneWidget);
+    await t.tap(find.byKey(MemberFormScreen.sectionKey('goal')));
+    await t.pumpAndSettle();
+    expect(find.byKey(MemberFormScreen.heightKey), findsOneWidget);
+  });
+
   for (final locale in ['en', 'hi']) {
     testWidgets('saves member with other allergen [$locale]', (t) async {
       final members = FakeMembersClient();

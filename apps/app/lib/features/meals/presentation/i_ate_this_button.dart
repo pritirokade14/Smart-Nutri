@@ -10,8 +10,9 @@ import '../data/meals_repository.dart';
 import 'log_meal_sheet.dart';
 import 'meals_providers.dart';
 
-/// "I ate this" on a member's verdict card: opens the log sheet for that
-/// member, then confirms with an Undo (or says it was saved offline).
+/// "I ate this": opens the log sheet with [memberId] preselected (who ate it
+/// can be changed there), then confirms with an Undo (or says it was saved
+/// offline).
 class IAteThisButton extends ConsumerWidget {
   const IAteThisButton({
     super.key,
@@ -19,7 +20,11 @@ class IAteThisButton extends ConsumerWidget {
     required this.verdicts,
     required this.memberId,
     this.memberName,
+    this.filled = false,
   });
+
+  /// The main action of a bar: filled, filling its width.
+  final bool filled;
 
   final LogMealProduct product;
   final List<VerdictOut> verdicts;
@@ -32,25 +37,32 @@ class IAteThisButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final name = memberName?.trim() ?? '';
-    final button = OutlinedButton.icon(
-      key: Key('i-ate-this-$memberId'),
-      icon: const Icon(Icons.restaurant_rounded),
-      label: Text(l10n.mealsLogCta),
-      onPressed: () => _open(context, ref),
-    );
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: name.isEmpty
-          ? button
-          : Semantics(
-              label: l10n.mealsLogCtaFor(name),
-              excludeSemantics: true,
-              container: true,
-              button: true,
-              onTap: () => _open(context, ref),
-              child: button,
-            ),
-    );
+    final button = filled
+        ? FilledButton.icon(
+            key: Key('i-ate-this-$memberId'),
+            icon: const Icon(Icons.restaurant_rounded),
+            label: Text(l10n.mealsLogCta),
+            onPressed: () => _open(context, ref),
+          )
+        : OutlinedButton.icon(
+            key: Key('i-ate-this-$memberId'),
+            icon: const Icon(Icons.restaurant_rounded),
+            label: Text(l10n.mealsLogCta),
+            onPressed: () => _open(context, ref),
+          );
+    final child = name.isEmpty
+        ? button
+        : Semantics(
+            label: l10n.mealsLogCtaFor(name),
+            excludeSemantics: true,
+            container: true,
+            button: true,
+            onTap: () => _open(context, ref),
+            child: button,
+          );
+    return filled
+        ? SizedBox(width: double.infinity, child: child)
+        : Align(alignment: AlignmentDirectional.centerStart, child: child);
   }
 
   Future<void> _open(BuildContext context, WidgetRef ref) async {

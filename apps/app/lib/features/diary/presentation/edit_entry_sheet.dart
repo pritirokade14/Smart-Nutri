@@ -363,6 +363,7 @@ class _EditEntrySheetState extends ConsumerState<EditEntrySheet> {
                 children: [
                   IconButton(
                     key: EditEntrySheet.minusKey,
+                    tooltip: l10n.commonDecreaseAmount,
                     icon: const Icon(Icons.remove_circle_outline_rounded),
                     onPressed: _busy ? null : () => _bump(-EditEntrySheet.step),
                   ),
@@ -383,6 +384,7 @@ class _EditEntrySheetState extends ConsumerState<EditEntrySheet> {
                   ),
                   IconButton(
                     key: EditEntrySheet.plusKey,
+                    tooltip: l10n.commonIncreaseAmount,
                     icon: const Icon(Icons.add_circle_outline_rounded),
                     onPressed: _busy ? null : () => _bump(EditEntrySheet.step),
                   ),

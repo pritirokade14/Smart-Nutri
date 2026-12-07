@@ -74,7 +74,8 @@ class VerdictBadge extends StatelessWidget {
               color: tone.onColor,
             ),
             const SizedBox(width: SnTokens.space1),
-            Text(label, style: textStyle),
+            // Wraps rather than overflows in a narrow column at large text.
+            Flexible(child: Text(label, style: textStyle)),
           ],
         ),
       ),

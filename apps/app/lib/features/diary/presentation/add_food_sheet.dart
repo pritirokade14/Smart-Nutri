@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/observability/analytics.dart';
+import '../../../core/theme/sn_colors.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../shared/widgets/source_attribution.dart';
 import '../../../shared/widgets/states.dart';
@@ -269,15 +270,6 @@ class _AddFoodSheetState extends ConsumerState<AddFoodSheet> {
     final theme = Theme.of(context);
     final slots = ref.watch(mealSlotsProvider).value;
     final slotId = _slot(slots);
-    final labels = <_Segment, String>{
-      _Segment.recent: l10n.foodsRecent,
-      _Segment.favourites: l10n.foodsFavourites,
-      _Segment.search: l10n.searchTitle,
-      _Segment.barcode: l10n.navScan,
-      _Segment.label: l10n.labelTitle,
-      _Segment.quick: l10n.foodsQuickAdd,
-      _Segment.create: l10n.foodsMyFoods,
-    };
     return Padding(
       padding: EdgeInsets.only(
         left: SnTokens.space4,
@@ -316,19 +308,55 @@ class _AddFoodSheetState extends ConsumerState<AddFoodSheet> {
               ),
               const SizedBox(height: SnTokens.space3),
             ],
-            Wrap(
-              spacing: SnTokens.space2,
-              runSpacing: SnTokens.space2,
-              children: [
-                for (final seg in _Segment.values)
-                  ChoiceChip(
-                    key: AddFoodSheet.segmentKey(seg.name),
-                    label: Text(labels[seg]!),
-                    selected: seg == _segment,
-                    onSelected: (_) => _onSegment(seg, slotId),
-                  ),
-              ],
+            // The search box: a tap opens the search view, which has the
+            // focused field (so the keyboard opens once).
+            if (_segment != _Segment.search) ...[
+              TextField(
+                key: AddFoodSheet.segmentKey('search'),
+                readOnly: true,
+                showCursor: false,
+                onTap: () => _onSegment(_Segment.search, slotId),
+                decoration: InputDecoration(
+                  hintText: l10n.foodsSearchPlaceholder,
+                  prefixIcon: const Icon(Icons.search_rounded),
+                ),
+              ),
+              const SizedBox(height: SnTokens.space3),
+            ],
+            _tiles(l10n, slotId),
+            const SizedBox(height: SnTokens.space2),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: AddFoodSheet.segmentKey('label'),
+                onPressed: () => _onSegment(_Segment.label, slotId),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: Text(l10n.labelTitle),
+              ),
             ),
+            if (_segment == _Segment.recent ||
+                _segment == _Segment.favourites) ...[
+              Wrap(
+                spacing: SnTokens.space2,
+                runSpacing: SnTokens.space2,
+                children: [
+                  for (final seg in const [
+                    _Segment.recent,
+                    _Segment.favourites,
+                  ])
+                    ChoiceChip(
+                      key: AddFoodSheet.segmentKey(seg.name),
+                      label: Text(
+                        seg == _Segment.recent
+                            ? l10n.foodsRecent
+                            : l10n.foodsFavourites,
+                      ),
+                      selected: seg == _segment,
+                      onSelected: (_) => _onSegment(seg, slotId),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: SnTokens.space3),
             if (_error != null)
               Padding(
@@ -346,6 +374,7 @@ class _AddFoodSheetState extends ConsumerState<AddFoodSheet> {
               ),
             if (_segment == _Segment.search)
               FoodSearchView(
+                autofocus: true,
                 enabled: !_busy,
                 onPick: (hit) => _pick(hit, slotId),
               ),
@@ -373,6 +402,59 @@ class _AddFoodSheetState extends ConsumerState<AddFoodSheet> {
           ],
         ),
       ),
+    );
+  }
+
+  /// The four big entry points: scan, recent and favourites, your own
+  /// foods and recipes, and quick add.
+  Widget _tiles(AppLocalizations l10n, String? slotId) {
+    final recentFav =
+        _segment == _Segment.recent || _segment == _Segment.favourites;
+    final tiles = [
+      _AddTile(
+        key: AddFoodSheet.segmentKey('barcode'),
+        icon: Icons.qr_code_scanner_rounded,
+        label: l10n.navScan,
+        selected: false,
+        onTap: () => _onSegment(_Segment.barcode, slotId),
+      ),
+      _AddTile(
+        key: AddFoodSheet.segmentKey('recentfav'),
+        icon: Icons.history_rounded,
+        label: l10n.diaryAddRecentFavourites,
+        selected: recentFav,
+        onTap: () => _onSegment(recentFav ? _segment : _Segment.recent, slotId),
+      ),
+      _AddTile(
+        key: AddFoodSheet.segmentKey('create'),
+        icon: Icons.restaurant_menu_rounded,
+        label: l10n.foodsMyFoods,
+        selected: _segment == _Segment.create,
+        onTap: () => _onSegment(_Segment.create, slotId),
+      ),
+      _AddTile(
+        key: AddFoodSheet.segmentKey('quick'),
+        icon: Icons.bolt_rounded,
+        label: l10n.foodsQuickAdd,
+        selected: _segment == _Segment.quick,
+        onTap: () => _onSegment(_Segment.quick, slotId),
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, box) {
+        // One column when the text is large or the sheet is narrow.
+        final cols =
+            box.maxWidth >= 300 &&
+                MediaQuery.textScalerOf(context).scale(1) < 1.5
+            ? 2
+            : 1;
+        final w = (box.maxWidth - (cols - 1) * SnTokens.space2) / cols;
+        return Wrap(
+          spacing: SnTokens.space2,
+          runSpacing: SnTokens.space2,
+          children: [for (final t in tiles) SizedBox(width: w, child: t)],
+        );
+      },
     );
   }
 
@@ -543,4 +625,64 @@ List<String> recentAttributions(RecentItem r) {
   final list = r.attributions;
   if (list != null && list.isNotEmpty) return list;
   return r.attribution != null ? const [SourceAttribution.offKey] : const [];
+}
+
+/// One large entry tile of the add-food sheet (48 dp or more to tap).
+class _AddTile extends StatelessWidget {
+  const _AddTile({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SnColors.of(context);
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? c.brandSoft : c.muted,
+        borderRadius: BorderRadius.circular(SnTokens.radiusLg),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(SnTokens.radiusLg),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 88),
+            child: Padding(
+              padding: const EdgeInsets.all(SnTokens.space3),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: 28,
+                    color: selected ? c.brandStrong : c.textPrimary,
+                  ),
+                  const SizedBox(height: SnTokens.space1),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: selected ? c.brandStrong : c.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

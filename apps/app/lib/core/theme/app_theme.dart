@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'fonts.dart';
+import 'page_transitions.dart';
 import 'sn_colors.dart';
+import 'sn_text_styles.dart';
 import 'tokens.g.dart';
 
 /// Light Material 3 theme, built only from generated design tokens.
@@ -158,8 +160,15 @@ ThemeData _build(SnColors c, Brightness brightness) {
     scaffoldBackgroundColor: c.canvas,
     canvasColor: c.canvas,
     dividerColor: c.border,
-    extensions: [c],
+    extensions: [c, SnTextStyles.from(textTheme)],
     visualDensity: VisualDensity.standard,
+    // One fade-through for every route, off with "Remove animations".
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: SnPageTransitionsBuilder(),
+        TargetPlatform.iOS: SnPageTransitionsBuilder(),
+      },
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: c.canvas,
       foregroundColor: c.textPrimary,
@@ -169,10 +178,12 @@ ThemeData _build(SnColors c, Brightness brightness) {
       centerTitle: false,
       titleTextStyle: textTheme.titleLarge,
     ),
+    // Cards lift slightly off the canvas with a soft brand-tinted shadow.
     cardTheme: CardThemeData(
       color: c.surface,
       surfaceTintColor: c.surface,
-      elevation: SnTokens.elevationNone,
+      elevation: SnTokens.elevationLow,
+      shadowColor: c.brandStrong.withValues(alpha: 0.12),
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(SnTokens.radiusLg),
@@ -284,6 +295,20 @@ ThemeData _build(SnColors c, Brightness brightness) {
       color: c.border,
       thickness: 1,
       space: SnTokens.space4,
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: c.surface,
+      modalBackgroundColor: c.surface,
+      elevation: SnTokens.elevationHigh,
+      modalElevation: SnTokens.elevationHigh,
+      shadowColor: c.brandStrong.withValues(alpha: 0.2),
+      dragHandleColor: c.borderStrong,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(SnTokens.radiusXl),
+        ),
+      ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

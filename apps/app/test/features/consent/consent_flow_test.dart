@@ -261,7 +261,9 @@ void main() {
     // needs only terms, so the app stays usable.
     final consents = FakeConsentsClient(granted: {'terms', 'health_data'});
     await _pump(t, consents);
-    await t.tap(find.text(_l(t).navProfile));
+    await t.tap(find.text(_l(t).navYouAndMore));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
     await t.pumpAndSettle();
     await t.tap(find.byKey(ConsentsSection.actionKey('health_data')));
     await t.pumpAndSettle();
@@ -269,14 +271,16 @@ void main() {
       [for (final r in consents.recorded) (r.purpose.json, r.granted)],
       [('health_data', false)],
     );
-    expect(find.byType(ProfileScreen), findsOneWidget);
+    expect(find.byType(ConsentsPage), findsOneWidget);
     expect(find.byType(ConsentScreen), findsNothing);
   });
 
   testWidgets('withdraw_terms_asks_first_then_shows_terms_screen', (t) async {
     final consents = FakeConsentsClient(granted: {'terms'});
     await _pump(t, consents);
-    await t.tap(find.text(_l(t).navProfile));
+    await t.tap(find.text(_l(t).navYouAndMore));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
     await t.pumpAndSettle();
     await t.tap(find.byKey(ConsentsSection.actionKey('terms')));
     await t.pumpAndSettle();

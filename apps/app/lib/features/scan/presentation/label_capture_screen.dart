@@ -93,6 +93,7 @@ class _LabelCaptureScreenState extends ConsumerState<LabelCaptureScreen> {
           '/scan/confirm',
           extra: ConfirmArgs(
             scan: next.out,
+            photo: next.photo,
             // A recovered photo may be of another product (R24).
             barcode: next.recovered ? null : _code,
           ),

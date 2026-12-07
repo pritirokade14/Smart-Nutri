@@ -63,8 +63,12 @@ class LabelScanFailed extends LabelScanState {
 }
 
 class LabelScanDrafted extends LabelScanState {
-  const LabelScanDrafted(this.out, {this.recovered = false});
+  const LabelScanDrafted(this.out, {this.recovered = false, this.photo});
   final ScanDraftOut out;
+
+  /// The photo the draft was read from, shown as a thumbnail to compare
+  /// against while checking the values.
+  final XFile? photo;
 
   /// The photo came from `retrieveLostData`, not from a capture the user just
   /// made for this screen's barcode (R24).
@@ -142,7 +146,7 @@ class LabelScanController extends Notifier<LabelScanState> {
             },
           );
       if (!ref.mounted) return;
-      state = LabelScanDrafted(out, recovered: recovered);
+      state = LabelScanDrafted(out, recovered: recovered, photo: photo);
     } on LabelFailure catch (f) {
       if (!ref.mounted) return;
       state = LabelScanFailed(f);

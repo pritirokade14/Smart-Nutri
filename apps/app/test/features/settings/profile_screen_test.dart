@@ -8,7 +8,9 @@ import 'package:smartnutri_ai/core/observability/analytics.dart';
 import 'package:smartnutri_ai/core/storage/meal_queue.dart';
 import 'package:smartnutri_ai/features/auth/data/auth_repository.dart';
 import 'package:smartnutri_ai/features/auth/presentation/sign_in_screen.dart';
+import 'package:smartnutri_ai/features/members/presentation/member_form_screen.dart';
 import 'package:smartnutri_ai/features/methodology/presentation/methodology_screen.dart';
+import 'package:smartnutri_ai/features/modes/presentation/more_menu.dart';
 import 'package:smartnutri_ai/features/settings/data/locale_store.dart';
 import 'package:smartnutri_ai/features/settings/presentation/delete_account_dialog.dart';
 import 'package:smartnutri_ai/features/settings/presentation/goodbye_screen.dart';
@@ -115,7 +117,7 @@ Future<_Harness> _openProfile(WidgetTester t) async {
     ),
   );
   await t.pumpAndSettle();
-  await t.tap(find.text(l10nFor('en').navProfile));
+  await t.tap(find.text(l10nFor('en').navYouAndMore));
   await t.pumpAndSettle();
   expect(find.byType(ProfileScreen), findsOneWidget);
   return h;
@@ -138,9 +140,14 @@ void main() {
   ) async {
     final h = await _openProfile(t);
     expect(find.text(l.languageLabel), findsWidgets);
-    expect(find.text(l.profilePrivacyTitle), findsOneWidget);
-    expect(find.text(l.settingsAboutTitle), findsOneWidget);
+    expect(find.text(l.profileHubConsents), findsOneWidget);
+    expect(find.text(l.profileHubFeatures), findsOneWidget);
     expect(find.text(l.authSignOut), findsOneWidget);
+    // Delete account comes last.
+    expect(
+      t.getTopLeft(find.byKey(ProfileScreen.deleteKey)).dy,
+      greaterThan(t.getTopLeft(find.text(l.authSignOut)).dy),
+    );
     expect(find.text(l.profileComingSoonTitle), findsNothing);
     await t.tap(find.byKey(ProfileScreen.privacyKey));
     await t.pumpAndSettle();
@@ -149,14 +156,21 @@ void main() {
 
   testWidgets('choosing_language_switches_app_locale_and_persists', (t) async {
     final h = await _openProfile(t);
+    // Language is one tile; the choice opens in a dialog.
+    expect(find.byKey(ProfileScreen.languageKey('hi')), findsNothing);
+    await t.tap(find.byKey(ProfileScreen.languageTileKey));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(ProfileScreen.languageKey('hi')));
     await t.pumpAndSettle();
     expect(h.store.read(), 'hi');
-    expect(find.text(l10nFor('hi').profileTitle), findsWidgets);
+    expect(find.text(l10nFor('hi').navYouAndMore), findsWidgets);
+    expect(find.text(l10nFor('hi').languageHi), findsOneWidget);
+    await t.tap(find.byKey(ProfileScreen.languageTileKey));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(ProfileScreen.languageKey(null)));
     await t.pumpAndSettle();
     expect(h.store.read(), isNull);
-    expect(find.text(l.profileTitle), findsWidgets);
+    expect(find.text(l.navYouAndMore), findsWidgets);
   });
 
   testWidgets('delete_requires_typed_confirmation', (t) async {
@@ -230,6 +244,49 @@ void main() {
     await t.pumpAndSettle();
     expect(h.me.deleteCalls, 2);
     expect(find.byType(GoodbyeScreen), findsOneWidget);
+  });
+
+  testWidgets('You & more: name header, a grid of every feature and quick '
+      'adds', (t) async {
+    await _openProfile(t);
+    expect(find.text('Asha'), findsOneWidget);
+    for (final d in [
+      'family',
+      'diary',
+      'protein',
+      'compare',
+      'search',
+      'how_we_score',
+    ]) {
+      expect(find.byKey(MoreList.itemKey(d)), findsOneWidget, reason: d);
+    }
+    expect(find.byKey(ProfileScreen.weightKey), findsOneWidget);
+    expect(find.byKey(ProfileScreen.myFoodsKey), findsOneWidget);
+    // Three tiles to a row.
+    final family = t.getTopLeft(find.byKey(MoreList.itemKey('family')));
+    final weight = t.getTopLeft(find.byKey(ProfileScreen.weightKey));
+    final protein = t.getTopLeft(find.byKey(MoreList.itemKey('protein')));
+    expect(weight.dy, family.dy);
+    expect(protein.dy, greaterThan(family.dy));
+    for (final k in [
+      ProfileScreen.addMemberKey,
+      ProfileScreen.logFoodKey,
+      ProfileScreen.logWeightKey,
+    ]) {
+      expect(t.getSize(find.byKey(k)).height, greaterThanOrEqualTo(48));
+    }
+    await t.tap(find.byKey(ProfileScreen.addMemberKey));
+    await t.pumpAndSettle();
+    expect(find.byType(MemberFormScreen), findsOneWidget);
+  });
+
+  testWidgets('You & more fits a small phone at 2x text', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _openProfile(t);
+    t.view.physicalSize = const Size(360, 640);
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('how we score opens from the profile', (t) async {

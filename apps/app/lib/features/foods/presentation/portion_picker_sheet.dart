@@ -342,6 +342,7 @@ class _PortionPickerSheetState extends ConsumerState<PortionPickerSheet> {
           children: [
             IconButton(
               key: PortionPickerSheet.minusKey,
+              tooltip: l10n.commonDecreaseAmount,
               icon: const Icon(Icons.remove_circle_outline_rounded),
               onPressed: _busy ? null : () => _bump(unit, -1),
             ),
@@ -362,6 +363,7 @@ class _PortionPickerSheetState extends ConsumerState<PortionPickerSheet> {
             ),
             IconButton(
               key: PortionPickerSheet.plusKey,
+              tooltip: l10n.commonIncreaseAmount,
               icon: const Icon(Icons.add_circle_outline_rounded),
               onPressed: _busy ? null : () => _bump(unit, 1),
             ),

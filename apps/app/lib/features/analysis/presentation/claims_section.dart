@@ -110,9 +110,16 @@ String? claimReasonText(AppLocalizations l10n, ClaimCheck check) {
 /// "Claims on the label, checked by SmartNutri": each front-of-pack claim
 /// with the API's check result. Shows nothing when there is nothing to show.
 class ClaimsSection extends StatelessWidget {
-  const ClaimsSection({super.key, required this.checks});
+  const ClaimsSection({
+    super.key,
+    required this.checks,
+    this.showHeader = true,
+  });
 
   final List<ClaimCheck> checks;
+
+  /// False when a surrounding section already shows the heading.
+  final bool showHeader;
 
   @override
   Widget build(BuildContext context) {
@@ -126,10 +133,11 @@ class ClaimsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(
-          title: l10n.productClaimsHeading,
-          icon: Icons.fact_check_outlined,
-        ),
+        if (showHeader)
+          SectionHeader(
+            title: l10n.productClaimsHeading,
+            icon: Icons.fact_check_outlined,
+          ),
         for (final s in shown) ...[
           _ClaimTile(check: s.check, label: s.label),
           const SizedBox(height: SnTokens.space2),

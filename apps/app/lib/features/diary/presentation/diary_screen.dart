@@ -247,7 +247,8 @@ class DiaryDayBody extends ConsumerWidget {
           SnTokens.space4,
           SnTokens.space2,
           SnTokens.space4,
-          SnTokens.space6,
+          // Room so the Add button never covers the last meal or disclaimer.
+          96,
         ),
         children: [
           const SyncBanner(),
