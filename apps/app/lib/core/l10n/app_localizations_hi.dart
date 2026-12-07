@@ -315,6 +315,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'तुलना नहीं हो सकती: किसी लेबल पर यह मान नहीं है';
 
   @override
+  String get comparePickBoth =>
+      'दोनों उत्पाद साथ-साथ देखने के लिए दो उत्पाद चुनें।';
+
+  @override
   String get comparePickSecond => 'तुलना के लिए एक उत्पाद चुनें';
 
   @override
@@ -337,6 +341,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'शर्करा (प्रति 100 ग्राम/मि.ली.)';
+
+  @override
+  String get compareSlotA => 'उत्पाद A';
+
+  @override
+  String get compareSlotB => 'उत्पाद B';
+
+  @override
+  String get compareSlotChange => 'बदलें';
+
+  @override
+  String get compareSlotChoose => 'उत्पाद चुनें';
 
   @override
   String get compareTitle => 'तुलना करें';

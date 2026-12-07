@@ -634,6 +634,12 @@ abstract class AppLocalizations {
   /// **'Cannot compare: missing on a label'**
   String get compareBetterUnknown;
 
+  /// No description provided for @comparePickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two products to see them side by side.'**
+  String get comparePickBoth;
+
   /// No description provided for @comparePickSecond.
   ///
   /// In en, this message translates to:
@@ -681,6 +687,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sugars (per 100 g/ml)'**
   String get compareRowSugarsG;
+
+  /// No description provided for @compareSlotA.
+  ///
+  /// In en, this message translates to:
+  /// **'Product A'**
+  String get compareSlotA;
+
+  /// No description provided for @compareSlotB.
+  ///
+  /// In en, this message translates to:
+  /// **'Product B'**
+  String get compareSlotB;
+
+  /// No description provided for @compareSlotChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get compareSlotChange;
+
+  /// No description provided for @compareSlotChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product'**
+  String get compareSlotChoose;
 
   /// No description provided for @compareTitle.
   ///

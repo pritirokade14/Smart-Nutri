@@ -312,6 +312,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareBetterUnknown => 'Cannot compare: missing on a label';
 
   @override
+  String get comparePickBoth => 'Choose two products to see them side by side.';
+
+  @override
   String get comparePickSecond => 'Choose a product to compare with';
 
   @override
@@ -334,6 +337,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'Sugars (per 100 g/ml)';
+
+  @override
+  String get compareSlotA => 'Product A';
+
+  @override
+  String get compareSlotB => 'Product B';
+
+  @override
+  String get compareSlotChange => 'Change';
+
+  @override
+  String get compareSlotChoose => 'Choose a product';
 
   @override
   String get compareTitle => 'Compare';

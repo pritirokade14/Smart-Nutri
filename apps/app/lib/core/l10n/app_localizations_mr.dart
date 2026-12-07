@@ -314,6 +314,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'तुलना करता येत नाही: एखाद्या लेबलवर हे मूल्य नाही';
 
   @override
+  String get comparePickBoth =>
+      'दोन उत्पादने शेजारी पाहण्यासाठी दोन उत्पादने निवडा.';
+
+  @override
   String get comparePickSecond => 'तुलनेसाठी एक उत्पादन निवडा';
 
   @override
@@ -336,6 +340,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'साखर (प्रति 100 ग्रॅम/मि.ली.)';
+
+  @override
+  String get compareSlotA => 'उत्पादन A';
+
+  @override
+  String get compareSlotB => 'उत्पादन B';
+
+  @override
+  String get compareSlotChange => 'बदला';
+
+  @override
+  String get compareSlotChoose => 'उत्पादन निवडा';
 
   @override
   String get compareTitle => 'तुलना करा';
