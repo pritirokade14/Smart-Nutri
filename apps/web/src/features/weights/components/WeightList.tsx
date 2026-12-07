@@ -38,11 +38,7 @@ export function WeightList({ today }: { today: string }) {
   const items = [...list.data.items].reverse();
   return (
     <div className="space-y-3" data-testid="weight-list">
-      {items.length === 0 ? (
-        <p data-testid="weight-empty" className="text-md text-text-secondary">
-          {t("weight.empty")}
-        </p>
-      ) : (
+      {items.length === 0 ? null : (
         <ul className="divide-y divide-border-default">
           {items.map((w) => (
             <li

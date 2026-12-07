@@ -218,6 +218,9 @@ describe("ProgressView", () => {
     view();
     expect(await screen.findByTestId("weight-empty-chart")).toBeTruthy();
     expect(screen.getByTestId("weight-add")).toBeTruthy();
+    // The empty message and the disclaimer each render once.
+    expect(screen.getAllByText(en.weight.empty)).toHaveLength(1);
+    expect(screen.getAllByText(en.diary.disclaimer)).toHaveLength(1);
   });
 
   it("range chips ask the API for 30, 90 and 365 days", async () => {

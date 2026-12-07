@@ -397,7 +397,7 @@ export function DiaryView({
         <span>{t("meals.online_only")}</span>
       </p>
       <fieldset
-        className="m-0 flex min-w-0 gap-2 border-0 p-0"
+        className="m-0 inline-flex min-w-0 max-w-full gap-1 rounded-full border-0 bg-surface-muted p-1"
         data-testid="diary-view-switch"
       >
         <legend className="sr-only">{t("diary.title")}</legend>
@@ -408,10 +408,10 @@ export function DiaryView({
             aria-pressed={view === v}
             onClick={() => setViewMode(v)}
             className={cn(
-              "min-h-9 cursor-pointer rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
+              "min-h-11 min-w-0 flex-1 cursor-pointer rounded-full px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
               view === v
-                ? "bg-brand-primary text-brand-on"
-                : "bg-surface-muted text-text-primary",
+                ? "bg-surface-default text-brand-primary shadow-sm"
+                : "text-text-secondary hover:text-text-primary",
             )}
           >
             {v === "day"
@@ -435,7 +435,8 @@ export function DiaryView({
       ) : (
         body
       )}
-      <DisclaimerFooter />
+      {/* The Progress card carries its own, longer disclaimer. */}
+      {view === "progress" ? null : <DisclaimerFooter />}
     </main>
   );
 }
