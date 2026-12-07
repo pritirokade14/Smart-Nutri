@@ -7,6 +7,8 @@ import 'package:smartnutri_ai/features/meals/presentation/log_meal_sheet.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartnutri_ai/core/l10n/app_localizations.dart';
+import 'package:smartnutri_ai/core/theme/app_theme.dart';
+import 'package:smartnutri_ai/core/theme/sn_colors.dart';
 import 'package:smartnutri_ai/core/theme/tokens.g.dart';
 import 'package:smartnutri_ai/core/theme/verdict_colors.dart';
 import 'package:smartnutri_ai/features/analysis/domain/report.dart';
@@ -63,6 +65,7 @@ Widget _app(
   FakeProductsClient? products,
   List<String>? shared,
   String siteUrl = testSiteUrl,
+  ThemeData? theme,
 }) => ProviderScope(
   overrides: [
     testConfigOverride(siteUrl: siteUrl),
@@ -78,6 +81,7 @@ Widget _app(
     }),
   ],
   child: MaterialApp(
+    theme: theme,
     locale: Locale(locale),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -99,6 +103,38 @@ AnalyzeOut _offProduct() {
 final en = lookupAppLocalizations(const Locale('en'));
 
 void main() {
+  // The bar shows on every result, unknown and avoid included: its buttons
+  // are neutral ink, never the green brand (which would read as "ok to eat").
+  for (final dark in [false, true]) {
+    for (final product in ['no_ingredients', 'sf_biscuit']) {
+      testWidgets('result bar buttons are not brand-coloured: $product '
+          '(${dark ? 'dark' : 'light'})', (t) async {
+        final palette = dark ? SnColors.dark : SnColors.light;
+        final body = analyzeFixture(product);
+        await t.pumpWidget(
+          _app(
+            FakeAnalysisRepository([() => body]),
+            theme: dark ? buildDarkAppTheme() : buildAppTheme(),
+          ),
+        );
+        await t.pumpAndSettle();
+        final target =
+            body.verdicts.where((v) => v.isPrimary).firstOrNull ??
+            body.verdicts.first;
+        Material fill(Finder f) => t.widget<Material>(
+          find.descendant(of: f, matching: find.byType(Material)).first,
+        );
+        final ate = fill(find.byKey(Key('i-ate-this-${target.memberId}')));
+        expect(ate.color, isNot(palette.brand));
+        expect(ate.color, palette.textPrimary);
+        expect(ate.textStyle?.color, palette.textInverse);
+        final scan = fill(find.byKey(ResultScreen.scanAnotherKey));
+        expect(scan.textStyle?.color, isNot(palette.brand));
+        expect(scan.textStyle?.color, palette.textPrimary);
+      });
+    }
+  }
+
   testWidgets('loading state while the API answers', (t) async {
     final pending = Completer<AnalyzeOut>();
     await t.pumpWidget(_app(FakeAnalysisRepository([() => pending.future])));

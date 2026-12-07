@@ -243,16 +243,24 @@ ThemeData _build(SnColors c, Brightness brightness) {
       errorStyle: textTheme.bodySmall?.copyWith(color: c.verdictAvoid),
       errorMaxLines: 3,
     ),
+    // Selected chips are neutral ink, never the green brand: chips pick
+    // allergens, conditions and members, where green could read as "safe".
     chipTheme: ChipThemeData(
       backgroundColor: c.surface,
-      selectedColor: c.brandSoft,
+      selectedColor: c.muted,
       disabledColor: c.muted,
-      checkmarkColor: c.brandStrong,
+      checkmarkColor: c.textPrimary,
       labelStyle: textTheme.labelMedium?.copyWith(color: c.textPrimary),
       secondaryLabelStyle: textTheme.labelMedium?.copyWith(
-        color: c.brandStrong,
+        color: c.textPrimary,
       ),
-      side: BorderSide(color: c.borderStrong),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.selected)
+              ? c.textPrimary
+              : c.borderStrong,
+        ),
+      ),
       shape: const StadiumBorder(),
       padding: const EdgeInsets.symmetric(
         horizontal: SnTokens.space2,
@@ -264,6 +272,12 @@ ThemeData _build(SnColors c, Brightness brightness) {
         borderRadius: BorderRadius.circular(SnTokens.radiusSm),
       ),
       side: BorderSide(color: c.borderStrong, width: 2),
+      // Neutral ink when checked (conditions, consents), not brand green.
+      fillColor: WidgetStateProperty.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? c.textPrimary : null,
+      ),
+      checkColor: WidgetStatePropertyAll(c.textInverse),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,

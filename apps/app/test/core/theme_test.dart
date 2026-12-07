@@ -44,11 +44,22 @@ void main() {
   // The Forest brand is green, so the scheme's brand roles must never read as
   // the ok verdict: they stay far from it in colour distance.
   test('theme brand roles never read as the ok verdict (light and dark)', () {
-    for (final (theme, p) in [
-      (buildAppTheme(), SnColors.light),
-      (buildDarkAppTheme(), SnColors.dark),
+    for (final (theme, p, softOk) in [
+      (buildAppTheme(), SnColors.light, SnTokens.verdictSoftOk),
+      (buildDarkAppTheme(), SnColors.dark, SnTokens.darkVerdictSoftOk),
     ]) {
       final s = theme.colorScheme;
+      // The soft brand containers (nav indicator, secondary fills) stay apart
+      // from the ok tint behind a verdict, not only from the solid ok colour.
+      for (final tint in [p.verdictOkSurface, softOk]) {
+        for (final role in [s.primaryContainer, s.secondaryContainer]) {
+          expect(
+            deltaE(role, tint),
+            greaterThanOrEqualTo(10),
+            reason: '$role vs ok tint $tint',
+          );
+        }
+      }
       for (final role in [
         s.primary,
         s.secondary,

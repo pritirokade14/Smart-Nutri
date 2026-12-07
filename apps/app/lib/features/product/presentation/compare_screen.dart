@@ -241,7 +241,7 @@ class _Slot extends StatelessWidget {
                       child: Text(
                         l10n.compareSlotChange,
                         style: theme.textTheme.labelLarge?.copyWith(
-                          color: c.brandStrong,
+                          color: c.textPrimary,
                         ),
                       ),
                     ),

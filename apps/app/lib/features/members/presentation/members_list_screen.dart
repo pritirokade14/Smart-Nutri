@@ -121,20 +121,17 @@ class _MemberTile extends StatelessWidget {
         (
           Icons.no_food_outlined,
           l10n.membersAllergyChip(allergenLabel(l10n, a)),
-          c.accentPeach,
+          c.muted,
         ),
       for (final cond in m.conditions)
         if (cond.json case final String code)
-          (
-            Icons.monitor_heart_outlined,
-            conditionLabel(l10n, code),
-            c.brandSoft,
-          ),
+          (Icons.monitor_heart_outlined, conditionLabel(l10n, code), c.muted),
       if (diet.isNotEmpty) (Icons.eco_outlined, diet, c.muted),
     ];
-    // A brand tint, never a verdict colour; stable per member.
-    final tints = [c.brandSoft, c.accentPeach, c.muted];
-    final tint = tints[m.id.hashCode.abs() % tints.length];
+    // A neutral tint (as the web), never a verdict or brand colour; stable
+    // per member.
+    final tints = [(c.muted, c.textPrimary), (c.textPrimary, c.textInverse)];
+    final (tint, onTint) = tints[m.id.hashCode.abs() % tints.length];
     return Card(
       margin: const EdgeInsets.symmetric(vertical: SnTokens.space1),
       child: InkWell(
@@ -149,13 +146,13 @@ class _MemberTile extends StatelessWidget {
                 child: CircleAvatar(
                   radius: SnTokens.space5,
                   backgroundColor: tint,
-                  foregroundColor: c.brandStrong,
+                  foregroundColor: onTint,
                   child: name.isEmpty
                       ? const Icon(Icons.person_rounded)
                       : Text(
                           name.characters.first.toUpperCase(),
                           style: theme.textTheme.titleLarge?.copyWith(
-                            color: c.brandStrong,
+                            color: onTint,
                           ),
                         ),
                 ),
@@ -229,8 +226,9 @@ class _MemberTile extends StatelessWidget {
   }
 }
 
-/// An allergy, condition or diet on a member row: icon, label and a brand
-/// tint (never a verdict colour).
+/// An allergy, condition or diet on a member row: icon, label and a neutral
+/// tint (never a verdict or brand colour: a green tag on an allergy could
+/// read as "safe").
 typedef _Tag = (IconData icon, String label, Color tint);
 
 class _TagChip extends StatelessWidget {
@@ -254,7 +252,7 @@ class _TagChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: SnTokens.fontSizeSm, color: c.brandStrong),
+          Icon(icon, size: SnTokens.fontSizeSm, color: c.textSecondary),
           const SizedBox(width: SnTokens.space1),
           Flexible(
             child: Text(
@@ -284,14 +282,14 @@ class _YouBadge extends StatelessWidget {
         vertical: SnTokens.space1 / 2,
       ),
       decoration: BoxDecoration(
-        color: c.brandSoft,
+        color: c.muted,
         borderRadius: BorderRadius.circular(SnTokens.radiusFull),
       ),
       child: Text(
         label,
         style: Theme.of(
           context,
-        ).textTheme.labelSmall?.copyWith(color: c.brandStrong),
+        ).textTheme.labelSmall?.copyWith(color: c.textSecondary),
       ),
     );
   }

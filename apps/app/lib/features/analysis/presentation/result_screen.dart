@@ -771,8 +771,10 @@ class _ResultBottomBar extends StatelessWidget {
         out.verdicts.where((v) => v.isPrimary).firstOrNull ??
         out.verdicts.firstOrNull;
     final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    // The bar sits under every verdict: neutral ink only, no brand green.
     final scan = OutlinedButton.icon(
       key: ResultScreen.scanAnotherKey,
+      style: OutlinedButton.styleFrom(foregroundColor: c.textPrimary),
       icon: const Icon(Icons.qr_code_scanner_rounded),
       label: Text(l10n.resultScanAnother),
       onPressed: () => context.pushReplacement('/scan'),
@@ -789,7 +791,7 @@ class _ResultBottomBar extends StatelessWidget {
     return Material(
       color: c.surface,
       elevation: SnTokens.elevationHigh,
-      shadowColor: c.brandStrong.withValues(alpha: 0.2),
+      shadowColor: c.textPrimary.withValues(alpha: 0.2),
       child: SafeArea(
         top: false,
         child: Padding(
