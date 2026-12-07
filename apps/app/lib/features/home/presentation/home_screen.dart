@@ -392,13 +392,13 @@ class _FamilyChips extends ConsumerWidget {
             const SizedBox(width: SnTokens.space2),
             for (final m in list)
               if (memberOutLabel(l10n, m) case final name) ...[
+                // Neutral, as the web: a green (brand) chip by a member's
+                // name could read as an "ok" status.
                 ActionChip(
                   key: HomeScreen.memberChipKey(m.id),
-                  backgroundColor: c.brandSoft,
-                  side: BorderSide(color: c.brandSoft),
                   avatar: CircleAvatar(
-                    backgroundColor: c.surface,
-                    foregroundColor: c.brandStrong,
+                    backgroundColor: c.muted,
+                    foregroundColor: c.textPrimary,
                     child: name.isEmpty
                         ? const Icon(Icons.person_rounded)
                         : Text(name.characters.first.toUpperCase()),

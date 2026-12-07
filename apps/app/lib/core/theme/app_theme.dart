@@ -16,8 +16,9 @@ ThemeData buildDarkAppTheme() => _build(SnColors.dark, Brightness.dark);
 const double _buttonHeight = SnTokens.space7 + SnTokens.space1;
 
 ThemeData _build(SnColors c, Brightness brightness) {
-  // The brand accent seeds the scheme; verdict colours never come from it
-  // (they live in verdict_colors.dart), and nothing in it is green.
+  // The brand accent (Forest green) seeds the scheme; verdict colours never
+  // come from it (they live in verdict_colors.dart). The brand stays far from
+  // the ok verdict, and UI beside a verdict uses neutral tokens, not brand.
   final scheme =
       ColorScheme.fromSeed(seedColor: c.brand, brightness: brightness).copyWith(
         primary: c.brand,
@@ -242,16 +243,24 @@ ThemeData _build(SnColors c, Brightness brightness) {
       errorStyle: textTheme.bodySmall?.copyWith(color: c.verdictAvoid),
       errorMaxLines: 3,
     ),
+    // Selected chips are neutral ink, never the green brand: chips pick
+    // allergens, conditions and members, where green could read as "safe".
     chipTheme: ChipThemeData(
       backgroundColor: c.surface,
-      selectedColor: c.brandSoft,
+      selectedColor: c.muted,
       disabledColor: c.muted,
-      checkmarkColor: c.brandStrong,
+      checkmarkColor: c.textPrimary,
       labelStyle: textTheme.labelMedium?.copyWith(color: c.textPrimary),
       secondaryLabelStyle: textTheme.labelMedium?.copyWith(
-        color: c.brandStrong,
+        color: c.textPrimary,
       ),
-      side: BorderSide(color: c.borderStrong),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.selected)
+              ? c.textPrimary
+              : c.borderStrong,
+        ),
+      ),
       shape: const StadiumBorder(),
       padding: const EdgeInsets.symmetric(
         horizontal: SnTokens.space2,
@@ -263,6 +272,12 @@ ThemeData _build(SnColors c, Brightness brightness) {
         borderRadius: BorderRadius.circular(SnTokens.radiusSm),
       ),
       side: BorderSide(color: c.borderStrong, width: 2),
+      // Neutral ink when checked (conditions, consents), not brand green.
+      fillColor: WidgetStateProperty.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? c.textPrimary : null,
+      ),
+      checkColor: WidgetStatePropertyAll(c.textInverse),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,

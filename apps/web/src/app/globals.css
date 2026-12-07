@@ -32,6 +32,7 @@
     --color-surface-canvas: var(--color-dark-surface-canvas);
     --color-surface-muted: var(--color-dark-surface-muted);
     --color-border-default: var(--color-dark-border-default);
+    --color-border-strong: var(--color-dark-border-strong);
     --color-verdict-ok: var(--color-dark-verdict-ok);
     --color-verdict-caution: var(--color-dark-verdict-caution);
     --color-verdict-avoid: var(--color-dark-verdict-avoid);

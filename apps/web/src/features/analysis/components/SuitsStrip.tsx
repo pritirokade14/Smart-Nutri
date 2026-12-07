@@ -41,7 +41,7 @@ export function SuitsStrip({ verdicts }: { verdicts: readonly VerdictOut[] }) {
                 data-testid="suits-chip"
                 data-verdict={status}
                 aria-label={t("result.suits_jump", { name, status: label })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-(--verdict-color) bg-(--verdict-soft) ps-2 pe-4 text-sm text-text-primary transition-colors hover:bg-surface-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-(--verdict-color) bg-(--verdict-soft) ps-2 pe-4 text-sm text-text-primary transition-colors hover:bg-surface-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
               >
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--verdict-color) text-text-inverse">
                   <VerdictIcon status={status} className="size-4" />

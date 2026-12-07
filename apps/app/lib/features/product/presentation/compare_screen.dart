@@ -214,7 +214,8 @@ class _Slot extends StatelessWidget {
                 children: [
                   Icon(
                     chosen ? Icons.check_circle_rounded : Icons.add_rounded,
-                    color: chosen ? c.brand : c.textSecondary,
+                    // Neutral ink: a green check by a product reads as "ok".
+                    color: chosen ? c.textPrimary : c.textSecondary,
                   ),
                   const SizedBox(width: SnTokens.space3),
                   Expanded(
@@ -240,7 +241,7 @@ class _Slot extends StatelessWidget {
                       child: Text(
                         l10n.compareSlotChange,
                         style: theme.textTheme.labelLarge?.copyWith(
-                          color: c.brandStrong,
+                          color: c.textPrimary,
                         ),
                       ),
                     ),
@@ -518,7 +519,8 @@ class _CompareRow extends StatelessWidget {
 }
 
 /// "Better" on the side the API picked. A product comparison, not a member
-/// verdict, so it uses the brand colour rather than a verdict colour.
+/// verdict, so it is neutral ink: never a verdict colour, and never the green
+/// brand, which could read as "ok".
 class _BetterChip extends StatelessWidget {
   const _BetterChip({super.key, required this.semantics});
 
@@ -537,9 +539,9 @@ class _BetterChip extends StatelessWidget {
           vertical: SnTokens.space1 / 2,
         ),
         decoration: BoxDecoration(
-          color: c.brandSoft,
+          color: c.muted,
           borderRadius: BorderRadius.circular(SnTokens.radiusFull),
-          border: Border.all(color: c.brand),
+          border: Border.all(color: c.textPrimary),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -547,13 +549,13 @@ class _BetterChip extends StatelessWidget {
             Icon(
               Icons.thumb_up_rounded,
               size: SnTokens.fontSizeMd,
-              color: c.brand,
+              color: c.textPrimary,
             ),
             const SizedBox(width: SnTokens.space1),
             Text(
               l10n.compareBetterChip,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: c.brandStrong,
+                color: c.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),

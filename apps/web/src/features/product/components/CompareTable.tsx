@@ -127,7 +127,7 @@ export function CompareTable({ data }: { data: CompareOut }) {
                     className={cn(
                       "flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2",
                       isBetter
-                        ? "border-2 border-brand-primary bg-brand-soft"
+                        ? "border-2 border-text-primary bg-surface-muted"
                         : "border-border-default bg-surface-default",
                     )}
                   >
@@ -139,7 +139,7 @@ export function CompareTable({ data }: { data: CompareOut }) {
                       <Value row={row} side={sides[s]} />
                     </div>
                     {isBetter ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-surface-default px-2 py-0.5 text-sm font-semibold text-brand-primary">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-surface-default px-2 py-0.5 text-sm font-semibold text-text-primary">
                         <CheckCircleIcon className="size-4" />
                         {t("compare.better_chip")}
                       </span>

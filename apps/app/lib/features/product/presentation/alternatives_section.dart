@@ -89,6 +89,8 @@ class _AlternativesSectionState extends ConsumerState<AlternativesSection> {
               runSpacing: SnTokens.space2,
               children: [
                 for (final v in widget.verdicts)
+                  // Neutral selection (chip theme): a green chip with a check
+                  // by a member's name could read as "ok".
                   ChoiceChip(
                     label: Text(memberLabel(l10n, v)),
                     selected: v.memberId == _memberId,

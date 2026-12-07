@@ -1,12 +1,12 @@
 import { cn } from "@/lib/cn";
 import { initialOf } from "@/lib/initial";
 
-// Brand and surface tints only (each has a dark-mode token): an avatar
-// tells members apart and never carries a verdict colour.
+// Neutral tints only (each has a dark-mode token), as Android: an avatar
+// tells members apart and never carries a verdict or brand colour. A green
+// disc next to a member's name could read as an "ok" status.
 const TINTS = [
-  "bg-brand-soft text-brand-primary",
   "bg-surface-muted text-text-primary",
-  "bg-brand-primary text-brand-on",
+  "bg-text-primary text-text-inverse",
 ] as const;
 
 /** A stable tint per member id (not per name, so a rename keeps it). */

@@ -6,6 +6,7 @@ import 'package:smartnutri_api/src/export.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/theme/sn_colors.dart';
 import '../data/meals_repository.dart';
 import 'log_meal_sheet.dart';
 import 'meals_providers.dart';
@@ -37,15 +38,24 @@ class IAteThisButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final name = memberName?.trim() ?? '';
+    final c = SnColors.of(context);
+    // Neutral ink, never the green brand: it shows on every result, including
+    // unknown and avoid, where a brand-coloured button would read as "ok to
+    // eat" (as the web's LogMealButton).
     final button = filled
         ? FilledButton.icon(
             key: Key('i-ate-this-$memberId'),
+            style: FilledButton.styleFrom(
+              backgroundColor: c.textPrimary,
+              foregroundColor: c.textInverse,
+            ),
             icon: const Icon(Icons.restaurant_rounded),
             label: Text(l10n.mealsLogCta),
             onPressed: () => _open(context, ref),
           )
         : OutlinedButton.icon(
             key: Key('i-ate-this-$memberId'),
+            style: OutlinedButton.styleFrom(foregroundColor: c.textPrimary),
             icon: const Icon(Icons.restaurant_rounded),
             label: Text(l10n.mealsLogCta),
             onPressed: () => _open(context, ref),

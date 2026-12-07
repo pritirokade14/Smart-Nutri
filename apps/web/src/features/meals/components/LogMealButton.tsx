@@ -27,8 +27,10 @@ export function LogMealButton({
   const [open, setOpen] = useState(false);
   return (
     <>
+      {/* Neutral outline: it sits inside every verdict card, where a green
+          (brand) pill could read as "ok" on a caution, avoid or unknown card. */}
       <Button
-        variant="secondary"
+        variant="outline"
         size="sm"
         data-testid="log-meal-cta"
         aria-label={memberName ? t("cta_for", { name: memberName }) : undefined}

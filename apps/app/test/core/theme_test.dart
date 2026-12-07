@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartnutri_ai/core/theme/app_theme.dart';
@@ -12,15 +14,67 @@ bool greenish(Color c) {
   return hsv.hue >= 70 && hsv.hue <= 185 && hsv.saturation >= 0.08;
 }
 
+/// CIE76 colour distance (Lab), as in packages/design-tokens' token test.
+double deltaE(Color a, Color b) {
+  List<double> lab(Color c) {
+    double lin(double v) =>
+        v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4) * 1.0;
+    final r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    final xyz =
+        [
+          (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047,
+          0.2126 * r + 0.7152 * g + 0.0722 * b,
+          (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883,
+        ].map(
+          (t) => t > 0.008856 ? math.pow(t, 1 / 3) * 1.0 : 7.787 * t + 16 / 116,
+        );
+    final [x, y, z] = xyz.toList();
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+
+  final la = lab(a), lb = lab(b);
+  return math.sqrt(
+    math.pow(la[0] - lb[0], 2) +
+        math.pow(la[1] - lb[1], 2) +
+        math.pow(la[2] - lb[2], 2),
+  );
+}
+
 void main() {
-  test('theme ColorScheme is not green-tinted (light and dark)', () {
-    for (final theme in [buildAppTheme(), buildDarkAppTheme()]) {
+  // The Forest brand is green, so the scheme's brand roles must never read as
+  // the ok verdict: they stay far from it in colour distance.
+  test('theme brand roles never read as the ok verdict (light and dark)', () {
+    for (final (theme, p, softOk) in [
+      (buildAppTheme(), SnColors.light, SnTokens.verdictSoftOk),
+      (buildDarkAppTheme(), SnColors.dark, SnTokens.darkVerdictSoftOk),
+    ]) {
       final s = theme.colorScheme;
-      expect(greenish(s.primary), isFalse);
-      expect(greenish(s.secondary), isFalse);
-      expect(greenish(s.tertiary), isFalse);
-      expect(greenish(s.surfaceTint), isFalse);
-      expect(greenish(s.primaryContainer), isFalse);
+      // The soft brand containers (nav indicator, secondary fills) stay apart
+      // from the ok tint behind a verdict, not only from the solid ok colour.
+      for (final tint in [p.verdictOkSurface, softOk]) {
+        for (final role in [s.primaryContainer, s.secondaryContainer]) {
+          expect(
+            deltaE(role, tint),
+            greaterThanOrEqualTo(10),
+            reason: '$role vs ok tint $tint',
+          );
+        }
+      }
+      for (final role in [
+        s.primary,
+        s.secondary,
+        s.tertiary,
+        s.surfaceTint,
+        s.primaryContainer,
+      ]) {
+        expect(
+          deltaE(role, p.verdictOk),
+          greaterThanOrEqualTo(25),
+          reason: '$role',
+        );
+      }
+      expect(s.primary, p.brand);
+      expect(s.error, p.verdictAvoid);
     }
   });
 

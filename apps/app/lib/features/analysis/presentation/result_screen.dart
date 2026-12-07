@@ -619,16 +619,18 @@ class _CollapsibleSectionState extends State<_CollapsibleSection> {
                 constraints: const BoxConstraints(minHeight: SnTokens.space7),
                 child: Row(
                   children: [
+                    // Neutral on the result screen: a green (brand) tile
+                    // beside a section such as Claims could read as "ok".
                     Container(
                       padding: const EdgeInsets.all(SnTokens.space2),
                       decoration: BoxDecoration(
-                        color: c.brandSoft,
+                        color: c.muted,
                         borderRadius: BorderRadius.circular(SnTokens.radiusMd),
                       ),
                       child: Icon(
                         widget.icon,
                         size: SnTokens.fontSizeLg,
-                        color: c.brandStrong,
+                        color: c.textPrimary,
                       ),
                     ),
                     const SizedBox(width: SnTokens.space3),
@@ -769,8 +771,10 @@ class _ResultBottomBar extends StatelessWidget {
         out.verdicts.where((v) => v.isPrimary).firstOrNull ??
         out.verdicts.firstOrNull;
     final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    // The bar sits under every verdict: neutral ink only, no brand green.
     final scan = OutlinedButton.icon(
       key: ResultScreen.scanAnotherKey,
+      style: OutlinedButton.styleFrom(foregroundColor: c.textPrimary),
       icon: const Icon(Icons.qr_code_scanner_rounded),
       label: Text(l10n.resultScanAnother),
       onPressed: () => context.pushReplacement('/scan'),
@@ -787,7 +791,7 @@ class _ResultBottomBar extends StatelessWidget {
     return Material(
       color: c.surface,
       elevation: SnTokens.elevationHigh,
-      shadowColor: c.brandStrong.withValues(alpha: 0.2),
+      shadowColor: c.textPrimary.withValues(alpha: 0.2),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -895,8 +899,9 @@ class _ProductCard extends StatelessWidget {
   }
 }
 
-/// The product photo, or its first letter on a brand tint while it loads,
-/// when there is none, or when it fails to load.
+/// The product photo, or its first letter on a neutral tint while it loads,
+/// when there is none, or when it fails to load. Never the green brand tint:
+/// it sits right above the verdicts and could read as "ok".
 class _ProductImage extends StatelessWidget {
   const _ProductImage({required this.name, required this.url});
 
@@ -912,15 +917,15 @@ class _ProductImage extends StatelessWidget {
         ? null
         : name.trim().characters.first.toUpperCase();
     final fallback = Container(
-      color: c.brandSoft,
+      color: c.muted,
       alignment: Alignment.center,
       child: initial == null
-          ? Icon(Icons.inventory_2_outlined, color: c.brandStrong)
+          ? Icon(Icons.inventory_2_outlined, color: c.textSecondary)
           : Text(
               initial,
               style: Theme.of(
                 context,
-              ).textTheme.headlineMedium?.copyWith(color: c.brandStrong),
+              ).textTheme.headlineMedium?.copyWith(color: c.textPrimary),
             ),
     );
     final url = this.url?.trim();

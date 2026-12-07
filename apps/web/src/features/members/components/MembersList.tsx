@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { cardClass } from "@/components/ui/Card";
 import { chipClass } from "@/components/ui/Chip";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { PencilIcon, PlusIcon } from "@/components/ui/icons";
+import { InfoIcon, PencilIcon, PlusIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/cn";
 import type { MemberOut } from "../api/members";
@@ -99,8 +99,9 @@ function MemberRow({ m }: { m: MemberOut }) {
           {m.birth_year == null ? (
             <p
               data-testid="member-incomplete"
-              className="text-sm font-medium text-brand-primary"
+              className="flex items-start gap-1.5 text-sm text-text-secondary"
             >
+              <InfoIcon className="mt-0.5 size-4 shrink-0" />
               {t("members.incomplete_birth_year")}
             </p>
           ) : null}

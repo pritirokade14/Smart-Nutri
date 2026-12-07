@@ -5,14 +5,19 @@ export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BASE =
-  "inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
+// The neutral variants (used inside verdict cards, e.g. "I ate this") get a
+// neutral ink focus ring, never the green brand.
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-brand-primary text-brand-on shadow-sm hover:bg-brand-strong",
-  secondary: "bg-brand-soft text-brand-primary hover:bg-surface-muted",
+  primary:
+    "bg-brand-primary text-brand-on shadow-sm hover:bg-brand-strong focus-visible:outline-brand-primary",
+  secondary:
+    "bg-brand-soft text-brand-primary hover:bg-surface-muted focus-visible:outline-brand-primary",
   outline:
-    "border border-border-default bg-surface-default text-text-primary hover:bg-surface-muted",
-  ghost: "text-text-primary hover:bg-surface-muted",
+    "border border-border-default bg-surface-default text-text-primary hover:bg-surface-muted focus-visible:outline-text-primary",
+  ghost:
+    "text-text-primary hover:bg-surface-muted focus-visible:outline-text-primary",
 };
 
 // min-h-11 / min-h-12 keep tap targets at least 44px.
