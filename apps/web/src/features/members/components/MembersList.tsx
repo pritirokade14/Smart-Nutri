@@ -47,7 +47,7 @@ function MemberRow({ m }: { m: MemberOut }) {
     isCanonicalAllergen(a) ? t(`allergen.${a}`) : a;
   const meta = [
     m.is_primary ? null : t(`members.relation.${m.relation}`),
-    m.birth_year === null
+    m.birth_year == null
       ? null
       : t("members.born", { year: String(m.birth_year) }),
   ]
@@ -91,7 +91,7 @@ function MemberRow({ m }: { m: MemberOut }) {
               </li>
             ))}
           </ul>
-          {m.birth_year === null ? (
+          {m.birth_year == null ? (
             <p
               data-testid="member-incomplete"
               className="text-sm font-medium text-brand-primary"
