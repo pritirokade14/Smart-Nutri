@@ -61,7 +61,13 @@ void main() {
         );
 
         expect(find.text(expectedStatusText(l10n, status)), findsOneWidget);
-        expect(find.text(verdictHeadline(l10n, c.verdict)), findsOneWidget);
+        // The member's name is the headline; the card reads
+        // "<status> for <name>".
+        expect(find.text(verdictMemberName(l10n, c.verdict)), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(verdictHeadline(l10n, c.verdict)),
+          findsOneWidget,
+        );
         expect(cardColor(t), verdictColor(status));
         if (status != 'ok') {
           expect(cardColor(t), isNot(SnTokens.verdictOk));
@@ -107,8 +113,11 @@ void main() {
       ),
     );
     final l10n = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(l10n.resultYou), findsOneWidget);
     expect(
-      find.text(l10n.verdictForMember(l10n.resultYou, l10n.statusAvoid)),
+      find.bySemanticsLabel(
+        l10n.verdictForMember(l10n.resultYou, l10n.statusAvoid),
+      ),
       findsOneWidget,
     );
   });
@@ -410,5 +419,28 @@ void main() {
       find.text(l10n.reasonNutrientMissing(l10n.nutrientSalt)),
       findsOneWidget,
     );
+  });
+
+  testWidgets('the name is the headline; the pill sits beside it, and below '
+      'it at large text without overflow', (t) async {
+    final v = cases.firstWhere((c) => !c.verdict.isPrimary).verdict;
+    final name = find.text(v.memberName);
+    final badge = find.byKey(VerdictCard.statusBadgeKey);
+
+    await t.pumpWidget(wrap(VerdictCard(verdict: v)));
+    expect(t.getCenter(badge).dx, greaterThan(t.getCenter(name).dx));
+    expect(t.getTopLeft(badge).dy, lessThan(t.getBottomLeft(name).dy));
+
+    t.view.physicalSize = const Size(360, 1600);
+    t.view.devicePixelRatio = 1;
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await t.pumpWidget(wrap(VerdictCard(verdict: v)));
+    expect(
+      t.getTopLeft(badge).dy,
+      greaterThanOrEqualTo(t.getBottomLeft(name).dy),
+    );
+    expect(t.takeException(), isNull);
   });
 }

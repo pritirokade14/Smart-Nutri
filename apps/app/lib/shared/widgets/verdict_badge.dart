@@ -24,6 +24,7 @@ class VerdictBadge extends StatelessWidget {
     required this.status,
     this.surfaceKey,
     this.large = false,
+    this.wrapLabel = false,
   });
 
   final String status;
@@ -33,6 +34,10 @@ class VerdictBadge extends StatelessWidget {
 
   /// A bigger badge for headers.
   final bool large;
+
+  /// Lets the label wrap onto a second line. Only where the badge's width
+  /// is bounded (e.g. under a name in a column at large text sizes).
+  final bool wrapLabel;
 
   static IconData iconFor(String status) => switch (status) {
     'ok' => Icons.check_circle_rounded,
@@ -74,7 +79,10 @@ class VerdictBadge extends StatelessWidget {
               color: tone.onColor,
             ),
             const SizedBox(width: SnTokens.space1),
-            Text(label, style: textStyle),
+            if (wrapLabel)
+              Flexible(child: Text(label, style: textStyle))
+            else
+              Text(label, style: textStyle),
           ],
         ),
       ),
