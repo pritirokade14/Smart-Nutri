@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import { BackLink } from "@/components/BackLink";
 import { pageClass } from "@/components/shell/page";
 import { GuideSettings } from "@/features/targets/components/GuideSettings";
 
@@ -13,6 +14,7 @@ export default function GuideSettingsPage({
   setRequestLocale(locale);
   return (
     <main className={pageClass}>
+      <BackLink fallback="/profile" />
       <GuideSettings />
     </main>
   );

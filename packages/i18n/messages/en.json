@@ -13,7 +13,8 @@
     "error_title": "Something went wrong",
     "cancel": "Cancel",
     "close": "Close",
-    "open_settings": "Open settings"
+    "open_settings": "Open settings",
+    "back": "Back"
   },
   "auth": {
     "title": "Sign in",

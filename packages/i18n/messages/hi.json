@@ -13,7 +13,8 @@
     "error_title": "कुछ गड़बड़ हो गई",
     "cancel": "रद्द करें",
     "close": "बंद करें",
-    "open_settings": "सेटिंग्स खोलें"
+    "open_settings": "सेटिंग्स खोलें",
+    "back": "वापस"
   },
   "auth": {
     "title": "साइन इन करें",

@@ -13,7 +13,8 @@
     "error_title": "काहीतरी चुकले",
     "cancel": "रद्द करा",
     "close": "बंद करा",
-    "open_settings": "सेटिंग्ज उघडा"
+    "open_settings": "सेटिंग्ज उघडा",
+    "back": "मागे"
   },
   "auth": {
     "title": "साइन इन करा",

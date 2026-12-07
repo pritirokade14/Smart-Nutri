@@ -423,3 +423,4 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `methodology.rule.minors`**: "Under 18"
 - [ ] **hi/mr `methodology.rule.weeks`**: "Weeks"
 - [ ] **hi/mr `methodology.rule.rounding`**: "Rounding"
+- [ ] **hi/mr `common.back`**: "Back"
