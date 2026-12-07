@@ -44,7 +44,7 @@ export function ProductImage({
         data-testid="product-initial"
         className={cn(
           box,
-          "bg-brand-soft font-bold text-brand-primary",
+          "bg-surface-muted font-bold text-text-primary",
           size === "lg" ? "text-3xl" : "text-2xl",
         )}
       >

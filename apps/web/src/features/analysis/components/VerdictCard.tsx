@@ -110,7 +110,7 @@ export function VerdictCard({
               aria-expanded={open}
               aria-controls={listId}
               onClick={() => setOpen((o) => !o)}
-              className="min-h-11 cursor-pointer text-md font-semibold text-brand-primary underline-offset-4 hover:underline"
+              className="min-h-11 cursor-pointer text-md font-semibold text-text-primary underline underline-offset-4"
             >
               {open ? t("verdict.hide_reasons") : t("verdict.show_all_reasons")}
             </button>
