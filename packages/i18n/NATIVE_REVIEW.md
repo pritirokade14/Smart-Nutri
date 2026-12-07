@@ -337,3 +337,8 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `targets.how.{weight_trend,weight_latest}`**: "Weight used: {value} kg (your trend)" and "(your latest weigh-in)", shown in "How we got this".
 - [ ] **hi/mr `error.{weight_out_of_range,weight_not_found,date_range_too_long}`**: error messages (Marathi uses ४०० and २ ते ३००).
 - [ ] **hi/mr `diary.view.progress`**: "Progress" as a third Diary view next to Day and Week ("प्रगति" in both, with a spelling difference). Check it is not read as a medical outcome.
+
+## Unverified Open Food Facts ingredients (allergy and strict-diet safety)
+Machine drafts in hi and mr. Shown when a product's ingredients come from Open Food Facts and nobody has checked them against the pack with a label scan, for a member with an allergy (`{allergen}`) or a Jain or vegan diet (`{diet}`). The verdict is "Label unclear" (`unknown`).
+- [ ] **hi/mr `reason.allergen_ingredients_unverified`**: "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}." Check it is calm and plain (no alarm), that "सार्वजनिक डेटाबेस" reads naturally, and that the sentence does not agree in gender with `{allergen}` (hi "की जाँच" agrees with जाँच; mr "आहे का" is neutral).
+- [ ] **hi/mr `reason.diet_ingredients_unverified`**: the same for a diet ("Check the label to see if it fits the {diet} diet."). `{diet}` is a `diet.*` label (जैन, वीगन).
