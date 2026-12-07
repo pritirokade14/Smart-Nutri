@@ -1440,6 +1440,7 @@
   "reportSweeteners": "यात गोडवा देणारे पदार्थ आहेत",
   "reportThanks": "धन्यवाद. आम्ही या उत्पादनाच्या माहितीचे पुनरावलोकन करू.",
   "reportTitle": "या उत्पादनाच्या माहितीत काय चूक आहे?",
+  "resultFactsLabel": "उत्पादनाची माहिती",
   "resultFamilyTitle": "तुमच्या कुटुंबासाठी",
   "resultForMember": "{name} साठी",
   "@resultForMember": {
@@ -1459,12 +1460,25 @@
   },
   "resultHighInTitle": "यामध्ये जास्त",
   "resultIngredients": "घटक",
+  "resultLoadingTitle": "तुमच्या कुटुंबासाठी तपासत आहोत…",
   "resultMembersTitle": "तुमच्या कुटुंबासाठी",
   "resultNoIngredients": "घटक उपलब्ध नाहीत",
   "resultNotOnLabel": "लेबलवर नाही",
   "resultNutritionTitle": "प्रति 100 ग्रॅम/मि.ली. पोषण",
   "resultScanAnother": "दुसरे उत्पादन स्कॅन करा",
+  "resultSuitsJump": "{name}: {status}. निकालाकडे जा",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "निकाल",
+  "resultWhoItSuits": "कोणासाठी कसे आहे",
   "resultYou": "तुम्ही",
   "scanCameraDenied": "कॅमेरा परवानगी बंद आहे. तुम्ही बारकोड टाइप करू शकता.",
   "scanCameraUnavailable": "कॅमेरा सापडला नाही. तुम्ही बारकोड टाइप करू शकता.",

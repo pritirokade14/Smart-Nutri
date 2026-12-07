@@ -376,7 +376,11 @@
     "members_title": "For your family",
     "family_title": "For your family",
     "nutrition_title": "Nutrition per 100 g/ml",
-    "not_on_label": "Not on the label"
+    "not_on_label": "Not on the label",
+    "who_it_suits": "Who it suits",
+    "suits_jump": "{name}: {status}. Go to the result",
+    "facts_label": "Product facts",
+    "loading_title": "Checking it for your family…"
   },
   "product": {
     "public_cta": "Check it for your family",

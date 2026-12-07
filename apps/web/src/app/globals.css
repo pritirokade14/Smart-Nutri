@@ -153,6 +153,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The result page's "Who it suits" chips glide to the member's card. */
+  html:has([data-testid="suits-strip"]) {
+    scroll-behavior: smooth;
+  }
   /* Fade and rise 8px, in sequence: set --motion-index (0, 1, 2 …) on each
      item. The delay steps 60ms and stops at 180ms, so the last card is
      readable within about 300ms. */

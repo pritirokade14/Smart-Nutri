@@ -376,7 +376,11 @@
     "members_title": "तुमच्या कुटुंबासाठी",
     "family_title": "तुमच्या कुटुंबासाठी",
     "nutrition_title": "प्रति 100 ग्रॅम/मि.ली. पोषण",
-    "not_on_label": "लेबलवर नाही"
+    "not_on_label": "लेबलवर नाही",
+    "who_it_suits": "कोणासाठी कसे आहे",
+    "suits_jump": "{name}: {status}. निकालाकडे जा",
+    "facts_label": "उत्पादनाची माहिती",
+    "loading_title": "तुमच्या कुटुंबासाठी तपासत आहोत…"
   },
   "product": {
     "public_cta": "तुमच्या कुटुंबासाठी तपासा",

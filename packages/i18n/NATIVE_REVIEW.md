@@ -337,3 +337,9 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `targets.how.{weight_trend,weight_latest}`**: "Weight used: {value} kg (your trend)" and "(your latest weigh-in)", shown in "How we got this".
 - [ ] **hi/mr `error.{weight_out_of_range,weight_not_found,date_range_too_long}`**: error messages (Marathi uses ४०० and २ ते ३००).
 - [ ] **hi/mr `diary.view.progress`**: "Progress" as a third Diary view next to Day and Week ("प्रगति" in both, with a spelling difference). Check it is not read as a medical outcome.
+
+## UI polish 2026-12-08 (web look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `result.who_it_suits`**: the heading over the row of per-member status chips on a result ("Who it suits"). Drafted as "किसके लिए कैसा है" / "कोणासाठी कसे आहे" ("how it is for whom") because the row also shows Avoid; check it reads neutrally and not as "who it is safe for".
+- [ ] **hi/mr `result.suits_jump`**: screen-reader label of one chip, "{name}: {status}. Go to the result". Check the word order with a status word such as "टालें" / "टाळा".
+- [ ] **hi/mr `result.facts_label`, `result.loading_title`**: "Product facts" (the side panel) and "Checking it for your family…" (shown while a result loads). Check the progressive form reads naturally.

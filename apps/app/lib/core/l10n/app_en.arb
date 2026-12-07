@@ -1440,6 +1440,7 @@
   "reportSweeteners": "Contains sweeteners",
   "reportThanks": "Thanks. We'll review this product's data.",
   "reportTitle": "What's wrong with this product's data?",
+  "resultFactsLabel": "Product facts",
   "resultFamilyTitle": "For your family",
   "resultForMember": "For {name}",
   "@resultForMember": {
@@ -1459,12 +1460,25 @@
   },
   "resultHighInTitle": "High in",
   "resultIngredients": "Ingredients",
+  "resultLoadingTitle": "Checking it for your family…",
   "resultMembersTitle": "For your family",
   "resultNoIngredients": "Ingredients not available",
   "resultNotOnLabel": "Not on the label",
   "resultNutritionTitle": "Nutrition per 100 g/ml",
   "resultScanAnother": "Scan another product",
+  "resultSuitsJump": "{name}: {status}. Go to the result",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "Result",
+  "resultWhoItSuits": "Who it suits",
   "resultYou": "You",
   "scanCameraDenied": "Camera access is off. You can type the barcode instead.",
   "scanCameraUnavailable": "No camera found. You can type the barcode instead.",
