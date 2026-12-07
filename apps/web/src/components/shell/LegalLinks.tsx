@@ -8,7 +8,7 @@ const LINKS = [
 ] as const;
 
 const linkClass =
-  "text-text-secondary underline-offset-4 hover:text-text-primary hover:underline";
+  "inline-flex min-h-11 items-center text-text-secondary underline-offset-4 hover:text-text-primary hover:underline";
 
 /** How we score, Privacy and Terms: in the footer of every page. */
 export function LegalLinks({
@@ -20,7 +20,7 @@ export function LegalLinks({
 }) {
   const t = useTranslations();
   return (
-    <ul className={cn("flex flex-wrap gap-x-5 gap-y-2 text-sm", className)}>
+    <ul className={cn("flex flex-wrap gap-x-5 text-sm", className)}>
       {LINKS.map(({ path, label }) => (
         <li key={path}>
           <a href={`/${locale}/${path}`} className={linkClass}>
