@@ -7,13 +7,9 @@ import { cardClass } from "@/components/ui/Card";
 import { DisclaimerFooter } from "@/components/ui/DisclaimerFooter";
 import { ErrorState } from "@/components/ui/ErrorState";
 import {
-  ArrowRightIcon,
-  BowlIcon,
   CameraIcon,
-  CompareIcon,
   PencilIcon,
   PlusIcon,
-  ScaleIcon,
   ScanIcon,
 } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -49,10 +45,10 @@ const SECONDARY = [
 
 // Shortcuts to existing pages, the same in every mode.
 const QUICK = [
-  { key: "log_food", path: "diary", Icon: BowlIcon },
-  { key: "add_member", path: "members/new", Icon: PlusIcon },
-  { key: "compare", path: "compare", Icon: CompareIcon },
-  { key: "log_weight", path: "diary?view=progress", Icon: ScaleIcon },
+  { key: "log_food", path: "diary" },
+  { key: "add_member", path: "members/new" },
+  { key: "compare", path: "compare" },
+  { key: "log_weight", path: "diary?view=progress" },
 ] as const;
 
 /** A member's display name: their name, or "You" for the account holder. */
@@ -191,18 +187,15 @@ function ScanActions() {
     <section className="space-y-3" data-testid="home-scan">
       <a
         href={`/${locale}/scan`}
-        className="group flex items-center gap-4 rounded-xl bg-brand-primary p-5 text-brand-on shadow-sm transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:p-6"
+        className="block space-y-1 rounded-xl bg-brand-primary px-5 py-5 text-brand-on shadow-sm transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:px-6"
       >
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-brand-on/15">
-          <ScanIcon className="size-6" />
+        <span className="flex items-center gap-2 text-xl font-bold">
+          <ScanIcon className="size-5 shrink-0" />
+          {t("scan.title")}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-title font-bold">{t("scan.title")}</span>
-          <span className="block text-sm opacity-90">
-            {t("home.scan_body")}
-          </span>
+        <span className="block max-w-md text-md opacity-90">
+          {t("home.scan_body")}
         </span>
-        <ArrowRightIcon className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
       </a>
       <ul className="grid gap-3 sm:grid-cols-2">
         {SECONDARY.map(({ path, Icon, title }) => (
@@ -211,12 +204,10 @@ function ScanActions() {
               href={`/${locale}/${path}`}
               className={cn(
                 cardClass,
-                "flex min-h-14 items-center gap-3 px-4 py-3 text-md font-semibold text-text-primary transition-colors hover:border-brand-primary",
+                "flex min-h-12 items-center gap-2 px-4 py-3 text-md font-semibold text-text-primary transition-colors hover:border-brand-primary",
               )}
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand-primary">
-                <Icon className="size-5" />
-              </span>
+              <Icon className="size-4 shrink-0 text-text-secondary" />
               {t(title)}
             </a>
           </li>
@@ -235,17 +226,14 @@ function QuickActions() {
       <h2 id="quick-title" className="sr-only">
         {t("home.quick_title")}
       </h2>
-      <ul className="grid grid-cols-4 gap-2">
-        {QUICK.map(({ key, path, Icon }) => (
+      <ul className="flex flex-wrap gap-2">
+        {QUICK.map(({ key, path }) => (
           <li key={key}>
             <a
               href={`/${locale}/${path}`}
-              className="flex min-h-11 flex-col items-center gap-1.5 rounded-lg px-1 py-2 text-center text-sm font-medium text-text-primary transition-colors hover:bg-surface-muted"
+              className="inline-flex min-h-11 items-center rounded-full border border-border-default bg-surface-default px-4 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary"
             >
-              <span className="flex size-11 items-center justify-center rounded-full bg-surface-default text-brand-primary shadow-sm ring-1 ring-border-default">
-                <Icon className="size-5" />
-              </span>
-              <span className="leading-tight">{t(`home.quick.${key}`)}</span>
+              {t(`home.quick.${key}`)}
             </a>
           </li>
         ))}

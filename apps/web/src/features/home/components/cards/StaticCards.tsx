@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useId } from "react";
 import { buttonClass } from "@/components/ui/Button";
-import { DumbbellIcon, InfoIcon } from "@/components/ui/icons";
+import { DumbbellIcon } from "@/components/ui/icons";
 import type { HomeCard } from "@/features/modes/layouts";
 import { CardShell } from "./CardShell";
 
@@ -33,11 +33,7 @@ export function TipRow({ cards }: { cards: readonly TipCardKey[] }) {
       data-testid="home-tips"
       className="space-y-3 rounded-lg bg-surface-muted p-4 sm:p-5"
     >
-      <h2
-        id={titleId}
-        className="flex items-center gap-2 text-sm font-semibold text-text-secondary"
-      >
-        <InfoIcon className="size-4 shrink-0" />
+      <h2 id={titleId} className="text-sm font-semibold text-text-secondary">
         {t("tips_title")}
       </h2>
       <ul
