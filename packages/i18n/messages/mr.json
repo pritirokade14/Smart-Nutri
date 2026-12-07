@@ -1313,7 +1313,8 @@
       "time_end": "संपण्याची वेळ"
     },
     "portion_line": "{quantity} {unit} · {grams} ग्रॅम",
-    "portion_line_ml": "{quantity} {unit} · {amount} मिली"
+    "portion_line_ml": "{quantity} {unit} · {amount} मिली",
+    "add_recent_favourites": "अलीकडील आणि आवडते"
   },
   "foods": {
     "blank_is_unknown": "माहीत नसेल तर रिकामे ठेवा. रिकामे कधीही 0 धरले जात नाही.",

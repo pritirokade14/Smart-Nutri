@@ -1313,7 +1313,8 @@
       "time_end": "खत्म होने का समय"
     },
     "portion_line": "{quantity} {unit} · {grams} ग्राम",
-    "portion_line_ml": "{quantity} {unit} · {amount} मिली"
+    "portion_line_ml": "{quantity} {unit} · {amount} मिली",
+    "add_recent_favourites": "हाल के और पसंदीदा"
   },
   "foods": {
     "blank_is_unknown": "पता न हो तो खाली छोड़ें। खाली को कभी 0 नहीं गिना जाता।",
