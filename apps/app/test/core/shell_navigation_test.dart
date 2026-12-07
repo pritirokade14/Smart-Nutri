@@ -200,19 +200,20 @@ void main() {
     t,
   ) async {
     await _pump(t);
-    expect(find.text(en.homeLabelTitle), findsOneWidget);
-    await t.tap(find.text(en.homeLabelTitle));
+    expect(find.text(en.homeHeroTitle), findsOneWidget);
+    expect(t.getSize(find.byKey(HomeScreen.scanKey)).height, 48);
+    expect(t.getSize(find.byKey(HomeScreen.labelKey)).height, 48);
+    await t.tap(find.byKey(HomeScreen.labelKey));
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(LabelCaptureScreen), findsOneWidget);
   });
 
-  testWidgets('home shows the recent-scans empty state and the disclaimer', (
-    t,
-  ) async {
+  testWidgets('home hides recent scans (no API list) and shows the '
+      'disclaimer', (t) async {
     await _pump(t);
-    expect(find.text(en.homeRecentTitle), findsOneWidget);
-    expect(find.text(en.homeRecentEmptyTitle), findsOneWidget);
+    expect(find.text(en.homeRecentTitle), findsNothing);
+    expect(find.text(en.homeRecentEmptyTitle), findsNothing);
     expect(find.text(en.commonDisclaimer), findsOneWidget);
   });
 
