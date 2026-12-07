@@ -274,6 +274,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get commonComingSoon => 'जल्द आ रहा है';
 
   @override
+  String get commonDecreaseAmount => 'मात्रा घटाएँ';
+
+  @override
   String get commonDisclaimer => 'यह जानकारी है, चिकित्सकीय सलाह नहीं।';
 
   @override
@@ -281,6 +284,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get commonGoHome => 'होम पेज पर जाएँ';
+
+  @override
+  String get commonIncreaseAmount => 'मात्रा बढ़ाएँ';
 
   @override
   String get commonLoading => 'लोड हो रहा है…';
@@ -3961,6 +3967,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String voiceButtonHoldFor(String name) {
     return 'पूछने के लिए दबाकर रखें, $name';
   }
+
+  @override
+  String get voiceButtonTapStart => 'पूछना शुरू करने के लिए छुएँ';
+
+  @override
+  String get voiceButtonTapStop => 'रोकने और भेजने के लिए छुएँ';
 
   @override
   String voiceElapsed(String seconds) {

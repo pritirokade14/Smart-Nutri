@@ -151,9 +151,11 @@
   "commonCancel": "Cancel",
   "commonClose": "Close",
   "commonComingSoon": "Coming soon",
+  "commonDecreaseAmount": "Decrease amount",
   "commonDisclaimer": "Information, not medical advice.",
   "commonErrorTitle": "Something went wrong",
   "commonGoHome": "Go to the home page",
+  "commonIncreaseAmount": "Increase amount",
   "commonLoading": "Loading…",
   "commonNotFoundBody": "The page you're looking for doesn't exist or has moved.",
   "commonOpenSettings": "Open settings",
@@ -2228,6 +2230,8 @@
       }
     }
   },
+  "voiceButtonTapStart": "Tap to start asking",
+  "voiceButtonTapStop": "Tap to stop and send",
   "voiceElapsed": "{seconds} s of 30 s",
   "@voiceElapsed": {
     "placeholders": {

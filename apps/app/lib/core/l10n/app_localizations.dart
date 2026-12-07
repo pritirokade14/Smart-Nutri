@@ -556,6 +556,12 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get commonComingSoon;
 
+  /// No description provided for @commonDecreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease amount'**
+  String get commonDecreaseAmount;
+
   /// No description provided for @commonDisclaimer.
   ///
   /// In en, this message translates to:
@@ -573,6 +579,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the home page'**
   String get commonGoHome;
+
+  /// No description provided for @commonIncreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase amount'**
+  String get commonIncreaseAmount;
 
   /// No description provided for @commonLoading.
   ///
@@ -6597,6 +6609,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to ask, {name}'**
   String voiceButtonHoldFor(String name);
+
+  /// No description provided for @voiceButtonTapStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start asking'**
+  String get voiceButtonTapStart;
+
+  /// No description provided for @voiceButtonTapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to stop and send'**
+  String get voiceButtonTapStop;
 
   /// No description provided for @voiceElapsed.
   ///

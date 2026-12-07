@@ -151,9 +151,11 @@
   "commonCancel": "रद्द करा",
   "commonClose": "बंद करा",
   "commonComingSoon": "लवकरच येत आहे",
+  "commonDecreaseAmount": "प्रमाण कमी करा",
   "commonDisclaimer": "ही माहिती आहे, वैद्यकीय सल्ला नाही.",
   "commonErrorTitle": "काहीतरी चुकले",
   "commonGoHome": "मुख्य पानावर जा",
+  "commonIncreaseAmount": "प्रमाण वाढवा",
   "commonLoading": "लोड होत आहे…",
   "commonNotFoundBody": "तुम्ही शोधत असलेले पान अस्तित्वात नाही किंवा दुसरीकडे हलवले आहे.",
   "commonOpenSettings": "सेटिंग्ज उघडा",
@@ -2228,6 +2230,8 @@
       }
     }
   },
+  "voiceButtonTapStart": "विचारणे सुरू करण्यासाठी स्पर्श करा",
+  "voiceButtonTapStop": "थांबवून पाठवण्यासाठी स्पर्श करा",
   "voiceElapsed": "30 पैकी {seconds} सेकंद",
   "@voiceElapsed": {
     "placeholders": {

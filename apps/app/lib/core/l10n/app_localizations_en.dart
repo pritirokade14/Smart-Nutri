@@ -272,6 +272,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComingSoon => 'Coming soon';
 
   @override
+  String get commonDecreaseAmount => 'Decrease amount';
+
+  @override
   String get commonDisclaimer => 'Information, not medical advice.';
 
   @override
@@ -279,6 +282,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonGoHome => 'Go to the home page';
+
+  @override
+  String get commonIncreaseAmount => 'Increase amount';
 
   @override
   String get commonLoading => 'Loading…';
@@ -3950,6 +3956,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceButtonHoldFor(String name) {
     return 'Hold to ask, $name';
   }
+
+  @override
+  String get voiceButtonTapStart => 'Tap to start asking';
+
+  @override
+  String get voiceButtonTapStop => 'Tap to stop and send';
 
   @override
   String voiceElapsed(String seconds) {
