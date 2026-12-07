@@ -467,3 +467,12 @@ Machine drafts in hi and mr.
 - [ ] **hi/mr `common.increase_amount`**: "Increase amount"
 - [ ] **hi/mr `voice.button_tap_start`**: "Tap to start asking"
 - [ ] **hi/mr `voice.button_tap_stop`**: "Tap to stop and send"
+
+## UI polish 2026-12-08 (android look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `nav.you_and_more`**: the last tab of the Android app, which holds the account, every feature and the settings ("आप और बाकी" / "तुम्ही आणि इतर"). Check it reads as "you, and everything else", fits a tab label, and is not read as "you and others" (people).
+- [ ] **hi/mr `home.{hero_title,hero_body,scan_barcode,label_photo}`**: the Home hero, "Is this food right for us?" with two buttons. Check the question sounds natural for a family ("हमारे लिए" / "आपल्यासाठी") and makes no medical claim.
+- [ ] **hi/mr `home.{quick_actions,checking_for,add_short}`, `home.actions.{log_food,add_member,compare,log_weight}`**: short chip labels. "Checking for" sits before the member names ("इनके लिए जाँच" / "यांच्यासाठी तपासणी").
+- [ ] **hi/mr `profile.hub.{features,quick_add,settings,consents,consents_body,privacy_terms}`**: section and tile labels on "You & more".
+- [ ] **hi/mr `result.{glance_title,glance_chip,more_actions,product_photo}`**: "Family at a glance" above one chip per member ("{name}: {status}", the status is the engine's label), the overflow-menu tooltip and the product photo's spoken label. Check the Marathi "{name} चा फोटो" (the particle does not agree with every name).
+- [ ] **hi/mr `members.profile_incomplete`**: a hint on a family row with no year of birth. Check it reads as a gentle nudge, not an error.

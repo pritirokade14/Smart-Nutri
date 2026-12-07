@@ -695,7 +695,12 @@
   "historyThisWeek": "इस हफ़्ते",
   "historyTitle": "इतिहास",
   "historyToday": "आज",
+  "homeActionsAddMember": "सदस्य जोड़ें",
+  "homeActionsCompare": "तुलना करें",
+  "homeActionsLogFood": "खाना दर्ज करें",
+  "homeActionsLogWeight": "वज़न दर्ज करें",
   "homeAddMemberShort": "जोड़ें",
+  "homeAddShort": "जोड़ें",
   "homeCardsAllergyCheckAddCta": "एलर्जी जोड़ें",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -750,9 +755,13 @@
   },
   "homeFocusChange": "बदलें",
   "homeFocusChangeLabel": "अपना फ़ोकस बदलें",
+  "homeHeroBody": "एक ही बार में पूरे परिवार के लिए पैक जाँचें।",
+  "homeHeroTitle": "क्या यह खाना हमारे लिए सही है?",
   "homeLabelBody": "बारकोड नहीं है, या उत्पाद हमें अभी पता नहीं? लेबल की फ़ोटो लें।",
+  "homeLabelPhoto": "लेबल की फ़ोटो",
   "homeLabelTitle": "लेबल की फ़ोटो लें",
   "homeManualBody": "पैक पर लिखी पोषण जानकारी खुद टाइप करें।",
+  "homeQuickActions": "झटपट काम",
   "homeQuickAddMember": "परिवार का सदस्य जोड़ें",
   "homeQuickCompare": "तुलना करें",
   "homeQuickLogFood": "खाना दर्ज करें",
@@ -761,6 +770,7 @@
   "homeRecentEmptyBody": "आप जो उत्पाद जाँचेंगे, वे यहाँ दिखेंगे।",
   "homeRecentEmptyTitle": "अभी कोई स्कैन नहीं",
   "homeRecentTitle": "हाल के स्कैन",
+  "homeScanBarcode": "बारकोड स्कैन करें",
   "homeScanBody": "कैमरे का इस्तेमाल करें, या बारकोड के नीचे लिखा नंबर टाइप करें।",
   "homeScanCta": "उत्पाद स्कैन करें",
   "homeSubtitle": "आज आप क्या जाँचना चाहेंगे?",
@@ -972,6 +982,7 @@
   "membersGoalWeightLoss": "वज़न घटाना",
   "membersIncompleteBirthYear": "प्रोफ़ाइल पूरी करने के लिए जन्म का वर्ष जोड़ें",
   "membersLimitReached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।",
+  "membersProfileIncomplete": "प्रोफ़ाइल अधूरी है: जन्म का साल जोड़ें",
   "membersRelationChild": "बच्चा",
   "membersRelationOther": "अन्य",
   "membersRelationParent": "माता-पिता",
@@ -1166,6 +1177,7 @@
   "navProtein": "प्रोटीन",
   "navScan": "स्कैन",
   "navSearch": "खोजें",
+  "navYouAndMore": "आप और बाकी",
   "notfoundGoToLabel": "हम इस उत्पाद को अभी नहीं जानते — इसके लेबल की फ़ोटो लें",
   "nutrientCarbsG": "कार्बोहाइड्रेट",
   "nutrientEnergyKcal": "ऊर्जा (कैलोरी)",
@@ -1208,6 +1220,12 @@
   "profileGroupDanger": "जोखिम वाला हिस्सा",
   "profileGroupPreferences": "पसंद",
   "profileGroupPrivacy": "गोपनीयता",
+  "profileHubConsents": "सहमतियाँ",
+  "profileHubConsentsBody": "आपने किस बात की सहमति दी है, और उसे बदलना",
+  "profileHubFeatures": "सभी सुविधाएँ",
+  "profileHubPrivacyTerms": "गोपनीयता और शर्तें",
+  "profileHubQuickAdd": "झटपट जोड़ें",
+  "profileHubSettings": "सेटिंग्स",
   "profilePrivacyTitle": "गोपनीयता और सहमति",
   "profileTitle": "प्रोफ़ाइल",
   "proteinComparePriceScoop": "प्रति स्कूप कीमत",
@@ -1601,6 +1619,18 @@
       }
     }
   },
+  "resultGlanceChip": "{name}: {status}",
+  "@resultGlanceChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "resultGlanceTitle": "परिवार एक नज़र में",
   "resultGrade": "न्यूट्री-स्कोर {grade}",
   "@resultGrade": {
     "placeholders": {
@@ -1613,9 +1643,18 @@
   "resultIngredients": "सामग्री",
   "resultLoadingTitle": "आपके परिवार के लिए जाँच रहे हैं…",
   "resultMembersTitle": "आपके परिवार के लिए",
+  "resultMoreActions": "और विकल्प",
   "resultNoIngredients": "सामग्री उपलब्ध नहीं",
   "resultNotOnLabel": "लेबल पर नहीं",
   "resultNutritionTitle": "प्रति 100 ग्राम/मि.ली. पोषण",
+  "resultProductPhoto": "{name} की फ़ोटो",
+  "@resultProductPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "resultScanAnother": "दूसरा उत्पाद स्कैन करें",
   "resultSuitsJump": "{name}: {status}। नतीजे पर जाएँ",
   "@resultSuitsJump": {

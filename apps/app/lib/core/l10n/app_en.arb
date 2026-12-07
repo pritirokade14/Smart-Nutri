@@ -695,7 +695,12 @@
   "historyThisWeek": "This week",
   "historyTitle": "History",
   "historyToday": "Today",
+  "homeActionsAddMember": "Add member",
+  "homeActionsCompare": "Compare",
+  "homeActionsLogFood": "Log food",
+  "homeActionsLogWeight": "Log weight",
   "homeAddMemberShort": "Add",
+  "homeAddShort": "Add",
   "homeCardsAllergyCheckAddCta": "Add allergies",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -750,9 +755,13 @@
   },
   "homeFocusChange": "Change",
   "homeFocusChangeLabel": "Change your focus",
+  "homeHeroBody": "Check a pack for everyone in your family at once.",
+  "homeHeroTitle": "Is this food right for us?",
   "homeLabelBody": "No barcode, or a product we don't know yet? Photograph the label.",
+  "homeLabelPhoto": "Label photo",
   "homeLabelTitle": "Photograph a label",
   "homeManualBody": "Type the nutrition facts from the pack yourself.",
+  "homeQuickActions": "Quick actions",
   "homeQuickAddMember": "Add family member",
   "homeQuickCompare": "Compare",
   "homeQuickLogFood": "Log food",
@@ -761,6 +770,7 @@
   "homeRecentEmptyBody": "Products you check will show up here.",
   "homeRecentEmptyTitle": "No scans yet",
   "homeRecentTitle": "Recent scans",
+  "homeScanBarcode": "Scan barcode",
   "homeScanBody": "Use your camera, or type the number under the barcode.",
   "homeScanCta": "Scan a product",
   "homeSubtitle": "What would you like to check today?",
@@ -972,6 +982,7 @@
   "membersGoalWeightLoss": "Lose weight",
   "membersIncompleteBirthYear": "Add a year of birth to complete this profile",
   "membersLimitReached": "You have 10 family members, the most you can add.",
+  "membersProfileIncomplete": "Profile incomplete: add the year of birth",
   "membersRelationChild": "Child",
   "membersRelationOther": "Other",
   "membersRelationParent": "Parent",
@@ -1166,6 +1177,7 @@
   "navProtein": "Protein",
   "navScan": "Scan",
   "navSearch": "Search",
+  "navYouAndMore": "You & more",
   "notfoundGoToLabel": "We don't know this product yet — photograph its label",
   "nutrientCarbsG": "carbohydrate",
   "nutrientEnergyKcal": "energy (calories)",
@@ -1208,6 +1220,12 @@
   "profileGroupDanger": "Danger zone",
   "profileGroupPreferences": "Preferences",
   "profileGroupPrivacy": "Privacy",
+  "profileHubConsents": "Consents",
+  "profileHubConsentsBody": "What you agreed to, and changing it",
+  "profileHubFeatures": "All features",
+  "profileHubPrivacyTerms": "Privacy and terms",
+  "profileHubQuickAdd": "Quick add",
+  "profileHubSettings": "Settings",
   "profilePrivacyTitle": "Privacy and consent",
   "profileTitle": "Profile",
   "proteinComparePriceScoop": "Price per scoop",
@@ -1601,6 +1619,18 @@
       }
     }
   },
+  "resultGlanceChip": "{name}: {status}",
+  "@resultGlanceChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "resultGlanceTitle": "Family at a glance",
   "resultGrade": "Nutri-Score {grade}",
   "@resultGrade": {
     "placeholders": {
@@ -1613,9 +1643,18 @@
   "resultIngredients": "Ingredients",
   "resultLoadingTitle": "Checking it for your family…",
   "resultMembersTitle": "For your family",
+  "resultMoreActions": "More options",
   "resultNoIngredients": "Ingredients not available",
   "resultNotOnLabel": "Not on the label",
   "resultNutritionTitle": "Nutrition per 100 g/ml",
+  "resultProductPhoto": "Photo of {name}",
+  "@resultProductPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "resultScanAnother": "Scan another product",
   "resultSuitsJump": "{name}: {status}. Go to the result",
   "@resultSuitsJump": {

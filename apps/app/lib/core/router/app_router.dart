@@ -66,6 +66,7 @@ class _AuthRefresh extends ChangeNotifier {
 /// goodbye page, and adding a family member from the family follow-up.
 const _typesExempt = {
   '/profile',
+  '/profile/consents',
   '/terms',
   '/consent',
   '/goodbye',
@@ -236,6 +237,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'guide',
                     builder: (_, _) => const GuideSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'consents',
+                    builder: (_, _) => const ConsentsPage(),
                   ),
                 ],
               ),

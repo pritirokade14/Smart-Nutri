@@ -1599,7 +1599,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyToday => 'Today';
 
   @override
+  String get homeActionsAddMember => 'Add member';
+
+  @override
+  String get homeActionsCompare => 'Compare';
+
+  @override
+  String get homeActionsLogFood => 'Log food';
+
+  @override
+  String get homeActionsLogWeight => 'Log weight';
+
+  @override
   String get homeAddMemberShort => 'Add';
+
+  @override
+  String get homeAddShort => 'Add';
 
   @override
   String get homeCardsAllergyCheckAddCta => 'Add allergies';
@@ -1704,8 +1719,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFocusChangeLabel => 'Change your focus';
 
   @override
+  String get homeHeroBody =>
+      'Check a pack for everyone in your family at once.';
+
+  @override
+  String get homeHeroTitle => 'Is this food right for us?';
+
+  @override
   String get homeLabelBody =>
       'No barcode, or a product we don\'t know yet? Photograph the label.';
+
+  @override
+  String get homeLabelPhoto => 'Label photo';
 
   @override
   String get homeLabelTitle => 'Photograph a label';
@@ -1713,6 +1738,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeManualBody =>
       'Type the nutrition facts from the pack yourself.';
+
+  @override
+  String get homeQuickActions => 'Quick actions';
 
   @override
   String get homeQuickAddMember => 'Add family member';
@@ -1737,6 +1765,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeRecentTitle => 'Recent scans';
+
+  @override
+  String get homeScanBarcode => 'Scan barcode';
 
   @override
   String get homeScanBody =>
@@ -2136,6 +2167,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get membersLimitReached =>
       'You have 10 family members, the most you can add.';
+
+  @override
+  String get membersProfileIncomplete =>
+      'Profile incomplete: add the year of birth';
 
   @override
   String get membersRelationChild => 'Child';
@@ -2660,6 +2695,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSearch => 'Search';
 
   @override
+  String get navYouAndMore => 'You & more';
+
+  @override
   String get notfoundGoToLabel =>
       'We don\'t know this product yet — photograph its label';
 
@@ -2754,6 +2792,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileGroupPrivacy => 'Privacy';
+
+  @override
+  String get profileHubConsents => 'Consents';
+
+  @override
+  String get profileHubConsentsBody => 'What you agreed to, and changing it';
+
+  @override
+  String get profileHubFeatures => 'All features';
+
+  @override
+  String get profileHubPrivacyTerms => 'Privacy and terms';
+
+  @override
+  String get profileHubQuickAdd => 'Quick add';
+
+  @override
+  String get profileHubSettings => 'Settings';
 
   @override
   String get profilePrivacyTitle => 'Privacy and consent';
@@ -3166,6 +3222,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String resultGlanceChip(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
+  String get resultGlanceTitle => 'Family at a glance';
+
+  @override
   String resultGrade(String grade) {
     return 'Nutri-Score $grade';
   }
@@ -3183,6 +3247,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultMembersTitle => 'For your family';
 
   @override
+  String get resultMoreActions => 'More options';
+
+  @override
   String get resultNoIngredients => 'Ingredients not available';
 
   @override
@@ -3190,6 +3257,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultNutritionTitle => 'Nutrition per 100 g/ml';
+
+  @override
+  String resultProductPhoto(String name) {
+    return 'Photo of $name';
+  }
 
   @override
   String get resultScanAnother => 'Scan another product';
