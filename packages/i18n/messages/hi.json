@@ -97,6 +97,19 @@
       "today_targets": {
         "title": "आज"
       }
+    },
+    "hero_title": "क्या यह खाना हमारे लिए सही है?",
+    "hero_body": "एक ही बार में पूरे परिवार के लिए पैक जाँचें।",
+    "scan_barcode": "बारकोड स्कैन करें",
+    "label_photo": "लेबल की फ़ोटो",
+    "quick_actions": "झटपट काम",
+    "checking_for": "इनके लिए जाँच",
+    "add_short": "जोड़ें",
+    "actions": {
+      "log_food": "खाना दर्ज करें",
+      "add_member": "सदस्य जोड़ें",
+      "compare": "तुलना करें",
+      "log_weight": "वज़न दर्ज करें"
     }
   },
   "verdict": {
@@ -376,7 +389,11 @@
     "members_title": "आपके परिवार के लिए",
     "family_title": "आपके परिवार के लिए",
     "nutrition_title": "प्रति 100 ग्राम/मि.ली. पोषण",
-    "not_on_label": "लेबल पर नहीं"
+    "not_on_label": "लेबल पर नहीं",
+    "glance_title": "परिवार एक नज़र में",
+    "glance_chip": "{name}: {status}",
+    "more_actions": "और विकल्प",
+    "product_photo": "{name} की फ़ोटो"
   },
   "product": {
     "public_cta": "अपने परिवार के लिए जाँचें",
@@ -557,7 +574,8 @@
       "build_muscle_adults_only": "मांसपेशियाँ बनाना वयस्कों (18 वर्ष और उससे अधिक) का लक्ष्य है। इस सदस्य के लिए कोई दूसरा लक्ष्य चुनें।"
     },
     "born": "जन्म वर्ष {year}",
-    "limit_reached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।"
+    "limit_reached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।",
+    "profile_incomplete": "प्रोफ़ाइल अधूरी है: जन्म का साल जोड़ें"
   },
   "consent": {
     "health_data": {
@@ -622,7 +640,8 @@
     "search": "खोजें",
     "more": "और",
     "how_we_score": "हम स्कोर कैसे देते हैं",
-    "diary": "डायरी"
+    "diary": "डायरी",
+    "you_and_more": "आप और बाकी"
   },
   "language": {
     "label": "भाषा",
@@ -677,7 +696,15 @@
     "coming_soon_title": "सेटिंग्स जल्द आ रही हैं",
     "coming_soon_body": "भाषा, गोपनीयता और खाते की सेटिंग्स यहाँ दिखेंगी।",
     "privacy_title": "गोपनीयता और सहमति",
-    "give_consent": "सहमति दें"
+    "give_consent": "सहमति दें",
+    "hub": {
+      "features": "सभी सुविधाएँ",
+      "quick_add": "झटपट जोड़ें",
+      "settings": "सेटिंग्स",
+      "consents": "सहमतियाँ",
+      "consents_body": "आपने किस बात की सहमति दी है, और उसे बदलना",
+      "privacy_terms": "गोपनीयता और शर्तें"
+    }
   },
   "meals": {
     "log": {

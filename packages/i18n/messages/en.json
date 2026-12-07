@@ -97,6 +97,19 @@
       "today_targets": {
         "title": "Today"
       }
+    },
+    "hero_title": "Is this food right for us?",
+    "hero_body": "Check a pack for everyone in your family at once.",
+    "scan_barcode": "Scan barcode",
+    "label_photo": "Label photo",
+    "quick_actions": "Quick actions",
+    "checking_for": "Checking for",
+    "add_short": "Add",
+    "actions": {
+      "log_food": "Log food",
+      "add_member": "Add member",
+      "compare": "Compare",
+      "log_weight": "Log weight"
     }
   },
   "verdict": {
@@ -376,7 +389,11 @@
     "members_title": "For your family",
     "family_title": "For your family",
     "nutrition_title": "Nutrition per 100 g/ml",
-    "not_on_label": "Not on the label"
+    "not_on_label": "Not on the label",
+    "glance_title": "Family at a glance",
+    "glance_chip": "{name}: {status}",
+    "more_actions": "More options",
+    "product_photo": "Photo of {name}"
   },
   "product": {
     "public_cta": "Check it for your family",
@@ -557,7 +574,8 @@
       "build_muscle_adults_only": "Build muscle is a goal for adults (18 and over). Pick another goal for this member."
     },
     "born": "Born {year}",
-    "limit_reached": "You have 10 family members, the most you can add."
+    "limit_reached": "You have 10 family members, the most you can add.",
+    "profile_incomplete": "Profile incomplete: add the year of birth"
   },
   "consent": {
     "health_data": {
@@ -622,7 +640,8 @@
     "search": "Search",
     "more": "More",
     "how_we_score": "How we score",
-    "diary": "Diary"
+    "diary": "Diary",
+    "you_and_more": "You & more"
   },
   "language": {
     "label": "Language",
@@ -677,7 +696,15 @@
     "coming_soon_title": "Settings are coming soon",
     "coming_soon_body": "Language, privacy and account settings will appear here.",
     "privacy_title": "Privacy and consent",
-    "give_consent": "Agree"
+    "give_consent": "Agree",
+    "hub": {
+      "features": "All features",
+      "quick_add": "Quick add",
+      "settings": "Settings",
+      "consents": "Consents",
+      "consents_body": "What you agreed to, and changing it",
+      "privacy_terms": "Privacy and terms"
+    }
   },
   "meals": {
     "log": {
