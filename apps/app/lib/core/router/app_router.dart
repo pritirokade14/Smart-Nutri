@@ -299,7 +299,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/search',
         builder: (_, state) {
           final q = discoveryQuery(state.uri.queryParameters);
-          return SearchScreen(compareWith: q.a, memberId: q.memberId);
+          return SearchScreen(
+            compareWith: q.a,
+            memberId: q.memberId,
+            pick: state.uri.queryParameters['pick'] == '1',
+          );
         },
       ),
       GoRoute(

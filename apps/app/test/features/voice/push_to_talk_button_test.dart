@@ -228,6 +228,44 @@ void main() {
     expect(find.text(_l.commonDisclaimer), findsOneWidget);
   });
 
+  testWidgets('a semantic tap starts, and the next one sends', (t) async {
+    final sem = t.ensureSemantics();
+    final recorder = FakeRecorder();
+    final player = FakePlayer();
+    final repo = FakeVoiceRepository(() => voiceAnswerFixture('answer_avoid'));
+    await t.pumpWidget(
+      _wrap(
+        const Scaffold(
+          body: Center(
+            child: PushToTalkButton(
+              target: VoiceTarget(
+                memberId: 'm1',
+                productId: 'p1',
+                language: 'en',
+              ),
+            ),
+          ),
+        ),
+        [
+          micPermissionProvider.overrideWithValue(FakeMic()),
+          voiceRecorderProvider.overrideWith((ref) => recorder),
+          voicePlayerProvider.overrideWith((ref) => player),
+          voiceRepositoryProvider.overrideWithValue(repo),
+          recordingPathProvider.overrideWithValue(tempRecordingPath),
+        ],
+      ),
+    );
+    final button = find.semantics.byLabel(_l.voiceButtonHold);
+    t.semantics.tap(button);
+    await t.pump();
+    await t.pump();
+    expect(find.text(_l.voiceRecording), findsOneWidget);
+    t.semantics.tap(find.semantics.byLabel(_l.voiceRecording));
+    await t.pumpAndSettle();
+    expect(repo.asks, hasLength(1));
+    sem.dispose();
+  });
+
   testWidgets('sliding away cancels the recording', (t) async {
     final recorder = FakeRecorder();
     final repo = FakeVoiceRepository(() => voiceAnswerFixture('answer_avoid'));

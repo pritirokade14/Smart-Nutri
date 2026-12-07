@@ -98,64 +98,76 @@ class _ProteinBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final day = (memberId: member.id, period: SummaryPeriod.day);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        SnTokens.space4,
-        SnTokens.space2,
-        SnTokens.space4,
-        SnTokens.space6,
-      ),
-      children: [
-        if (members.length > 1) ...[
-          Wrap(
-            spacing: SnTokens.space2,
-            runSpacing: SnTokens.space2,
-            children: [
-              for (final m in members)
-                ChoiceChip(
-                  key: ProteinScreen.memberKey(m.id),
-                  label: Text(memberOutLabel(l10n, m)),
-                  selected: m.id == member.id,
-                  onSelected: (_) =>
-                      ref.read(proteinMemberProvider.notifier).select(m.id),
-                ),
-            ],
-          ),
-          const SizedBox(height: SnTokens.space3),
-        ],
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(SnTokens.space4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(mealSummaryProvider(day));
+        try {
+          await ref.read(mealSummaryProvider(day).future);
+        } catch (_) {
+          // The error state shows it.
+        }
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(
+          SnTokens.space4,
+          SnTokens.space2,
+          SnTokens.space4,
+          SnTokens.space6,
+        ),
+        children: [
+          if (members.length > 1) ...[
+            Wrap(
+              spacing: SnTokens.space2,
+              runSpacing: SnTokens.space2,
               children: [
-                SectionHeader(
-                  title: l10n.summaryTitleDay,
-                  icon: Icons.today_rounded,
-                ),
-                ref
-                    .watch(mealSummaryProvider(day))
-                    .when(
-                      skipLoadingOnRefresh: false,
-                      loading: () => const LoadingSkeleton(lines: 2),
-                      error: (e, _) => ErrorState(
-                        message: _failureText(l10n, e),
-                        onRetry: () => ref.invalidate(mealSummaryProvider(day)),
-                      ),
-                      data: (s) => ProteinProgress(
-                        summary: s,
-                        onAddDetails: () =>
-                            context.push('/family/${member.id}'),
-                      ),
-                    ),
-                SummaryNote(text: l10n.proteinKidneyNote),
+                for (final m in members)
+                  ChoiceChip(
+                    key: ProteinScreen.memberKey(m.id),
+                    label: Text(memberOutLabel(l10n, m)),
+                    selected: m.id == member.id,
+                    onSelected: (_) =>
+                        ref.read(proteinMemberProvider.notifier).select(m.id),
+                  ),
               ],
             ),
+            const SizedBox(height: SnTokens.space3),
+          ],
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(SnTokens.space4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SectionHeader(
+                    title: l10n.summaryTitleDay,
+                    icon: Icons.today_rounded,
+                  ),
+                  ref
+                      .watch(mealSummaryProvider(day))
+                      .when(
+                        skipLoadingOnRefresh: false,
+                        loading: () => const LoadingSkeleton(lines: 2),
+                        error: (e, _) => ErrorState(
+                          message: _failureText(l10n, e),
+                          onRetry: () =>
+                              ref.invalidate(mealSummaryProvider(day)),
+                        ),
+                        data: (s) => ProteinProgress(
+                          summary: s,
+                          onAddDetails: () =>
+                              context.push('/family/${member.id}'),
+                        ),
+                      ),
+                  SummaryNote(text: l10n.proteinKidneyNote),
+                ],
+              ),
+            ),
           ),
-        ),
-        ProteinSwaps(member: member),
-        const DisclaimerFooter(),
-      ],
+          ProteinSwaps(member: member),
+          const DisclaimerFooter(),
+        ],
+      ),
     );
   }
 }

@@ -85,6 +85,25 @@ void main() {
     expect(env.diary.dayDates, [null]); // today: the API decides the date
   });
 
+  testWidgets('the kcal sits inside the energy ring, which has filled', (
+    t,
+  ) async {
+    await pumpDiary(t, DiaryEnv());
+    final text = find.text(en.diaryLeft('1258.8 kcal'));
+    expect(
+      find.ancestor(of: text, matching: find.byType(FittedBox)),
+      findsOneWidget,
+    );
+    final ring = find.byKey(DiaryRings.ringKey(RingNutrient.energy));
+    final bar = t.widget<CircularProgressIndicator>(
+      find.descendant(
+        of: ring,
+        matching: find.byType(CircularProgressIndicator),
+      ),
+    );
+    expect(bar.value, greaterThan(0));
+  });
+
   testWidgets('over renders neutral with the absolute value', (t) async {
     await pumpDiary(t, DiaryEnv(day: 'day_over_energy'));
     final over = find.byKey(DiaryRings.overKey(RingNutrient.energy));

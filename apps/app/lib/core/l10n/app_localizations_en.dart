@@ -275,6 +275,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComingSoon => 'Coming soon';
 
   @override
+  String get commonDecreaseAmount => 'Decrease amount';
+
+  @override
   String get commonDisclaimer => 'Information, not medical advice.';
 
   @override
@@ -282,6 +285,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonGoHome => 'Go to the home page';
+
+  @override
+  String get commonIncreaseAmount => 'Increase amount';
 
   @override
   String get commonLoading => 'Loading…';
@@ -315,6 +321,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareBetterUnknown => 'Cannot compare: missing on a label';
 
   @override
+  String get comparePickBoth => 'Choose two products to see them side by side.';
+
+  @override
   String get comparePickSecond => 'Choose a product to compare with';
 
   @override
@@ -337,6 +346,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'Sugars (per 100 g/ml)';
+
+  @override
+  String get compareSlotA => 'Product A';
+
+  @override
+  String get compareSlotB => 'Product B';
+
+  @override
+  String get compareSlotChange => 'Change';
+
+  @override
+  String get compareSlotChoose => 'Choose a product';
 
   @override
   String get compareTitle => 'Compare';
@@ -456,6 +477,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmIngredients => 'Ingredients';
+
+  @override
+  String get confirmLabelPhoto =>
+      'Your label photo. Tap to enlarge and check the values against it.';
 
   @override
   String get confirmLeaveBlankHint => 'Leave blank if it isn\'t printed';
@@ -686,6 +711,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diaryAdd => 'Add food';
+
+  @override
+  String get diaryAddRecentFavourites => 'Recent and favourites';
 
   @override
   String get diaryAddShort => '+ Add';
@@ -2070,6 +2098,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersFormSectionAbout => 'About them';
 
   @override
+  String get membersFormSectionGoalBody => 'Goal and body';
+
+  @override
   String get membersFormSectionHealth => 'Health and allergies';
 
   @override
@@ -3186,6 +3217,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No camera found. You can type the barcode instead.';
 
   @override
+  String get scanHoldSteady => 'Hold steady';
+
+  @override
   String get scanInvalid =>
       'Enter the 8, 12, 13 or 14 digits under the barcode.';
 
@@ -3220,6 +3254,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanTitle => 'Scan a barcode';
+
+  @override
+  String get scanTorchOff => 'Turn the torch off';
+
+  @override
+  String get scanTorchOn => 'Turn the torch on';
 
   @override
   String get searchHint =>
@@ -4267,6 +4307,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceButtonHoldFor(String name) {
     return 'Hold to ask, $name';
   }
+
+  @override
+  String get voiceButtonTapStart => 'Tap to start asking';
+
+  @override
+  String get voiceButtonTapStop => 'Tap to stop and send';
 
   @override
   String voiceElapsed(String seconds) {

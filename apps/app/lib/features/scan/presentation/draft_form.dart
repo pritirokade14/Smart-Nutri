@@ -404,7 +404,10 @@ class DraftFormState extends State<DraftForm> {
       padding: on ? const EdgeInsets.all(SnTokens.space1) : EdgeInsets.zero,
       decoration: on
           ? BoxDecoration(
-              border: Border.all(color: SnTokens.verdictCaution, width: 2),
+              border: Border.all(
+                color: SnColors.of(context).verdictCaution,
+                width: 2,
+              ),
               borderRadius: BorderRadius.circular(SnTokens.radiusMd),
             )
           : null,
@@ -418,7 +421,7 @@ class DraftFormState extends State<DraftForm> {
           child: Text(
             l10n.confirmChooseRequired,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: SnTokens.verdictCaution,
+              color: SnColors.of(context).verdictCaution,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -658,6 +661,77 @@ class DraftFormState extends State<DraftForm> {
       );
 
   /// A titled card grouping related fields. Layout only.
+  /// The nutrient inputs: two columns on a wide screen at normal text
+  /// size, one column otherwise. The sodium unit picker (when shown) spans
+  /// the full width.
+  Widget _nutrientFields(AppLocalizations l10n) {
+    Widget field(String f) => _numberField(
+      f,
+      _shown[f]!,
+      suffix: f == 'sodium_mg' && _unitPickerShown ? _sodiumSuffix(l10n) : null,
+    );
+    final sodiumPicker = _chips<ProductCreateSodiumUnit>(
+      title: l10n.confirmSodiumUnit,
+      keyPrefix: 'sodium_unit',
+      requiredChoice: true,
+      selected: _sodiumUnit,
+      onSelected: (v) => _sodiumUnit = v,
+      options: [
+        (ProductCreateSodiumUnit.mg, 'mg', l10n.confirmSodiumUnitOptionMg),
+        (ProductCreateSodiumUnit.g, 'g', l10n.confirmSodiumUnitOptionG),
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final twoCols =
+            box.maxWidth >= 296 &&
+            MediaQuery.textScalerOf(context).scale(1) <= 1.15;
+        if (!twoCols) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final f in formNutrientFields) ...[
+                field(f),
+                if (f == 'sodium_mg' && _unitPickerShown) sodiumPicker,
+              ],
+            ],
+          );
+        }
+        final w = (box.maxWidth - SnTokens.space3) / 2;
+        final rows = <Widget>[];
+        final pending = <Widget>[];
+        void flush() {
+          if (pending.isEmpty) return;
+          rows.add(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < pending.length; i++) ...[
+                  if (i > 0) const SizedBox(width: SnTokens.space3),
+                  SizedBox(width: w, child: pending[i]),
+                ],
+              ],
+            ),
+          );
+          pending.clear();
+        }
+
+        for (final f in formNutrientFields) {
+          pending.add(field(f));
+          if (pending.length == 2 || (f == 'sodium_mg' && _unitPickerShown)) {
+            flush();
+            if (f == 'sodium_mg' && _unitPickerShown) rows.add(sodiumPicker);
+          }
+        }
+        flush();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: rows,
+        );
+      },
+    );
+  }
+
   Widget _section({
     required String title,
     required IconData icon,
@@ -690,12 +764,12 @@ class DraftFormState extends State<DraftForm> {
     final colors = SnColors.of(context);
     final serving = _serving.value;
     final servingBox = _scan && _confirmFields.contains('serving_size_g');
-    return SingleChildScrollView(
+    final scroll = SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
         SnTokens.space4,
         SnTokens.space2,
         SnTokens.space4,
-        SnTokens.space6,
+        SnTokens.space4,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -797,7 +871,7 @@ class DraftFormState extends State<DraftForm> {
                           child: Text(
                             l10n.confirmWithheldHint,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: SnTokens.verdictCaution,
+                              color: colors.verdictCaution,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -835,35 +909,7 @@ class DraftFormState extends State<DraftForm> {
                 ),
               ),
               const SizedBox(height: SnTokens.space3),
-              for (final f in formNutrientFields) ...[
-                _numberField(
-                  f,
-                  _shown[f]!,
-                  suffix: f == 'sodium_mg' && _unitPickerShown
-                      ? _sodiumSuffix(l10n)
-                      : null,
-                ),
-                if (f == 'sodium_mg' && _unitPickerShown)
-                  _chips<ProductCreateSodiumUnit>(
-                    title: l10n.confirmSodiumUnit,
-                    keyPrefix: 'sodium_unit',
-                    requiredChoice: true,
-                    selected: _sodiumUnit,
-                    onSelected: (v) => _sodiumUnit = v,
-                    options: [
-                      (
-                        ProductCreateSodiumUnit.mg,
-                        'mg',
-                        l10n.confirmSodiumUnitOptionMg,
-                      ),
-                      (
-                        ProductCreateSodiumUnit.g,
-                        'g',
-                        l10n.confirmSodiumUnitOptionG,
-                      ),
-                    ],
-                  ),
-              ],
+              _nutrientFields(l10n),
             ],
           ),
           _section(
@@ -929,29 +975,47 @@ class DraftFormState extends State<DraftForm> {
               ),
             ],
           ),
-          const SizedBox(height: SnTokens.space2),
-          FilledButton(
-            key: const Key('save'),
-            onPressed: _canSave && !widget.saving
-                ? () => widget.onSave(_body())
-                : null,
-            child: widget.saving
-                ? const SizedBox.square(
-                    dimension: SnTokens.fontSizeLg,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.check_rounded),
-                      const SizedBox(width: SnTokens.space2),
-                      Flexible(child: Text(l10n.confirmSave)),
-                    ],
-                  ),
-          ),
           ...widget.footer,
         ],
       ),
+    );
+    // The Save button stays visible while the form scrolls.
+    return Column(
+      children: [
+        Expanded(child: scroll),
+        Material(
+          elevation: 8,
+          color: Theme.of(context).colorScheme.surface,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(SnTokens.space3),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  key: const Key('save'),
+                  onPressed: _canSave && !widget.saving
+                      ? () => widget.onSave(_body())
+                      : null,
+                  child: widget.saving
+                      ? const SizedBox.square(
+                          dimension: SnTokens.fontSizeLg,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.check_rounded),
+                            const SizedBox(width: SnTokens.space2),
+                            Flexible(child: Text(l10n.confirmSave)),
+                          ],
+                        ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

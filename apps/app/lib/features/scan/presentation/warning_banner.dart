@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/sn_colors.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../domain/draft_warnings.dart';
 
@@ -70,12 +71,12 @@ class WarningBanner extends StatelessWidget {
 
   bool get prominent => _prominentCodes.contains(warning.code);
 
-  Color get color => SnTokens.verdictCaution;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    // The palette's own caution colour, so dark mode gets the dark token.
+    final color = SnColors.of(context).verdictCaution;
     final field = warning.field;
     final label = field == null ? null : fieldLabel(l10n, field);
     return Container(

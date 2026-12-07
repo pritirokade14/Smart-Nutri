@@ -276,6 +276,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get commonComingSoon => 'लवकरच येत आहे';
 
   @override
+  String get commonDecreaseAmount => 'प्रमाण कमी करा';
+
+  @override
   String get commonDisclaimer => 'ही माहिती आहे, वैद्यकीय सल्ला नाही.';
 
   @override
@@ -283,6 +286,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get commonGoHome => 'मुख्य पानावर जा';
+
+  @override
+  String get commonIncreaseAmount => 'प्रमाण वाढवा';
 
   @override
   String get commonLoading => 'लोड होत आहे…';
@@ -317,6 +323,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'तुलना करता येत नाही: एखाद्या लेबलवर हे मूल्य नाही';
 
   @override
+  String get comparePickBoth =>
+      'दोन उत्पादने शेजारी पाहण्यासाठी दोन उत्पादने निवडा.';
+
+  @override
   String get comparePickSecond => 'तुलनेसाठी एक उत्पादन निवडा';
 
   @override
@@ -339,6 +349,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'साखर (प्रति 100 ग्रॅम/मि.ली.)';
+
+  @override
+  String get compareSlotA => 'उत्पादन A';
+
+  @override
+  String get compareSlotB => 'उत्पादन B';
+
+  @override
+  String get compareSlotChange => 'बदला';
+
+  @override
+  String get compareSlotChoose => 'उत्पादन निवडा';
 
   @override
   String get compareTitle => 'तुलना करा';
@@ -458,6 +480,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get confirmIngredients => 'घटक';
+
+  @override
+  String get confirmLabelPhoto =>
+      'तुमच्या लेबलचा फोटो. मोठा करण्यासाठी स्पर्श करा आणि मूल्ये त्याच्याशी जुळवून पहा.';
 
   @override
   String get confirmLeaveBlankHint => 'छापलेले नसेल तर रिकामे ठेवा';
@@ -690,6 +716,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get diaryAdd => 'खाणे जोडा';
+
+  @override
+  String get diaryAddRecentFavourites => 'अलीकडील आणि आवडते';
 
   @override
   String get diaryAddShort => '+ जोडा';
@@ -2074,6 +2103,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get membersFormSectionAbout => 'त्यांच्याबद्दल';
 
   @override
+  String get membersFormSectionGoalBody => 'ध्येय आणि शरीर';
+
+  @override
   String get membersFormSectionHealth => 'आरोग्य आणि ॲलर्जी';
 
   @override
@@ -3197,6 +3229,9 @@ class AppLocalizationsMr extends AppLocalizations {
       'कॅमेरा सापडला नाही. तुम्ही बारकोड टाइप करू शकता.';
 
   @override
+  String get scanHoldSteady => 'फोन स्थिर धरा';
+
+  @override
   String get scanInvalid => 'बारकोडखालील 8, 12, 13 किंवा 14 अंक टाका.';
 
   @override
@@ -3230,6 +3265,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get scanTitle => 'बारकोड स्कॅन करा';
+
+  @override
+  String get scanTorchOff => 'टॉर्च बंद करा';
+
+  @override
+  String get scanTorchOn => 'टॉर्च चालू करा';
 
   @override
   String get searchHint =>
@@ -4279,6 +4320,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String voiceButtonHoldFor(String name) {
     return 'विचारण्यासाठी दाबून ठेवा, $name';
   }
+
+  @override
+  String get voiceButtonTapStart => 'विचारणे सुरू करण्यासाठी स्पर्श करा';
+
+  @override
+  String get voiceButtonTapStop => 'थांबवून पाठवण्यासाठी स्पर्श करा';
 
   @override
   String voiceElapsed(String seconds) {
