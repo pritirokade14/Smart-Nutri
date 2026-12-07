@@ -17,6 +17,10 @@ vi.mock("next-intl/server", () => ({
 vi.mock("next/headers", () => ({
   cookies: async () => ({ has: () => cookie.seen }),
 }));
+// The motion and 3D islands load in the browser only.
+vi.mock("@/features/landing/components/LandingClient", () => ({
+  LandingClient: () => null,
+}));
 
 beforeAll(() => {
   vi.stubGlobal(

@@ -7,6 +7,7 @@ import type { Translator } from "@/features/analysis/lib/reasons";
 import { Demo } from "@/features/landing/components/Demo";
 import { Goals } from "@/features/landing/components/Goals";
 import { Hero } from "@/features/landing/components/Hero";
+import { LandingClient } from "@/features/landing/components/LandingClient";
 import {
   Claims,
   Cta,
@@ -15,7 +16,7 @@ import {
   Steps,
   Trust,
 } from "@/features/landing/components/Sections";
-import { demoView } from "@/features/landing/data/content";
+import { demoView, heroLabel } from "@/features/landing/data/content";
 import { INTRO_COOKIE } from "@/features/landing/lib/intro";
 import "@/features/landing/landing.css";
 import { localeAlternates, metadataBase } from "@/lib/seo";
@@ -41,7 +42,8 @@ export async function generateMetadata({
 // account, no personal data. The example verdicts are the shared test
 // fixtures (packages/test-fixtures), rendered as the engine produced them.
 // Server-rendered sections with client islands: the demo and the goal
-// panels (interactive).
+// panels (interactive), and LandingClient, which lazy-loads the motion
+// (GSAP, Lenis) and the 3D stage (three.js) after hydration.
 export default function LandingPage({ params }: { params: Params }) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -49,6 +51,7 @@ export default function LandingPage({ params }: { params: Params }) {
   const lang = useLocale();
   const intro = !use(cookies()).has(INTRO_COOKIE);
   const demo = demoView(t, lang);
+  const label = heroLabel(t);
   return (
     <main className="lp" data-intro={intro ? "" : undefined}>
       {intro ? <IntroLoader /> : null}
@@ -60,6 +63,15 @@ export default function LandingPage({ params }: { params: Params }) {
       <Portal />
       <Trust locale={locale} />
       <Cta locale={locale} />
+      <LandingClient
+        intro={intro}
+        label={label}
+        packs={demo.products.map((p) => ({
+          id: p.id,
+          name: p.packName,
+          claim: p.packClaim,
+        }))}
+      />
     </main>
   );
 }
