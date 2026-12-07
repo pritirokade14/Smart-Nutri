@@ -32,7 +32,7 @@ String destinationLabel(AppLocalizations l, String key) => switch (key) {
   'protein' => l.navProtein,
   'compare' => l.navCompare,
   'search' => l.navSearch,
-  'profile' => l.navProfile,
+  'profile' => l.navYouAndMore,
   'how_we_score' => l.navHowWeScore,
   _ => key,
 };
@@ -46,7 +46,8 @@ IconData destinationIcon(String key, {bool selected = false}) => switch (key) {
     selected ? Icons.fitness_center_rounded : Icons.fitness_center_outlined,
   'compare' => Icons.compare_arrows_rounded,
   'search' => Icons.search_rounded,
-  'profile' => selected ? Icons.person_rounded : Icons.person_outline_rounded,
+  'profile' =>
+    selected ? Icons.account_circle_rounded : Icons.account_circle_outlined,
   _ => Icons.rule_rounded,
 };
 

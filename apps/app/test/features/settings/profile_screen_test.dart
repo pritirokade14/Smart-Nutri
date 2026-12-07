@@ -115,7 +115,7 @@ Future<_Harness> _openProfile(WidgetTester t) async {
     ),
   );
   await t.pumpAndSettle();
-  await t.tap(find.text(l10nFor('en').navProfile));
+  await t.tap(find.text(l10nFor('en').navYouAndMore));
   await t.pumpAndSettle();
   expect(find.byType(ProfileScreen), findsOneWidget);
   return h;
