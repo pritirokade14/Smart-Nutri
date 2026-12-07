@@ -470,16 +470,18 @@ class _CompareRow extends StatelessWidget {
       BetterSide.same => l10n.compareBetterSame,
       _ => l10n.compareBetterUnknown,
     };
-    Widget cell(String side, Widget value) => Row(
+    // A Wrap, so the chip drops under the value when the column is narrow.
+    Widget cell(String side, Widget value) => Wrap(
+      spacing: SnTokens.space2,
+      runSpacing: SnTokens.space1,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Flexible(child: value),
-        if (better.json == side) ...[
-          const SizedBox(width: SnTokens.space2),
+        value,
+        if (better.json == side)
           _BetterChip(
             key: Key('compare-better-$side-$rowKey'),
             semantics: side == 'a' ? l10n.compareBetterA : l10n.compareBetterB,
           ),
-        ],
       ],
     );
     return Container(
