@@ -552,7 +552,9 @@
       "height_invalid": "Enter a height between 30 and 250 cm, or leave it blank.",
       "weight_invalid": "Enter a weight between 2 and 300 kg, or leave it blank.",
       "allergen_invalid": "An allergy must be 2 to 40 characters.",
-      "remove_allergy": "Remove {allergen}"
+      "remove_allergy": "Remove {allergen}",
+      "section_about": "About them",
+      "section_health": "Health and allergies"
     },
     "relation": {
       "self": "You",
@@ -574,7 +576,9 @@
       "build_muscle_adults_only": "Build muscle is a goal for adults (18 and over). Pick another goal for this member."
     },
     "born": "Born {year}",
-    "limit_reached": "You have 10 family members, the most you can add."
+    "limit_reached": "You have 10 family members, the most you can add.",
+    "incomplete_birth_year": "Add a year of birth to complete this profile",
+    "allergy_chip": "{allergen} allergy"
   },
   "consent": {
     "health_data": {

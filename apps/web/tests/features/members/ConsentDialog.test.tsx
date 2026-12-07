@@ -233,11 +233,12 @@ describe("MembersList", () => {
         `${en.members.relation.parent} · ${en.members.born.replace("{year}", "1960")}`,
       ),
     ).toBeTruthy();
-    expect(
-      within(rows[1] as HTMLElement)
-        .getByRole("link", { name: en.members.edit })
-        .getAttribute("href"),
-    ).toBe("/en/members/00000000-0000-4000-8000-000000000002");
+    // The whole row is the edit target.
+    const link = within(rows[1] as HTMLElement).getByRole("link");
+    expect(link.textContent).toContain(en.members.edit);
+    expect(link.getAttribute("href")).toBe(
+      "/en/members/00000000-0000-4000-8000-000000000002",
+    );
     expect(
       screen.getByRole("link", { name: en.members.add }).getAttribute("href"),
     ).toBe("/en/members/new");

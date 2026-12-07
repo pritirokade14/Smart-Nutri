@@ -857,6 +857,14 @@
   "mealsSyncFailed": "कुछ चीज़ें लॉग में नहीं जुड़ पाईं। कृपया उन्हें फिर से दर्ज करें।",
   "mealsSyncing": "दर्ज की गई चीज़ें सिंक हो रही हैं…",
   "membersAdd": "परिवार का सदस्य जोड़ें",
+  "membersAllergyChip": "{allergen} से एलर्जी",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "जन्म वर्ष {year}",
   "@membersBorn": {
     "placeholders": {
@@ -938,6 +946,8 @@
     }
   },
   "membersFormSave": "सहेजें",
+  "membersFormSectionAbout": "उनके बारे में",
+  "membersFormSectionHealth": "सेहत और एलर्जी",
   "membersFormSex": "लिंग (वैकल्पिक)",
   "membersFormWeightInvalid": "2 से 300 किग्रा के बीच वज़न लिखें, या खाली छोड़ें।",
   "membersFormWeightKg": "वज़न (किग्रा, वैकल्पिक)",
@@ -946,6 +956,7 @@
   "membersGoalHealthyEating": "बेहतर खाना",
   "membersGoalWeightGain": "वज़न बढ़ाना",
   "membersGoalWeightLoss": "वज़न घटाना",
+  "membersIncompleteBirthYear": "प्रोफ़ाइल पूरी करने के लिए जन्म का वर्ष जोड़ें",
   "membersLimitReached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।",
   "membersRelationChild": "बच्चा",
   "membersRelationOther": "अन्य",

@@ -857,6 +857,14 @@
   "mealsSyncFailed": "काही गोष्टी नोंदीत जोडता आल्या नाहीत. कृपया त्या पुन्हा नोंदवा.",
   "mealsSyncing": "नोंदवलेल्या गोष्टी सिंक होत आहेत…",
   "membersAdd": "कुटुंबातील सदस्य जोडा",
+  "membersAllergyChip": "{allergen} ॲलर्जी",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "जन्म वर्ष {year}",
   "@membersBorn": {
     "placeholders": {
@@ -938,6 +946,8 @@
     }
   },
   "membersFormSave": "जतन करा",
+  "membersFormSectionAbout": "त्यांच्याबद्दल",
+  "membersFormSectionHealth": "आरोग्य आणि ॲलर्जी",
   "membersFormSex": "लिंग (ऐच्छिक)",
   "membersFormWeightInvalid": "2 ते 300 किलो दरम्यान वजन लिहा, किंवा रिकामे ठेवा.",
   "membersFormWeightKg": "वजन (किलो, ऐच्छिक)",
@@ -946,6 +956,7 @@
   "membersGoalHealthyEating": "चांगला आहार",
   "membersGoalWeightGain": "वजन वाढवणे",
   "membersGoalWeightLoss": "वजन कमी करणे",
+  "membersIncompleteBirthYear": "प्रोफाइल पूर्ण करण्यासाठी जन्मवर्ष जोडा",
   "membersLimitReached": "तुमच्या कुटुंबात 10 सदस्य आहेत, यापेक्षा जास्त जोडता येणार नाहीत.",
   "membersRelationChild": "मूल",
   "membersRelationOther": "इतर",

@@ -347,3 +347,6 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `home.focus`, `home.focus_change`, `home.focus_change_label`**: "Focus: {mode}" and its "Change" link (opens Profile). "फ़ोकस" / "फोकस" is a loanword; check whether "ध्यान" / "लक्ष" reads better.
 - [ ] **hi/mr `home.quick_title`, `home.quick.{log_food,add_member,compare,log_weight}`**: the four Home shortcuts. "झटपट काम" / "झटपट कामे" is a screen-reader heading only; check the action labels fit on two short lines.
 - [ ] **hi/mr `home.tips_title`**: "Good to know", heading of the Home tip row.
+- [ ] **hi/mr `members.allergy_chip`**: "{allergen} allergy", a chip on a Family row. Check "{allergen} से एलर्जी" / "{allergen} ॲलर्जी" with a typed allergy that is not on our list (shown as typed).
+- [ ] **hi/mr `members.incomplete_birth_year`**: a gentle nudge under a member with no year of birth. Check it reads as an invitation, not an error.
+- [ ] **hi/mr `members.form.section_about`, `members.form.section_health`**: section headings in the add and edit member form ("About them", "Health and allergies").
