@@ -695,12 +695,7 @@
   "historyThisWeek": "This week",
   "historyTitle": "History",
   "historyToday": "Today",
-  "homeActionsAddMember": "Add member",
-  "homeActionsCompare": "Compare",
-  "homeActionsLogFood": "Log food",
-  "homeActionsLogWeight": "Log weight",
   "homeAddMemberShort": "Add",
-  "homeAddShort": "Add",
   "homeCardsAllergyCheckAddCta": "Add allergies",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -761,7 +756,6 @@
   "homeLabelPhoto": "Label photo",
   "homeLabelTitle": "Photograph a label",
   "homeManualBody": "Type the nutrition facts from the pack yourself.",
-  "homeQuickActions": "Quick actions",
   "homeQuickAddMember": "Add family member",
   "homeQuickCompare": "Compare",
   "homeQuickLogFood": "Log food",
@@ -982,7 +976,6 @@
   "membersGoalWeightLoss": "Lose weight",
   "membersIncompleteBirthYear": "Add a year of birth to complete this profile",
   "membersLimitReached": "You have 10 family members, the most you can add.",
-  "membersProfileIncomplete": "Profile incomplete: add the year of birth",
   "membersRelationChild": "Child",
   "membersRelationOther": "Other",
   "membersRelationParent": "Parent",
@@ -1619,18 +1612,6 @@
       }
     }
   },
-  "resultGlanceChip": "{name}: {status}",
-  "@resultGlanceChip": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "resultGlanceTitle": "Family at a glance",
   "resultGrade": "Nutri-Score {grade}",
   "@resultGrade": {
     "placeholders": {

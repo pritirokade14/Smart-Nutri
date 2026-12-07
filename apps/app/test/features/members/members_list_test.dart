@@ -79,16 +79,18 @@ void main() {
       lessThan(t.getTopLeft(find.text('Asha')).dy),
     );
     expect(find.text(l.membersYouBadge), findsOneWidget);
-    // Allergies, conditions and the diet as separate chips.
+    // Allergies, conditions and the diet as separate chips. An allergy
+    // chip reads "<allergen> allergy", never a bare food name.
     for (final label in [
-      l.allergenPeanut,
-      'Kiwi',
+      l.membersAllergyChip(l.allergenPeanut),
+      l.membersAllergyChip('Kiwi'),
       l.conditionDiabetes,
       l.dietVeg,
       l.dietNonVeg,
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
+    expect(find.text(l.allergenPeanut), findsNothing);
     expect(find.byKey(MembersListScreen.addKey), findsOneWidget);
   });
 
@@ -142,7 +144,7 @@ void main() {
     expect(find.text(l.membersConsentWithdrawnNotice), findsOneWidget);
   });
 
-  testWidgets('initial avatars in a brand tint; "Profile incomplete" only '
+  testWidgets('initial avatars in a brand tint; the year-of-birth hint only '
       'without a year of birth', (t) async {
     final l = l10nFor('en');
     await pumpMembers(
@@ -169,9 +171,9 @@ void main() {
     for (final a in t.widgetList<CircleAvatar>(find.byType(CircleAvatar))) {
       expect(verdictColours, isNot(contains(a.backgroundColor)));
     }
-    expect(find.text(l.membersProfileIncomplete), findsOneWidget);
+    expect(find.text(l.membersIncompleteBirthYear), findsOneWidget);
     expect(
-      t.getTopLeft(find.text(l.membersProfileIncomplete)).dy,
+      t.getTopLeft(find.text(l.membersIncompleteBirthYear)).dy,
       greaterThan(t.getTopLeft(find.text('asha')).dy),
     );
   });

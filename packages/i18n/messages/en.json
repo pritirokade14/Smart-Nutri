@@ -117,15 +117,7 @@
     "hero_title": "Is this food right for us?",
     "hero_body": "Check a pack for everyone in your family at once.",
     "scan_barcode": "Scan barcode",
-    "label_photo": "Label photo",
-    "quick_actions": "Quick actions",
-    "add_short": "Add",
-    "actions": {
-      "log_food": "Log food",
-      "add_member": "Add member",
-      "compare": "Compare",
-      "log_weight": "Log weight"
-    }
+    "label_photo": "Label photo"
   },
   "verdict": {
     "status": {
@@ -415,8 +407,6 @@
     "suits_jump": "{name}: {status}. Go to the result",
     "facts_label": "Product facts",
     "loading_title": "Checking it for your family…",
-    "glance_title": "Family at a glance",
-    "glance_chip": "{name}: {status}",
     "more_actions": "More options",
     "product_photo": "Photo of {name}"
   },
@@ -605,8 +595,7 @@
     "born": "Born {year}",
     "limit_reached": "You have 10 family members, the most you can add.",
     "incomplete_birth_year": "Add a year of birth to complete this profile",
-    "allergy_chip": "{allergen} allergy",
-    "profile_incomplete": "Profile incomplete: add the year of birth"
+    "allergy_chip": "{allergen} allergy"
   },
   "consent": {
     "health_data": {

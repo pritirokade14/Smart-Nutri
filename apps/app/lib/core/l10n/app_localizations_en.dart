@@ -1599,22 +1599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyToday => 'Today';
 
   @override
-  String get homeActionsAddMember => 'Add member';
-
-  @override
-  String get homeActionsCompare => 'Compare';
-
-  @override
-  String get homeActionsLogFood => 'Log food';
-
-  @override
-  String get homeActionsLogWeight => 'Log weight';
-
-  @override
   String get homeAddMemberShort => 'Add';
-
-  @override
-  String get homeAddShort => 'Add';
 
   @override
   String get homeCardsAllergyCheckAddCta => 'Add allergies';
@@ -1738,9 +1723,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeManualBody =>
       'Type the nutrition facts from the pack yourself.';
-
-  @override
-  String get homeQuickActions => 'Quick actions';
 
   @override
   String get homeQuickAddMember => 'Add family member';
@@ -2167,10 +2149,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get membersLimitReached =>
       'You have 10 family members, the most you can add.';
-
-  @override
-  String get membersProfileIncomplete =>
-      'Profile incomplete: add the year of birth';
 
   @override
   String get membersRelationChild => 'Child';
@@ -3220,14 +3198,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultForMember(String name) {
     return 'For $name';
   }
-
-  @override
-  String resultGlanceChip(String name, String status) {
-    return '$name: $status';
-  }
-
-  @override
-  String get resultGlanceTitle => 'Family at a glance';
 
   @override
   String resultGrade(String grade) {

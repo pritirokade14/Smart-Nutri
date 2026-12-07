@@ -18,6 +18,7 @@ import 'package:smartnutri_ai/features/reports/presentation/report_dialog.dart';
 import 'package:smartnutri_ai/shared/share/share_sheet.dart';
 import 'package:smartnutri_ai/shared/widgets/off_attribution.dart';
 import 'package:smartnutri_ai/shared/widgets/states.dart';
+import 'package:smartnutri_ai/shared/widgets/verdict_badge.dart';
 import 'package:smartnutri_api/src/export.dart';
 
 import '../../support/fake_meals.dart';
@@ -554,7 +555,7 @@ void main() {
       final body = analyzeFixture('no_ingredients');
       await t.pumpWidget(_app(FakeAnalysisRepository([() => body])));
       await t.pumpAndSettle();
-      expect(find.text(en.resultGlanceTitle), findsOneWidget);
+      expect(find.text(en.resultWhoItSuits), findsOneWidget);
       for (final v in body.verdicts) {
         final chip = find.byKey(ResultScreen.glanceKey(v.memberId));
         expect(chip, findsOneWidget);
@@ -565,9 +566,14 @@ void main() {
           expect(shape.side.color, isNot(SnTokens.verdictOk));
         }
         expect(
-          find.bySemanticsLabel(verdictHeadline(en, v)),
-          findsWidgets,
-          reason: 'chip and card read "<status> for <name>"',
+          find.bySemanticsLabel(
+            en.resultSuitsJump(
+              verdictMemberName(en, v),
+              verdictStatusLabel(en, safeVerdictStatus(status)),
+            ),
+          ),
+          findsOneWidget,
+          reason: 'the chip reads "<name>: <status>. Go to the result"',
         );
       }
       expect(

@@ -322,27 +322,27 @@ class _QuickActions extends ConsumerWidget {
     (IconData, String, VoidCallback) spec(String a) => switch (a) {
       'log_food' => (
         Icons.restaurant_rounded,
-        l10n.homeActionsLogFood,
+        l10n.homeQuickLogFood,
         () => context.go('/diary'),
       ),
       'add_member' => (
         Icons.person_add_alt_1_rounded,
-        l10n.homeActionsAddMember,
+        l10n.homeQuickAddMember,
         () => context.push('/family/new'),
       ),
       'compare' => (
         Icons.compare_arrows_rounded,
-        l10n.homeActionsCompare,
+        l10n.homeQuickCompare,
         () => context.push('/compare'),
       ),
       _ => (
         Icons.monitor_weight_outlined,
-        l10n.homeActionsLogWeight,
+        l10n.homeQuickLogWeight,
         () => showWeighInSheet(context),
       ),
     };
     return Semantics(
-      label: l10n.homeQuickActions,
+      label: l10n.homeQuickTitle,
       container: true,
       explicitChildNodes: true,
       child: SingleChildScrollView(
@@ -412,7 +412,7 @@ class _FamilyChips extends ConsumerWidget {
               ActionChip(
                 key: HomeScreen.addMemberKey,
                 avatar: Icon(Icons.add_rounded, color: c.brandStrong),
-                label: Text(l10n.homeAddShort),
+                label: Text(l10n.homeAddMemberShort),
                 onPressed: () => context.push('/family/new'),
               ),
           ],

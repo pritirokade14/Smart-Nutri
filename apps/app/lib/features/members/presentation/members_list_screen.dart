@@ -115,8 +115,14 @@ class _MemberTile extends StatelessWidget {
     ].where((s) => s.isNotEmpty).join(' · ');
     final diet = dietLabel(l10n, m.diet.json ?? '');
     final chips = <_Tag>[
+      // "<allergen> allergy" as the web, so the chip (and a screen reader,
+      // which skips the icon) never reads as a bare food name.
       for (final a in m.allergens)
-        (Icons.no_food_outlined, allergenLabel(l10n, a), c.accentPeach),
+        (
+          Icons.no_food_outlined,
+          l10n.membersAllergyChip(allergenLabel(l10n, a)),
+          c.accentPeach,
+        ),
       for (final cond in m.conditions)
         if (cond.json case final String code)
           (
@@ -202,7 +208,7 @@ class _MemberTile extends StatelessWidget {
                           const SizedBox(width: SnTokens.space1),
                           Expanded(
                             child: Text(
-                              l10n.membersProfileIncomplete,
+                              l10n.membersIncompleteBirthYear,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: c.textSecondary,
                               ),

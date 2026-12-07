@@ -695,12 +695,7 @@
   "historyThisWeek": "इस हफ़्ते",
   "historyTitle": "इतिहास",
   "historyToday": "आज",
-  "homeActionsAddMember": "सदस्य जोड़ें",
-  "homeActionsCompare": "तुलना करें",
-  "homeActionsLogFood": "खाना दर्ज करें",
-  "homeActionsLogWeight": "वज़न दर्ज करें",
   "homeAddMemberShort": "जोड़ें",
-  "homeAddShort": "जोड़ें",
   "homeCardsAllergyCheckAddCta": "एलर्जी जोड़ें",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -761,7 +756,6 @@
   "homeLabelPhoto": "लेबल की फ़ोटो",
   "homeLabelTitle": "लेबल की फ़ोटो लें",
   "homeManualBody": "पैक पर लिखी पोषण जानकारी खुद टाइप करें।",
-  "homeQuickActions": "झटपट काम",
   "homeQuickAddMember": "परिवार का सदस्य जोड़ें",
   "homeQuickCompare": "तुलना करें",
   "homeQuickLogFood": "खाना दर्ज करें",
@@ -982,7 +976,6 @@
   "membersGoalWeightLoss": "वज़न घटाना",
   "membersIncompleteBirthYear": "प्रोफ़ाइल पूरी करने के लिए जन्म का वर्ष जोड़ें",
   "membersLimitReached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।",
-  "membersProfileIncomplete": "प्रोफ़ाइल अधूरी है: जन्म का साल जोड़ें",
   "membersRelationChild": "बच्चा",
   "membersRelationOther": "अन्य",
   "membersRelationParent": "माता-पिता",
@@ -1619,18 +1612,6 @@
       }
     }
   },
-  "resultGlanceChip": "{name}: {status}",
-  "@resultGlanceChip": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "resultGlanceTitle": "परिवार एक नज़र में",
   "resultGrade": "न्यूट्री-स्कोर {grade}",
   "@resultGrade": {
     "placeholders": {

@@ -415,10 +415,7 @@ class _FamilyGlance extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(
-            l10n.resultGlanceTitle,
-            style: theme.textTheme.titleSmall,
-          ),
+          child: Text(l10n.resultWhoItSuits, style: theme.textTheme.titleSmall),
         ),
         const SizedBox(height: SnTokens.space2),
         Wrap(
@@ -430,7 +427,11 @@ class _FamilyGlance extends StatelessWidget {
                 if (verdictTone(c, safeVerdictStatus(status)) case final tone)
                   Semantics(
                     button: true,
-                    label: verdictHeadline(l10n, v),
+                    // "<name>: <status>. Go to the result", as the web.
+                    label: l10n.resultSuitsJump(
+                      verdictMemberName(l10n, v),
+                      verdictStatusLabel(l10n, safeVerdictStatus(status)),
+                    ),
                     excludeSemantics: true,
                     child: Material(
                       key: ResultScreen.glanceKey(v.memberId),
@@ -461,14 +462,26 @@ class _FamilyGlance extends StatelessWidget {
                                   size: SnTokens.fontSizeLg,
                                 ),
                                 const SizedBox(width: SnTokens.space1),
+                                // The name, then the engine's status label
+                                // (as the web chip).
                                 Flexible(
-                                  child: Text(
-                                    l10n.resultGlanceChip(
-                                      verdictMemberName(l10n, v),
-                                      verdictStatusLabel(
-                                        l10n,
-                                        safeVerdictStatus(status),
-                                      ),
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: verdictMemberName(l10n, v),
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const TextSpan(text: ' '),
+                                        TextSpan(
+                                          text: verdictStatusLabel(
+                                            l10n,
+                                            safeVerdictStatus(status),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                     style: theme.textTheme.labelLarge?.copyWith(
                                       color: c.textPrimary,

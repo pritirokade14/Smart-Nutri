@@ -123,13 +123,13 @@ class ProfileScreen extends ConsumerWidget {
                 _ActionRow(
                   key: logFoodKey,
                   icon: Icons.restaurant_rounded,
-                  label: l10n.homeActionsLogFood,
+                  label: l10n.homeQuickLogFood,
                   onTap: () => context.go('/diary'),
                 ),
                 _ActionRow(
                   key: logWeightKey,
                   icon: Icons.monitor_weight_outlined,
-                  label: l10n.homeActionsLogWeight,
+                  label: l10n.homeQuickLogWeight,
                   onTap: () => showWeighInSheet(context),
                 ),
               ],

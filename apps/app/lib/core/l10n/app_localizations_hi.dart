@@ -1606,22 +1606,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get historyToday => 'आज';
 
   @override
-  String get homeActionsAddMember => 'सदस्य जोड़ें';
-
-  @override
-  String get homeActionsCompare => 'तुलना करें';
-
-  @override
-  String get homeActionsLogFood => 'खाना दर्ज करें';
-
-  @override
-  String get homeActionsLogWeight => 'वज़न दर्ज करें';
-
-  @override
   String get homeAddMemberShort => 'जोड़ें';
-
-  @override
-  String get homeAddShort => 'जोड़ें';
 
   @override
   String get homeCardsAllergyCheckAddCta => 'एलर्जी जोड़ें';
@@ -1744,9 +1729,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeManualBody => 'पैक पर लिखी पोषण जानकारी खुद टाइप करें।';
-
-  @override
-  String get homeQuickActions => 'झटपट काम';
 
   @override
   String get homeQuickAddMember => 'परिवार का सदस्य जोड़ें';
@@ -2173,10 +2155,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get membersLimitReached =>
       'आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।';
-
-  @override
-  String get membersProfileIncomplete =>
-      'प्रोफ़ाइल अधूरी है: जन्म का साल जोड़ें';
 
   @override
   String get membersRelationChild => 'बच्चा';
@@ -3233,14 +3211,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String resultForMember(String name) {
     return '$name के लिए';
   }
-
-  @override
-  String resultGlanceChip(String name, String status) {
-    return '$name: $status';
-  }
-
-  @override
-  String get resultGlanceTitle => 'परिवार एक नज़र में';
 
   @override
   String resultGrade(String grade) {

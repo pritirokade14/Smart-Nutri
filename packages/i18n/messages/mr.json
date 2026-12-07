@@ -117,15 +117,7 @@
     "hero_title": "हा पदार्थ आपल्यासाठी योग्य आहे का?",
     "hero_body": "एकाच वेळी संपूर्ण कुटुंबासाठी पॅक तपासा.",
     "scan_barcode": "बारकोड स्कॅन करा",
-    "label_photo": "लेबलचा फोटो",
-    "quick_actions": "झटपट कामे",
-    "add_short": "जोडा",
-    "actions": {
-      "log_food": "अन्न नोंदवा",
-      "add_member": "सदस्य जोडा",
-      "compare": "तुलना करा",
-      "log_weight": "वजन नोंदवा"
-    }
+    "label_photo": "लेबलचा फोटो"
   },
   "verdict": {
     "status": {
@@ -415,8 +407,6 @@
     "suits_jump": "{name}: {status}. निकालाकडे जा",
     "facts_label": "उत्पादनाची माहिती",
     "loading_title": "तुमच्या कुटुंबासाठी तपासत आहोत…",
-    "glance_title": "कुटुंब एका नजरेत",
-    "glance_chip": "{name}: {status}",
     "more_actions": "आणखी पर्याय",
     "product_photo": "{name} चा फोटो"
   },
@@ -605,8 +595,7 @@
     "born": "जन्म वर्ष {year}",
     "limit_reached": "तुमच्या कुटुंबात 10 सदस्य आहेत, यापेक्षा जास्त जोडता येणार नाहीत.",
     "incomplete_birth_year": "प्रोफाइल पूर्ण करण्यासाठी जन्मवर्ष जोडा",
-    "allergy_chip": "{allergen} ॲलर्जी",
-    "profile_incomplete": "प्रोफाइल अपूर्ण आहे: जन्मवर्ष जोडा"
+    "allergy_chip": "{allergen} ॲलर्जी"
   },
   "consent": {
     "health_data": {
