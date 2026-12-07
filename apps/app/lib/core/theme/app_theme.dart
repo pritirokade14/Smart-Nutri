@@ -16,8 +16,9 @@ ThemeData buildDarkAppTheme() => _build(SnColors.dark, Brightness.dark);
 const double _buttonHeight = SnTokens.space7 + SnTokens.space1;
 
 ThemeData _build(SnColors c, Brightness brightness) {
-  // The brand accent seeds the scheme; verdict colours never come from it
-  // (they live in verdict_colors.dart), and nothing in it is green.
+  // The brand accent (Forest green) seeds the scheme; verdict colours never
+  // come from it (they live in verdict_colors.dart). The brand stays far from
+  // the ok verdict, and UI beside a verdict uses neutral tokens, not brand.
   final scheme =
       ColorScheme.fromSeed(seedColor: c.brand, brightness: brightness).copyWith(
         primary: c.brand,

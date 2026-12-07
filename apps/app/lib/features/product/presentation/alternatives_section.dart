@@ -89,7 +89,11 @@ class _AlternativesSectionState extends ConsumerState<AlternativesSection> {
               runSpacing: SnTokens.space2,
               children: [
                 for (final v in widget.verdicts)
+                  // Neutral selection: a green (brand) chip with a check by
+                  // a member's name, under the verdicts, could read as "ok".
                   ChoiceChip(
+                    selectedColor: SnColors.of(context).muted,
+                    checkmarkColor: SnColors.of(context).textPrimary,
                     label: Text(memberLabel(l10n, v)),
                     selected: v.memberId == _memberId,
                     onSelected: (_) => setState(() => _memberId = v.memberId),

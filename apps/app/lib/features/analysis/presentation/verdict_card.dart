@@ -204,7 +204,10 @@ class _VerdictCardState extends State<VerdictCard> {
                         button: true,
                         child: TextButton.icon(
                           key: VerdictCard.reasonsToggleKey,
+                          // Neutral ink inside a verdict card: the green
+                          // brand link would read as "ok" on any status.
                           style: TextButton.styleFrom(
+                            foregroundColor: c.textPrimary,
                             padding: EdgeInsets.zero,
                             minimumSize: const Size(0, SnTokens.space7),
                           ),
