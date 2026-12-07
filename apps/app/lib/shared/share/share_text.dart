@@ -24,6 +24,17 @@ String shareRelation(AppLocalizations l, String? relation) =>
       _ => l.shareRelationOther,
     };
 
+/// The member as the family list shows them: "You" for the account holder,
+/// their name, or the relation when the name is blank. Never a status or a
+/// condition, and never "You" for someone else. Shared by the verdict card,
+/// the "I ate this" sheet and the share sheet.
+String memberLabel(AppLocalizations l10n, VerdictOut v) {
+  if (v.isPrimary) return l10n.resultYou;
+  final name = v.memberName.trim();
+  if (name.isNotEmpty) return name;
+  return shareRelation(l10n, v.relation.json);
+}
+
 /// `verdict.status.<status>`; anything unrecognised is "Label unclear".
 String _status(AppLocalizations l, VerdictOutStatus status) => switch (status) {
   VerdictOutStatus.ok => l.verdictStatusOk,

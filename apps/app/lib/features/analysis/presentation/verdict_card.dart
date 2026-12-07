@@ -8,6 +8,7 @@ import '../../../core/theme/sn_colors.dart';
 import '../../../core/theme/sn_text_styles.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/theme/verdict_colors.dart';
+import '../../../shared/share/share_text.dart' show memberLabel;
 import '../../../shared/widgets/verdict_badge.dart';
 import '../domain/reasons.dart';
 import 'reason_line.dart';
@@ -21,19 +22,17 @@ String localizedStatus(AppLocalizations l10n, String status) =>
     verdictStatusLabel(l10n, status);
 
 /// The member a card is about: "You" for the account holder, otherwise the
-/// name (or "You" when the API sent none). The card's headline.
-String verdictMemberName(AppLocalizations l10n, VerdictOut verdict) {
-  if (verdict.isPrimary || verdict.memberName.isEmpty) return l10n.resultYou;
-  return verdict.memberName;
-}
+/// name, or their relation when the name is blank ([memberLabel]). Never
+/// "You" for someone else. The card's headline.
+String verdictMemberName(AppLocalizations l10n, VerdictOut verdict) =>
+    memberLabel(l10n, verdict);
 
 /// The card's spoken headline: "`status` for you" for the account holder,
 /// otherwise "`status` for `name`". Display only; the status is the API's.
 String verdictHeadline(AppLocalizations l10n, VerdictOut verdict) {
   final label = localizedStatus(l10n, displayStatus(verdict.status));
   if (verdict.isPrimary) return l10n.verdictForYou(label);
-  final name = verdict.memberName.isEmpty ? l10n.resultYou : verdict.memberName;
-  return l10n.verdictForMember(name, label);
+  return l10n.verdictForMember(memberLabel(l10n, verdict), label);
 }
 
 /// One member's verdict, exactly as the API returned it: the member's name

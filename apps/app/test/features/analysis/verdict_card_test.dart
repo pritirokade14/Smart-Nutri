@@ -6,6 +6,7 @@ import 'package:smartnutri_ai/core/theme/verdict_colors.dart';
 import 'package:smartnutri_ai/features/analysis/domain/reasons.dart';
 import 'package:smartnutri_ai/features/analysis/presentation/reason_line.dart';
 import 'package:smartnutri_ai/features/analysis/presentation/verdict_card.dart';
+import 'package:smartnutri_ai/shared/share/share_text.dart';
 import 'package:smartnutri_api/src/export.dart';
 
 import '../../support/fixtures.dart';
@@ -95,31 +96,58 @@ void main() {
     expect(cardColor(t), isNot(SnTokens.verdictOk));
   });
 
-  testWidgets('empty member name shows "You"', (t) async {
-    final v = fixtureVerdict('curd', 'milk_allergic_child');
-    await t.pumpWidget(
-      wrap(
-        VerdictCard(
-          verdict: VerdictOut(
-            memberId: v.memberId,
-            memberName: '',
-            profileSetUp: true,
-            relation: VerdictOutRelation.other,
-            isPrimary: false,
-            reasons: v.reasons,
-            status: v.status,
-          ),
-        ),
-      ),
-    );
+  group('member name fallback (never "You" for someone else)', () {
     final l10n = lookupAppLocalizations(const Locale('en'));
-    expect(find.text(l10n.resultYou), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(
-        l10n.verdictForMember(l10n.resultYou, l10n.statusAvoid),
-      ),
-      findsOneWidget,
+    final base = fixtureVerdict('curd', 'milk_allergic_child');
+    VerdictOut named(
+      String name, {
+      bool primary = false,
+      VerdictOutRelation relation = VerdictOutRelation.child,
+    }) => VerdictOut(
+      memberId: base.memberId,
+      memberName: name,
+      profileSetUp: true,
+      relation: relation,
+      isPrimary: primary,
+      reasons: base.reasons,
+      status: base.status,
     );
+
+    test('verdictMemberName: name trimmed, else the relation, never You', () {
+      expect(verdictMemberName(l10n, named('  Asha ')), 'Asha');
+      for (final (rel, label) in [
+        (VerdictOutRelation.child, l10n.shareRelationChild),
+        (VerdictOutRelation.parent, l10n.shareRelationParent),
+        (VerdictOutRelation.spouse, l10n.shareRelationSpouse),
+        (VerdictOutRelation.other, l10n.shareRelationOther),
+      ]) {
+        for (final blank in ['', '   ']) {
+          final v = named(blank, relation: rel);
+          expect(verdictMemberName(l10n, v), label);
+          expect(verdictMemberName(l10n, v), isNot(l10n.resultYou));
+          expect(verdictMemberName(l10n, v), memberLabel(l10n, v));
+        }
+      }
+      expect(verdictMemberName(l10n, named('', primary: true)), l10n.resultYou);
+      expect(
+        verdictMemberName(l10n, named('Ravi', primary: true)),
+        l10n.resultYou,
+      );
+    });
+
+    testWidgets('a blank name on another member shows their relation', (
+      t,
+    ) async {
+      await t.pumpWidget(wrap(VerdictCard(verdict: named(''))));
+      expect(find.text(l10n.shareRelationChild), findsOneWidget);
+      expect(find.text(l10n.resultYou), findsNothing);
+      expect(
+        find.bySemanticsLabel(
+          l10n.verdictForMember(l10n.shareRelationChild, l10n.statusAvoid),
+        ),
+        findsOneWidget,
+      );
+    });
   });
 
   testWidgets('a status the client does not know renders as unknown (grey)', (

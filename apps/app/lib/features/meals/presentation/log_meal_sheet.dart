@@ -18,6 +18,8 @@ import '../data/meals_repository.dart';
 import '../domain/meal_draft.dart';
 import 'meals_providers.dart';
 
+export '../../../shared/share/share_text.dart' show memberLabel;
+
 /// The product being logged. Exactly one of [productId] (our product) and
 /// [barcode] (Open Food Facts) is set.
 class LogMealProduct {
@@ -34,16 +36,6 @@ class LogMealProduct {
 
   /// From the API; servings are offered only when it is known.
   final num? servingSizeG;
-}
-
-/// The member as the family list shows them: "You" for the account holder,
-/// their name, or the relation when the name is blank. Never a status or a
-/// condition.
-String memberLabel(AppLocalizations l10n, VerdictOut v) {
-  if (v.isPrimary) return l10n.resultYou;
-  final name = v.memberName.trim();
-  if (name.isNotEmpty) return name;
-  return shareRelation(l10n, v.relation.json);
 }
 
 /// Opens the "I ate this" sheet for [product], preselecting [memberId].
