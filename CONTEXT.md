@@ -132,6 +132,10 @@ Plans 1–9 are **code complete and merged to `main`** (PR #3, merge `6a9735f`, 
 1. Run `bash scripts/setup-retention-schedule.sh setup`, then after the deploy `dry-run`, then `schedule` (02:30 IST).
 2. Run the label eval, the manual real-pack parity checks, clinician and native-language reviews, lawyer review, Play Store steps (all in section 9 and `docs/launch/RELEASE_CHECKLIST.md`).
 
+## 8b. Next steps and updates
+
+The list of features and updates to build next (50 ideas, with a suggested order) is in [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md). Current work (2026-12-08): UI polish wave on web and Android, then a landing page and web app redesign.
+
 ## 9. Open items that only the user can do
 
 - [ ] **USER:** `scripts/push-secrets.sh prod` before the prod deploy (dev secrets are already in Secret Manager).

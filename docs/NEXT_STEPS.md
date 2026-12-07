@@ -1,4 +1,4 @@
-# SmartNutri: ideas backlog
+# SmartNutri: next steps and updates
 
 _Started 2026-12-08. A living list of what we could add or improve. Nothing here is decided until it moves into a plan in `docs/superpowers/plans/`._
 
