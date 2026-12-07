@@ -347,7 +347,8 @@
     "weight_out_of_range": "Enter a weight between 2 and 300 kg.",
     "weight_needs_confirm": "This weight is quite different from your last one. Please confirm it.",
     "weight_not_found": "We couldn't find that weigh-in.",
-    "date_range_too_long": "Please choose a range of up to 400 days."
+    "date_range_too_long": "Please choose a range of up to 400 days.",
+    "beta_full": "SmartNutri's free beta is full right now. Thank you for your interest — please check back soon."
   },
   "scan": {
     "title": "Scan a barcode",

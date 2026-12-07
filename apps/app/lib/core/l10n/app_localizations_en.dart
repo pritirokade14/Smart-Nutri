@@ -1020,6 +1020,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'You already have a food with this barcode.';
 
   @override
+  String get errorBetaFull =>
+      'SmartNutri\'s free beta is full right now. Thank you for your interest — please check back soon.';
+
+  @override
   String get errorBodyFatOutOfRange =>
       'Please enter a body fat percentage between 3 and 70.';
 

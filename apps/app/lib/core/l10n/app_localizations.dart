@@ -1882,6 +1882,12 @@ abstract class AppLocalizations {
   /// **'You already have a food with this barcode.'**
   String get errorBarcodeAlreadyUsed;
 
+  /// No description provided for @errorBetaFull.
+  ///
+  /// In en, this message translates to:
+  /// **'SmartNutri\'s free beta is full right now. Thank you for your interest — please check back soon.'**
+  String get errorBetaFull;
+
   /// No description provided for @errorBodyFatOutOfRange.
   ///
   /// In en, this message translates to:

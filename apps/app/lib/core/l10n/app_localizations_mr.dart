@@ -1026,6 +1026,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'या बारकोडचा पदार्थ तुमच्याकडे आधीच आहे.';
 
   @override
+  String get errorBetaFull =>
+      'SmartNutri चा मोफत बीटा सध्या पूर्ण भरला आहे. तुमच्या आवडीबद्दल धन्यवाद — कृपया थोड्या वेळाने पुन्हा पाहा.';
+
+  @override
   String get errorBodyFatOutOfRange =>
       'कृपया 3 ते 70 दरम्यान शरीरातील चरबीची टक्केवारी भरा.';
 
