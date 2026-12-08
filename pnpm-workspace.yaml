@@ -5,3 +5,7 @@ packages:
   - packages/i18n
   - packages/design-tokens
   - packages/test-fixtures
+
+overrides:
+  # posthog-js 1.444 pins dompurify 3.4.x (GHSA high/moderate); 3.5.1 is the same major.
+  dompurify: 3.5.1
