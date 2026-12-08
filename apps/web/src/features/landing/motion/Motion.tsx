@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 //   portal   zoom through the "O" (or a circle in hi/mr) into the deep
 //            section, whose heading lines then rise
 //   trust    the page background turns deep green
+//   kitchen  the packs are set down on the counter
 // plus smooth scroll (Lenis), the scanner cursor, tilt and magnetic buttons.
 // With reduced motion: none of it, only the header state toggles.
 // Everything is created inside gsap.context / gsap.matchMedia and reverted
@@ -218,6 +219,20 @@ function trustHeading(main: HTMLElement) {
   return () => split.revert();
 }
 
+/** The kitchen packs are set down on the counter, back row first. */
+function kitchen(main: HTMLElement) {
+  const scene = main.querySelector<HTMLElement>(".lp-kitchen-scene");
+  if (!scene) return;
+  gsap.from(gsap.utils.toArray<HTMLElement>(".lp-kpack-img", scene), {
+    yPercent: -14,
+    autoAlpha: 0,
+    duration: 0.9,
+    stagger: 0.08,
+    ease: "power3.out",
+    scrollTrigger: { trigger: scene, start: "top 78%", once: true },
+  });
+}
+
 function tiltAndMagnet() {
   const off: (() => void)[] = [];
   for (const el of gsap.utils.toArray<HTMLElement>("[data-tilt]")) {
@@ -375,6 +390,7 @@ export default function Motion() {
           const u = claims(main);
           if (u) undo.push(u);
         }
+        kitchen(main);
         const p = portal(main);
         if (p) undo.push(p);
         const s = trustHeading(main);

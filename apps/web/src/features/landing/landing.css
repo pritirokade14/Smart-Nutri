@@ -880,6 +880,127 @@
     opacity: 1;
   }
 
+  /* ------------------------------------------------------------ kitchen */
+  /* Brand photos only (NessBid packs, with permission): a neutral section,
+     no verdict or status colours anywhere in it. */
+  .lp-kitchen {
+    padding-block: clamp(3rem, 6vw, 6rem) clamp(5rem, 9vw, 8rem);
+  }
+  .lp-kitchen-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: end;
+  }
+  .lp-kitchen-fig {
+    margin-top: 3rem;
+  }
+  .lp-kitchen-scene {
+    --k: 1;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    background: var(--lp-soft);
+    box-shadow: var(--lp-shadow);
+  }
+  .lp-kitchen-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lp-kitchen-packs {
+    position: absolute;
+    inset: 0;
+  }
+  /* Two rows on the counter: four packs at the back, three in front. Each
+     box is the pouch itself (the published PNG has transparent margins:
+     58/109 px left/top, 494 × 656 px of pouch in 591 × 886), so the image
+     is placed to overhang the box and the contact shadow meets the pouch. */
+  .lp-kpack {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--b);
+    height: calc(var(--h) * var(--k));
+    aspect-ratio: 494 / 656;
+    transform: rotate(var(--r, 0deg));
+    transform-origin: 50% 100%;
+  }
+  .lp-kpack::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -4%;
+    right: -4%;
+    bottom: -4%;
+    height: 9%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--lp-ink) 60%, transparent),
+      transparent
+    );
+  }
+  .lp-kpack-img {
+    position: absolute;
+    top: -16.62%;
+    left: -11.74%;
+    display: block;
+    width: 119.64%;
+    max-width: none;
+    height: 135.06%;
+    filter: drop-shadow(
+      0.3rem 0.6rem 0.6rem color-mix(in srgb, var(--lp-ink) 28%, transparent)
+    );
+  }
+  .lp-kpack-1 {
+    --x: 15%;
+    --b: 33%;
+    --h: 31%;
+    --r: -2deg;
+  }
+  .lp-kpack-2 {
+    --x: 29.5%;
+    --b: 34%;
+    --h: 31%;
+    --r: 1deg;
+  }
+  .lp-kpack-3 {
+    --x: 44%;
+    --b: 33.5%;
+    --h: 31%;
+    --r: -1deg;
+  }
+  .lp-kpack-4 {
+    --x: 58.5%;
+    --b: 34%;
+    --h: 31%;
+    --r: 2deg;
+  }
+  .lp-kpack-5 {
+    --x: 21%;
+    --b: 11%;
+    --h: 38%;
+    --r: 1.5deg;
+    z-index: 1;
+  }
+  .lp-kpack-6 {
+    --x: 38.5%;
+    --b: 10%;
+    --h: 38%;
+    --r: -1deg;
+    z-index: 1;
+  }
+  .lp-kpack-7 {
+    --x: 56%;
+    --b: 11%;
+    --h: 38%;
+    --r: 2deg;
+    z-index: 1;
+  }
+
   /* ------------------------------------------------------------ portal */
   .lp-portal-pin {
     position: relative;
@@ -1202,7 +1323,8 @@
       width: min(100%, 30rem);
       max-height: none;
     }
-    .lp-goals-head {
+    .lp-goals-head,
+    .lp-kitchen-head {
       grid-template-columns: minmax(0, 1fr);
     }
     .lp-tcards {
@@ -1278,6 +1400,11 @@
     }
     .lp-ccard-img {
       height: 12rem;
+    }
+    .lp-kitchen-scene {
+      --k: 0.85;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.1rem;
     }
   }
 

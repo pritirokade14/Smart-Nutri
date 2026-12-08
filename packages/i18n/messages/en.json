@@ -797,6 +797,22 @@
         "eat_better": "Packs of snacks on a shop shelf"
       }
     },
+    "kitchen": {
+      "title": "Made for the packs in an Indian kitchen.",
+      "body": "Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.",
+      "backdrop_alt": "A wooden kitchen counter in morning light",
+      "list_label": "Packs on a kitchen counter",
+      "credit": "NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.",
+      "pack_alt": {
+        "cardamom": "NessBid Cardamom Powder pack",
+        "kashmiri_chilli": "NessBid Kashmiri Red Chilli Powder pack",
+        "cinnamon": "NessBid Cinnamon Powder pack",
+        "cumin": "NessBid Cumin Powder pack",
+        "dry_ginger": "NessBid Dry Ginger Powder pack",
+        "black_pepper": "NessBid Black Pepper Powder pack",
+        "clove": "NessBid Clove Powder pack"
+      }
+    },
     "portal": {
       "word": "Open."
     },

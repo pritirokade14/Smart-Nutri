@@ -131,6 +131,53 @@ for (const [locale, messages] of [
   });
 }
 
+test("the NessBid packs load in the kitchen section, credited, with no verdict near them", async ({
+  page,
+}) => {
+  const problems = watch(page);
+  await page.goto("/en#kitchen");
+  const section = page.locator("#kitchen");
+  const packs = section.locator('img[src*="nessbid"]');
+  await expect(packs).toHaveCount(
+    Object.keys(en.landing.kitchen.pack_alt).length,
+  );
+  for (const img of await packs.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await expect(section.getByTestId("nessbid-credit")).toHaveText(
+    en.landing.kitchen.credit,
+  );
+  await expect(
+    section.locator(
+      "[data-verdict], [data-claim-verdict], [data-testid='lp-status']",
+    ),
+  ).toHaveCount(0);
+  // Nor in the sections just before and after it.
+  const neighbours = await section.evaluate((el) => {
+    const count = (n: Element | null) =>
+      n
+        ? {
+            tag: n.tagName,
+            judged: n.matches("[data-verdict], [data-claim-verdict]")
+              ? 1
+              : n.querySelectorAll("[data-verdict], [data-claim-verdict]")
+                  .length,
+          }
+        : null;
+    return [count(el.previousElementSibling), count(el.nextElementSibling)];
+  });
+  expect(neighbours.map((n) => n?.tag)).toEqual(["SECTION", "SECTION"]);
+  expect(neighbours.map((n) => n?.judged)).toEqual([0, 0]);
+  // Nowhere else on the page.
+  await expect(page.locator('img[src*="nessbid"]')).toHaveCount(
+    await packs.count(),
+  );
+  expect(problems).toEqual([]);
+});
+
 test("on a phone the demo still switches products", async ({ page }) => {
   const problems = watch(page);
   await page.setViewportSize({ width: 390, height: 844 });

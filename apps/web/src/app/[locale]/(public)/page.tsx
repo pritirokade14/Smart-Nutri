@@ -7,6 +7,7 @@ import type { Translator } from "@/features/analysis/lib/reasons";
 import { Demo } from "@/features/landing/components/Demo";
 import { Goals } from "@/features/landing/components/Goals";
 import { Hero } from "@/features/landing/components/Hero";
+import { Kitchen } from "@/features/landing/components/Kitchen";
 import { LandingClient } from "@/features/landing/components/LandingClient";
 import {
   Claims,
@@ -60,6 +61,7 @@ export default function LandingPage({ params }: { params: Params }) {
       <Steps />
       <Claims />
       <Goals />
+      <Kitchen />
       <Portal />
       <Trust locale={locale} />
       <Cta locale={locale} />

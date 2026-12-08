@@ -43,4 +43,13 @@ describe("hero back label", () => {
       }
     }
   });
+
+  it("keeps the marks in logical px when drawn at a higher resolution", () => {
+    const fonts = { display: "x", body: "x" };
+    const plain = backLabel(heroLabel(t), fonts);
+    const sharp = backLabel(heroLabel(t), fonts, { scale: 1.5 });
+    expect(sharp.scale).toBe(1.5);
+    expect(sharp.marks).toEqual(plain.marks);
+    expect(sharp.labelBottom).toBe(plain.labelBottom);
+  });
 });
