@@ -19,6 +19,7 @@ export const PHOTOS = {
   "goal-allergy": [1024, 1536],
   "goal-better": [1024, 1536],
   "cta-evening": [1536, 1024],
+  "kitchen-counter": [1536, 1024],
 } as const;
 export type PhotoName = keyof typeof PHOTOS;
 

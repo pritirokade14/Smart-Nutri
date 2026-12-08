@@ -797,6 +797,22 @@
         "eat_better": "Packs of snacks on a shop shelf"
       }
     },
+    "kitchen": {
+      "title": "Made for the packs in an Indian kitchen.",
+      "body": "Masala pouches, biscuit packs, the evening namkeen. SmartNutri is built for the everyday packs Indian families buy.",
+      "backdrop_alt": "A wooden kitchen counter in morning light",
+      "list_label": "Packs on a kitchen counter",
+      "credit": "NessBid packs shown with permission of Shree Babaji Foods.",
+      "pack_alt": {
+        "cardamom": "NessBid Cardamom Powder pack",
+        "kashmiri_chilli": "NessBid Kashmiri Red Chilli Powder pack",
+        "cinnamon": "NessBid Cinnamon Powder pack",
+        "cumin": "NessBid Cumin Powder pack",
+        "dry_ginger": "NessBid Dry Ginger Powder pack",
+        "black_pepper": "NessBid Black Pepper Powder pack",
+        "clove": "NessBid Clove Powder pack"
+      }
+    },
     "portal": {
       "word": "Open."
     },

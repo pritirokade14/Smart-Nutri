@@ -78,10 +78,33 @@ describe("landing v3", () => {
       "how",
       "claims",
       "goals",
+      "kitchen",
       "trust",
       "cta",
     ]);
     expect(document.querySelector("[data-lp-portal]")).toBeTruthy();
+  });
+
+  it("shows the NessBid packs as photos only, credited, in the kitchen section alone", async () => {
+    await renderLanding();
+    const section = screen.getByRole("region", { name: l.kitchen.title });
+    const packs = within(section).getAllByRole("img", { name: /NessBid/ });
+    expect(packs).toHaveLength(Object.keys(l.kitchen.pack_alt).length);
+    for (const img of packs) expect(img.getAttribute("src")).toMatch(/nessbid/);
+    expect(within(section).getByTestId("nessbid-credit").textContent).toBe(
+      l.kitchen.credit,
+    );
+    // Nothing that judges: no status, verdict, claim check or score.
+    expect(section.querySelector("[data-verdict]")).toBeNull();
+    expect(section.querySelector("[data-claim-verdict]")).toBeNull();
+    expect(within(section).queryAllByTestId("lp-status")).toHaveLength(0);
+    for (const s of Object.values(messages.status))
+      expect(section.textContent).not.toContain(s);
+    // And no NessBid image anywhere else on the page.
+    const all = [...document.querySelectorAll("img")].filter((i) =>
+      /nessbid/i.test(`${i.getAttribute("src")} ${i.getAttribute("alt")}`),
+    );
+    expect(all.every((i) => section.contains(i))).toBe(true);
   });
 
   it("hero answers are the fixture verdicts: Avoid, Caution, OK", async () => {
