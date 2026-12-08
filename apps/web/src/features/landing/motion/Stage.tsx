@@ -14,14 +14,22 @@ import {
   BOX_H,
   BOX_W,
   backLabel,
+  CRIMP,
+  endArt,
   type Fonts,
+  type FrontArt,
   frontArt,
   glowArt,
+  grainArt,
   INK,
   inkPoints,
   loadFonts,
+  loadPhotos,
   PAPER,
+  type Photos,
   plainBack,
+  shadowArt,
+  sideArt,
   wrapArt,
 } from "./textures";
 
@@ -51,17 +59,48 @@ type View = {
   update: (t: number, dt: number, rect: DOMRect) => void;
 };
 
+/** Studio lighting: a soft key from the upper left, a fill and a rim. */
 function lights(scene: THREE.Scene) {
-  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.1);
-  key.position.set(3, 4, 6);
+  scene.add(new THREE.HemisphereLight(0xfff8ee, 0x6b5a48, 0.75));
+  const key = new THREE.DirectionalLight(0xfff4e6, 2.0);
+  key.position.set(-3.5, 4.5, 6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.9);
-  rim.position.set(-4, -2, -3);
+  const fill = new THREE.DirectionalLight(0xeef3ff, 0.7);
+  fill.position.set(5, 0.5, 4);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+  rim.position.set(2, 3, -5);
   scene.add(rim);
 }
 
-function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
+/**
+ * One face of a pillow pouch (flow-wrap): it bulges in the middle, is
+ * pinched at the sides and lies flat in the crimp seals at the top and the
+ * bottom. The back is the same face turned round.
+ */
+function pillowGeometry(w: number, h: number, depth: number, seal: number) {
+  const geo = new THREE.PlaneGeometry(w, h, 40, 64);
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  const sf = seal / h;
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getX(i) / w + 0.5;
+    const v = pos.getY(i) / h + 0.5;
+    const inner = clamp01((v - sf) / (1 - 2 * sf));
+    const by = inner > 0 && inner < 1 ? Math.sin(Math.PI * inner) ** 0.35 : 0;
+    const bx = Math.sin(Math.PI * u) ** 0.5;
+    pos.setX(i, pos.getX(i) * (1 - 0.05 * Math.sin(Math.PI * inner)));
+    pos.setZ(i, (depth / 2) * bx * by);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createStage(
+  label: HeroLabel,
+  packs: PackArt[],
+  fonts: Fonts,
+  photos: Photos,
+) {
   const main = document.querySelector<HTMLElement>("main.lp");
   const heroAnchor = document.querySelector<HTMLElement>('[data-lp-gl="hero"]');
   const demoAnchor = document.querySelector<HTMLElement>('[data-lp-gl="demo"]');
@@ -78,21 +117,98 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   const owned: { dispose: () => void }[] = [env, pmrem];
-  const tex = (c: HTMLCanvasElement) => {
+  /** Colour art is sRGB; finish and bump data stay linear. */
+  const tex = (c: HTMLCanvasElement, srgb = true) => {
     const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     t.anisotropy = maxAniso;
     owned.push(t);
     return t;
+  };
+  const grain = tex(grainArt(), false);
+  grain.wrapS = THREE.RepeatWrapping;
+  grain.wrapT = THREE.RepeatWrapping;
+  grain.repeat.set(5, 7);
+  const shadowTex = tex(shadowArt(), false);
+
+  /** Printed board: a satin laminate, glossier where the finish says so. */
+  const printMat = (map: THREE.Texture, finish?: THREE.Texture) => {
+    const m = new THREE.MeshPhysicalMaterial({
+      map,
+      roughness: finish ? 1 : 0.62,
+      metalness: finish ? 1 : 0,
+      roughnessMap: finish ?? null,
+      metalnessMap: finish ?? null,
+      clearcoat: finish ? 1 : 0.35,
+      clearcoatMap: finish ?? null,
+      clearcoatRoughness: 0.16,
+      bumpMap: grain,
+      bumpScale: 0.5,
+    });
+    owned.push(m);
+    return m;
+  };
+
+  /**
+   * A folding carton with creased (barely rounded) edges, printed on all six
+   * faces. Returns the size of the printed front and back, which the
+   * geometry's UVs spread over the flat face and half of each edge.
+   */
+  type Face = { id: PackArt["id"]; name: string; claim: string | null };
+  // The demo's biscuit carton reuses the hero's front (same pack, same art).
+  const fronts = new Map<string, FrontArt>();
+  const frontFor = (p: Face, scale = 1, pouch = false) => {
+    const key = `${p.id}|${p.name}|${p.claim}`;
+    const front =
+      fronts.get(key) ??
+      frontArt(p.id, p.name, p.claim, fonts, photos[p.id], { scale, pouch });
+    fronts.set(key, front);
+    return front;
+  };
+  const carton = (
+    p: Face,
+    size: { w: number; h: number; d: number; r: number },
+    back: HTMLCanvasElement,
+    scale = 1,
+  ) => {
+    const front = frontFor(p, scale);
+    const frontMat = printMat(tex(front.art), tex(front.finish, false));
+    const sideMat = printMat(
+      tex(sideArt(p.id, p.name, fonts, front.tone, size.d / size.h)),
+    );
+    const endMat = printMat(tex(endArt(front.tone, size.d / size.w)));
+    const backMat = printMat(tex(back));
+    const mesh = new THREE.Mesh(
+      new RoundedBoxGeometry(size.w, size.h, size.d, 3, size.r),
+      [sideMat, sideMat, endMat, endMat, frontMat, backMat],
+    );
+    const arc = (Math.PI * size.r) / 2 - 2 * size.r;
+    return { mesh, Lw: size.w + arc, Lh: size.h + arc };
+  };
+
+  /** A soft shadow on an unseen floor, under a pack. */
+  const contactShadow = () => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({
+        map: shadowTex,
+        color: 0x1a120a,
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    m.renderOrder = -1;
+    return m;
   };
 
   const pointer = { x: -9999, y: -9999, nx: 0, ny: 0 };
@@ -111,46 +227,34 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
   {
     const scene = new THREE.Scene();
     scene.environment = env;
-    scene.environmentIntensity = 0.35;
+    scene.environmentIntensity = 0.55;
     lights(scene);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     camera.position.set(0, 0, 10);
     const W = 2.2;
     const H = 3.2;
     const D = 0.6;
-    const R = 0.1;
-    const Wf = W - 2 * R;
-    const Hf = H - 2 * R;
+    const R = 0.035;
     const pack = new THREE.Group();
     scene.add(pack);
-    const body = new THREE.Mesh(
-      new RoundedBoxGeometry(W, H, D, 5, R),
-      new THREE.MeshStandardMaterial({ color: "#6b3a1e", roughness: 0.5 }),
-    );
-    pack.add(body);
-    const front = new THREE.Mesh(
-      new THREE.PlaneGeometry(Wf, Hf),
-      new THREE.MeshStandardMaterial({
-        map: tex(
-          frontArt("sf_biscuit", label.packName, label.packClaim, fonts),
-        ),
-        roughness: 0.42,
-      }),
-    );
-    front.position.z = D / 2 + 0.002;
-    pack.add(front);
-    const back = backLabel(label, fonts);
-    const backGeo = new THREE.PlaneGeometry(Wf, Hf);
-    backGeo.rotateY(Math.PI);
-    const backMesh = new THREE.Mesh(
-      backGeo,
-      new THREE.MeshStandardMaterial({
-        map: tex(back.canvas),
-        roughness: 0.72,
-      }),
-    );
-    backMesh.position.z = -D / 2 - 0.002;
-    pack.add(backMesh);
+    // Text is drawn at 1.5× so it stays sharp when the pack fills a 2×
+    // screen; the back label's coordinates stay in logical px.
+    const TEX_SCALE = 1.5;
+    const face: Face = {
+      id: "sf_biscuit",
+      name: label.packName,
+      claim: label.packClaim,
+    };
+    const back = backLabel(label, fonts, {
+      scale: TEX_SCALE,
+      tone: frontFor(face, TEX_SCALE).tone,
+    });
+    const box = carton(face, { w: W, h: H, d: D, r: R }, back.canvas);
+    pack.add(box.mesh);
+    const Wf = box.Lw;
+    const Hf = box.Lh;
+    const shadow = contactShadow();
+    scene.add(shadow);
 
     // Canvas px on the back label → the pack's local coordinates.
     const lx = (px: number) => (0.5 - px / BOX_W) * Wf;
@@ -244,7 +348,7 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
     const specks: Speck[] = [];
     back.marks.forEach((m) => {
       const mi = FOUND_ORDER.indexOf(m.key);
-      const pts = inkPoints(back.canvas, m.rects, 3);
+      const pts = inkPoints(back.canvas, m.rects, 3, back.scale);
       const xs = pts.map((p) => p.x);
       const x0 = Math.min(...xs);
       const x1 = Math.max(...xs);
@@ -439,6 +543,20 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
         );
         pack.updateMatrixWorld();
 
+        // The contact shadow: the pack's footprint as it turns, softer and
+        // lighter as it floats up.
+        const sc = pack.scale.x;
+        const cy = Math.abs(Math.cos(pack.rotation.y));
+        const sy = Math.abs(Math.sin(pack.rotation.y));
+        shadow.position.set(pack.position.x, -(H / 2) * sc - 0.16, 0);
+        shadow.scale.set(
+          (cy * W + sy * D) * sc * 1.25,
+          1,
+          (sy * W + cy * D) * sc * 1.9,
+        );
+        (shadow.material as THREE.MeshBasicMaterial).opacity =
+          (0.62 - pack.position.y * 1.6) * intro.scale;
+
         // Beam and highlights follow the scan.
         beam.visible = st.beam > 0.01;
         beam.position.y = THREE.MathUtils.lerp(
@@ -540,7 +658,7 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
   {
     const scene = new THREE.Scene();
     scene.environment = env;
-    scene.environmentIntensity = 0.45;
+    scene.environmentIntensity = 0.6;
     lights(scene);
     const RING = 4.2;
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -551,70 +669,58 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
     const holders: THREE.Group[] = [];
     const STEP = (Math.PI * 2) / Math.max(1, packs.length);
 
-    const box = (
-      p: PackArt,
-      w: number,
-      h: number,
-      d: number,
-      r: number,
-      side: string,
-    ) => {
+    const pouch = (p: PackArt, w: number, h: number, depth: number) => {
       const g = new THREE.Group();
-      g.add(
-        new THREE.Mesh(
-          new RoundedBoxGeometry(w, h, d, 4, r),
-          new THREE.MeshStandardMaterial({ color: side, roughness: 0.5 }),
-        ),
-      );
+      const front = frontFor(p, 1, true);
+      const seal = (h * CRIMP) / BOX_H;
+      const geo = pillowGeometry(w, h, depth, seal);
       const f = new THREE.Mesh(
-        new THREE.PlaneGeometry(w - 2 * r, h - 2 * r),
-        new THREE.MeshStandardMaterial({
-          map: tex(frontArt(p.id, p.name, p.claim, fonts)),
-          roughness: 0.42,
-        }),
-      );
-      f.position.z = d / 2 + 0.002;
-      const bGeo = new THREE.PlaneGeometry(w - 2 * r, h - 2 * r).rotateY(
-        Math.PI,
+        geo,
+        printMat(tex(front.art), tex(front.finish, false)),
       );
       const b = new THREE.Mesh(
-        bGeo,
-        new THREE.MeshStandardMaterial({
-          map: tex(plainBack(p.id)),
-          roughness: 0.6,
-        }),
+        geo.clone().rotateY(Math.PI),
+        printMat(tex(plainBack(p.id, front.tone, true))),
       );
-      b.position.z = -d / 2 - 0.002;
       g.add(f, b);
       return g;
     };
-    const metal = new THREE.MeshStandardMaterial({
+    const metal = new THREE.MeshPhysicalMaterial({
       color: "#c9ccd1",
-      metalness: 0.85,
-      roughness: 0.28,
+      metalness: 1,
+      roughness: 0.3,
+      bumpMap: grain,
+      bumpScale: 0.3,
     });
     owned.push(metal);
     const round = (p: PackArt, kind: "can" | "tub") => {
       const g = new THREE.Group();
-      const label = new THREE.MeshStandardMaterial({
-        map: tex(wrapArt(p.id, p.name, fonts)),
-        roughness: kind === "can" ? 0.3 : 0.55,
-        metalness: kind === "can" ? 0.35 : 0,
+      const can = kind === "can";
+      const aspect = can
+        ? (2 * Math.PI * 0.95) / 2.9
+        : (2 * Math.PI * 1.18) / 1.7;
+      const label = new THREE.MeshPhysicalMaterial({
+        map: tex(wrapArt(p.id, p.name, fonts, photos[p.id], aspect)),
+        roughness: can ? 0.32 : 0.45,
+        metalness: can ? 0.45 : 0,
+        clearcoat: can ? 0.8 : 0.5,
+        clearcoatRoughness: 0.12,
       });
-      if (kind === "can") {
+      owned.push(label);
+      if (can) {
         g.add(
           new THREE.Mesh(
-            new THREE.CylinderGeometry(0.95, 0.95, 2.9, 64, 1, true, Math.PI),
+            new THREE.CylinderGeometry(0.95, 0.95, 2.9, 96, 1, true, Math.PI),
             label,
           ),
         );
         const top = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.86, 0.95, 0.16, 64),
+          new THREE.CylinderGeometry(0.86, 0.95, 0.16, 96),
           metal,
         );
         top.position.y = 1.53;
         const bottom = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.95, 0.84, 0.16, 64),
+          new THREE.CylinderGeometry(0.95, 0.84, 0.16, 96),
           metal,
         );
         bottom.position.y = -1.53;
@@ -622,17 +728,22 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
       } else {
         g.add(
           new THREE.Mesh(
-            new THREE.CylinderGeometry(1.3, 1.05, 1.7, 64, 1, true, Math.PI),
+            new THREE.CylinderGeometry(1.3, 1.05, 1.7, 96, 1, true, Math.PI),
             label,
           ),
         );
         const lid = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.36, 1.34, 0.16, 64),
-          new THREE.MeshStandardMaterial({ color: "#2f5fa8", roughness: 0.4 }),
+          new THREE.CylinderGeometry(1.36, 1.34, 0.16, 96),
+          new THREE.MeshPhysicalMaterial({
+            color: "#2f5fa8",
+            roughness: 0.35,
+            clearcoat: 0.6,
+            clearcoatRoughness: 0.2,
+          }),
         );
         lid.position.y = 0.93;
         const base = new THREE.Mesh(
-          new THREE.CircleGeometry(1.05, 64).rotateX(Math.PI / 2),
+          new THREE.CircleGeometry(1.05, 96).rotateX(Math.PI / 2),
           new THREE.MeshStandardMaterial({ color: "#f7f6f1", roughness: 0.6 }),
         );
         base.position.y = -0.85;
@@ -641,11 +752,19 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
       return g;
     };
     const build: Record<DemoProduct, (p: PackArt) => THREE.Group> = {
-      sf_biscuit: (p) => box(p, 2.2, 3.2, 0.6, 0.1, "#6b3a1e"),
-      namkeen: (p) => box(p, 2.3, 3.25, 0.36, 0.16, "#c8452b"),
+      sf_biscuit: (p) => {
+        const g = new THREE.Group();
+        const tone = frontFor(p, 1.5).tone;
+        const size = { w: 2.2, h: 3.2, d: 0.6, r: 0.035 };
+        g.add(carton(p, size, plainBack(p.id, tone)).mesh);
+        return g;
+      },
+      namkeen: (p) => pouch(p, 2.3, 3.25, 0.62),
       cola: (p) => round(p, "can"),
       curd: (p) => round(p, "tub"),
     };
+    const foot = new THREE.Box3();
+    const footSize = new THREE.Vector3();
     packs.forEach((p, i) => {
       const holder = new THREE.Group();
       const angle = i * STEP;
@@ -653,6 +772,12 @@ function createStage(label: HeroLabel, packs: PackArt[], fonts: Fonts) {
       holder.rotation.y = angle;
       const obj = build[p.id](p);
       holder.add(obj);
+      foot.setFromObject(obj).getSize(footSize);
+      const shadow = contactShadow();
+      shadow.position.y = -footSize.y / 2 - 0.14;
+      shadow.scale.set(footSize.x * 1.35, 1, Math.max(footSize.z, 0.6) * 2.2);
+      (shadow.material as THREE.MeshBasicMaterial).opacity = 0.55;
+      holder.add(shadow);
       table.add(holder);
       holders.push(obj);
     });
@@ -802,15 +927,17 @@ export default function Stage({
     const painted = new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     );
-    Promise.all([loadFonts(), painted]).then(([fonts]) => {
-      if (cancelled) return;
-      try {
-        dispose = createStage(label, packs, fonts);
-      } catch {
-        // No WebGL: the static hero stays, which is complete on its own.
-        document.documentElement.classList.remove("lp-3d");
-      }
-    });
+    Promise.all([loadFonts(), loadPhotos(), painted]).then(
+      ([fonts, photos]) => {
+        if (cancelled) return;
+        try {
+          dispose = createStage(label, packs, fonts, photos);
+        } catch {
+          // No WebGL: the static hero stays, which is complete on its own.
+          document.documentElement.classList.remove("lp-3d");
+        }
+      },
+    );
     return () => {
       cancelled = true;
       dispose();
