@@ -65,13 +65,11 @@ describe("NessBid packs appear only in the kitchen section", () => {
     expect(hits).toEqual([KITCHEN]);
   });
 
-  it("the page renders the kitchen section on its own, after the goals", () => {
+  it("the page renders the kitchen section on its own, between the goals and the portal", () => {
     const page = code(join(SRC, PAGE));
-    const order = ["<Goals />", "<Kitchen />", "<Portal />"].map((s) =>
-      page.indexOf(s),
-    );
-    expect(order.every((i) => i > 0)).toBe(true);
-    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // Whitespace aside, nothing else sits between the goals and the portal.
+    expect(page).toMatch(/<Goals \/>\s*<Kitchen \/>\s*<Portal \/>/);
+    expect(page.match(/<Kitchen \/>/g)).toHaveLength(1);
   });
 });
 
@@ -113,6 +111,21 @@ describe("the kitchen section holds no judgement", () => {
       expect(k.credit).toContain("Shree Babaji Foods");
       for (const alt of Object.values(k.pack_alt))
         expect(alt).toContain("NessBid");
+    });
+
+    it(`${locale}: the brand is named only under landing.kitchen`, () => {
+      const hits: string[] = [];
+      const visit = (node: unknown, path: string) => {
+        if (typeof node === "string") {
+          if (/nessbid|babaji/i.test(node)) hits.push(path);
+        } else if (node && typeof node === "object") {
+          for (const [k, v] of Object.entries(node))
+            visit(v, path ? `${path}.${k}` : k);
+        }
+      };
+      visit(m, "");
+      expect(hits.length).toBeGreaterThan(0);
+      expect(hits.filter((p) => !p.startsWith("landing.kitchen."))).toEqual([]);
     });
   }
 });

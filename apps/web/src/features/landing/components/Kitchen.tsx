@@ -2,6 +2,8 @@ import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { LandingImage } from "./LandingImage";
 
+// Permission and rules: docs/adr/0026-nessbid-pack-photos.md
+//
 // Real NessBid packs (Shree Babaji Foods), shown with the brand's
 // permission, as photographs only: the pack fronts exactly as the brand
 // published them, standing on a kitchen counter.
