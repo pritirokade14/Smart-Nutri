@@ -1,11 +1,14 @@
 import { useTranslations } from "next-intl";
 import { use } from "react";
+import { PublicHeader } from "@/components/shell/PublicHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
-import { SiteHeader, SkipLink } from "@/components/shell/SiteHeader";
-import { buttonClass } from "@/components/ui/Button";
+import { SkipLink } from "@/components/shell/SiteHeader";
+import { display } from "../../fonts";
+import "../../forest.css";
 
-// Public frame: header (logo, language, sign in), the page, footer. Generic
-// content only; nothing here reads a session or personal data.
+// Public frame: header (logo, sections, language, sign in), the page,
+// footer, in the "Forest" palette (globals.css .forest). Generic content
+// only; nothing here reads a session or personal data.
 export default function PublicLayout({
   children,
   params,
@@ -16,24 +19,10 @@ export default function PublicLayout({
   const { locale } = use(params);
   const t = useTranslations();
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`forest ${display.variable} flex min-h-dvh flex-col`}>
       <SkipLink label={t("common.skip_to_content")} />
-      <SiteHeader
-        locale={locale}
-        homeHref={`/${locale}`}
-        action={
-          <a
-            href={`/${locale}/sign-in`}
-            className={buttonClass({
-              variant: "outline",
-              size: "sm",
-              className: "max-sm:hidden",
-            })}
-          >
-            {t("auth.title")}
-          </a>
-        }
-      />
+      <PublicHeader locale={locale} />
+      <div aria-hidden="true" className="lp-nav-spacer h-(--lp-nav-h)" />
       <div id="content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </div>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BackLink } from "@/components/BackLink";
 import { pageClass } from "@/components/shell/page";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { RecipeBuilder } from "@/features/recipes/components/RecipeBuilder";
@@ -18,6 +19,7 @@ export default async function Page({
   const t = await getTranslations({ locale });
   return (
     <main className={pageClass}>
+      <BackLink fallback="/diary" />
       <SectionHeader as="h1" title={t("recipes.title")} />
       <RecipeBuilder id={id.toLowerCase()} />
     </main>

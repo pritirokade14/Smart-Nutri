@@ -263,6 +263,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get claimWheyProtein => 'Whey protein';
 
   @override
+  String get commonBack => 'Back';
+
+  @override
   String get commonCancel => 'Cancel';
 
   @override
@@ -272,6 +275,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonComingSoon => 'Coming soon';
 
   @override
+  String get commonDecreaseAmount => 'Decrease amount';
+
+  @override
   String get commonDisclaimer => 'Information, not medical advice.';
 
   @override
@@ -279,6 +285,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonGoHome => 'Go to the home page';
+
+  @override
+  String get commonIncreaseAmount => 'Increase amount';
 
   @override
   String get commonLoading => 'Loading…';
@@ -312,6 +321,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareBetterUnknown => 'Cannot compare: missing on a label';
 
   @override
+  String get comparePickBoth => 'Choose two products to see them side by side.';
+
+  @override
   String get comparePickSecond => 'Choose a product to compare with';
 
   @override
@@ -334,6 +346,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareRowSugarsG => 'Sugars (per 100 g/ml)';
+
+  @override
+  String get compareSlotA => 'Product A';
+
+  @override
+  String get compareSlotB => 'Product B';
+
+  @override
+  String get compareSlotChange => 'Change';
+
+  @override
+  String get compareSlotChoose => 'Choose a product';
 
   @override
   String get compareTitle => 'Compare';
@@ -453,6 +477,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmIngredients => 'Ingredients';
+
+  @override
+  String get confirmLabelPhoto =>
+      'Your label photo. Tap to enlarge and check the values against it.';
 
   @override
   String get confirmLeaveBlankHint => 'Leave blank if it isn\'t printed';
@@ -685,6 +713,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diaryAdd => 'Add food';
 
   @override
+  String get diaryAddRecentFavourites => 'Recent and favourites';
+
+  @override
+  String get diaryAddShort => '+ Add';
+
+  @override
   String diaryAddToSlot(String slot) {
     return 'Add to $slot';
   }
@@ -763,6 +797,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diaryMarkPartial => 'Mark as partly logged';
+
+  @override
+  String get diaryMealMenu => 'Meal options';
 
   @override
   String get diaryMove => 'Move to another meal';
@@ -1018,6 +1055,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorBarcodeAlreadyUsed =>
       'You already have a food with this barcode.';
+
+  @override
+  String get errorBetaFull =>
+      'SmartNutri\'s free beta is full right now. Thank you for your interest — please check back soon.';
 
   @override
   String get errorBodyFatOutOfRange =>
@@ -1558,6 +1599,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyToday => 'Today';
 
   @override
+  String get homeAddMemberShort => 'Add';
+
+  @override
   String get homeCardsAllergyCheckAddCta => 'Add allergies';
 
   @override
@@ -1646,8 +1690,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCardsWeeklyFamilyTitle => 'This week';
 
   @override
+  String get homeCheckingFor => 'Checking for';
+
+  @override
+  String homeFocus(String mode) {
+    return 'Focus: $mode';
+  }
+
+  @override
+  String get homeFocusChange => 'Change';
+
+  @override
+  String get homeFocusChangeLabel => 'Change your focus';
+
+  @override
+  String get homeHeroBody =>
+      'Check a pack for everyone in your family at once.';
+
+  @override
+  String get homeHeroTitle => 'Is this food right for us?';
+
+  @override
   String get homeLabelBody =>
       'No barcode, or a product we don\'t know yet? Photograph the label.';
+
+  @override
+  String get homeLabelPhoto => 'Label photo';
 
   @override
   String get homeLabelTitle => 'Photograph a label';
@@ -1655,6 +1723,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeManualBody =>
       'Type the nutrition facts from the pack yourself.';
+
+  @override
+  String get homeQuickAddMember => 'Add family member';
+
+  @override
+  String get homeQuickCompare => 'Compare';
+
+  @override
+  String get homeQuickLogFood => 'Log food';
+
+  @override
+  String get homeQuickLogWeight => 'Log weight';
+
+  @override
+  String get homeQuickTitle => 'Quick actions';
 
   @override
   String get homeRecentEmptyBody => 'Products you check will show up here.';
@@ -1666,6 +1749,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRecentTitle => 'Recent scans';
 
   @override
+  String get homeScanBarcode => 'Scan barcode';
+
+  @override
   String get homeScanBody =>
       'Use your camera, or type the number under the barcode.';
 
@@ -1674,6 +1760,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSubtitle => 'What would you like to check today?';
+
+  @override
+  String get homeTipsTitle => 'Good to know';
 
   @override
   String homeWelcome(String name) {
@@ -1731,21 +1820,378 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelUploading => 'Uploading the photo…';
 
   @override
-  String get landingCtaStart => 'Get started';
+  String get landingClaimsAltOats =>
+      'A bowl of oats and almonds beside a plain cereal pack';
 
   @override
-  String get landingEyebrow => 'For Indian families';
+  String get landingClaimsAltSfBiscuit =>
+      'A stack of round biscuits beside a plain paper pack';
 
   @override
-  String get landingHeroBody =>
-      'Scan a barcode or photograph the label. SmartNutri reads it, checks it against each person\'s age, allergies and diet, and tells you why.';
+  String get landingClaimsAltWheyPowder =>
+      'A woman in sportswear holds a plain pouch in her kitchen';
+
+  @override
+  String get landingClaimsBody =>
+      'We check front-of-pack claims against the nutrition table and FSSAI limits. Three of our example products:';
+
+  @override
+  String get landingClaimsOnFront => 'On the front';
+
+  @override
+  String landingClaimsTitle(String claim, String value) {
+    return 'The front says “$claim”. The label shows $value g of sugar per 100 g.';
+  }
+
+  @override
+  String get landingCtaBody =>
+      'On Android and the web, in English, हिंदी and मराठी.';
+
+  @override
+  String get landingCtaPhotoAlt =>
+      'Someone checks a pack on their phone in a home kitchen in the evening';
+
+  @override
+  String get landingCtaTitle => 'Check your next snack before you buy it.';
+
+  @override
+  String get landingDemoBody =>
+      'Pick a product, then tap a person to see why they got that answer.';
+
+  @override
+  String get landingDemoExampleNote =>
+      'Example products and example people, checked by SmartNutri\'s rules. These are not your results.';
+
+  @override
+  String get landingDemoHideWhy => 'Back';
+
+  @override
+  String get landingDemoHint => 'Swipe, or use the arrow keys';
+
+  @override
+  String landingDemoLive(String product, String summary) {
+    return '$product. $summary';
+  }
+
+  @override
+  String landingDemoLiveItem(String person, String status) {
+    return '$person: $status';
+  }
+
+  @override
+  String get landingDemoNext => 'Next product';
+
+  @override
+  String get landingDemoNoReasons =>
+      'No rule flagged anything for this person.';
+
+  @override
+  String landingDemoOnFront(String claim) {
+    return 'On the front: $claim';
+  }
+
+  @override
+  String get landingDemoPersonAlertChild => 'Child, 9';
+
+  @override
+  String get landingDemoPersonBpParent => 'Blood pressure';
+
+  @override
+  String get landingDemoPersonDetailAlertChild =>
+      'Child, 9, avoiding added sugar and sweeteners';
+
+  @override
+  String get landingDemoPersonDetailBpParent =>
+      'Parent, 70, with high blood pressure';
+
+  @override
+  String get landingDemoPersonDetailDiabeticAdult => 'Adult, 52, with diabetes';
+
+  @override
+  String get landingDemoPersonDetailPeanutAllergic =>
+      'Adult with a peanut allergy';
+
+  @override
+  String get landingDemoPersonDetailVeganAdult => 'Adult who eats vegan';
+
+  @override
+  String get landingDemoPersonDetailWeightLossAdult =>
+      'Adult who is losing weight';
+
+  @override
+  String get landingDemoPersonDiabeticAdult => 'Blood sugar';
+
+  @override
+  String get landingDemoPersonPeanutAllergic => 'Peanut allergy';
+
+  @override
+  String get landingDemoPersonVeganAdult => 'Vegan';
+
+  @override
+  String get landingDemoPersonWeightLossAdult => 'Losing weight';
+
+  @override
+  String get landingDemoPhotoAltCola => 'A glass of cola with ice';
+
+  @override
+  String get landingDemoPhotoAltCurd =>
+      'A clay bowl of fresh curd with a spoon';
+
+  @override
+  String get landingDemoPhotoAltNamkeen =>
+      'A bowl of namkeen mixture with peanuts and curry leaves';
+
+  @override
+  String get landingDemoPhotoAltSfBiscuit =>
+      'Round biscuits on a plate beside a cup of tea';
+
+  @override
+  String landingDemoPosition(String current, String total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get landingDemoPrev => 'Previous product';
+
+  @override
+  String get landingDemoProductCola => 'Cola';
+
+  @override
+  String get landingDemoProductCurd => 'Curd (dahi)';
+
+  @override
+  String get landingDemoProductNamkeen => 'Namkeen';
+
+  @override
+  String get landingDemoProductSfBiscuit => 'Sugar-free biscuits';
+
+  @override
+  String get landingDemoShowWhy => 'Why?';
+
+  @override
+  String get landingDemoTitle => 'Try it yourself';
+
+  @override
+  String get landingGoalsAltAllergyDiet =>
+      'Hands hold a pack in front of a shop shelf';
+
+  @override
+  String get landingGoalsAltEatBetter => 'Packs of snacks on a shop shelf';
+
+  @override
+  String get landingGoalsAltFamily =>
+      'A basket of fruit, vegetables, milk and groceries';
+
+  @override
+  String get landingGoalsAltGym =>
+      'A tub of protein powder and a shaker on a gym bench';
+
+  @override
+  String get landingGoalsAltHealthCondition =>
+      'An older woman reads the label of a pack in her kitchen';
+
+  @override
+  String get landingGoalsAltWeightLoss =>
+      'A thali with roti, dal, curd and salad';
+
+  @override
+  String get landingGoalsBody =>
+      'Pick up to three when you sign up. The rules behind every answer are the same for everyone.';
+
+  @override
+  String get landingGoalsPanelAllergyDiet =>
+      'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so, and in that case it\'s never OK.';
+
+  @override
+  String get landingGoalsPanelEatBetter =>
+      'Compare products and understand the label, line by line.';
+
+  @override
+  String get landingGoalsPanelFamily =>
+      'Add children, parents or grandparents. Each person gets their own answer for the same product.';
+
+  @override
+  String get landingGoalsPanelGym =>
+      'Protein per serving, per 100 g and per 100 kcal, with protein claims checked against the label.';
+
+  @override
+  String get landingGoalsPanelHealthCondition =>
+      'Checks sugar, salt and fat for diabetes, prediabetes, PCOS or high blood pressure.';
+
+  @override
+  String get landingGoalsPanelWeightLoss =>
+      'See calories, sugar and protein, and keep a food diary in katori and roti.';
+
+  @override
+  String get landingGoalsTitle => 'Made for your goal, whatever it is.';
+
+  @override
+  String get landingHeroAnswerNote =>
+      'Example product and example people, checked by the same rules as the app.';
+
+  @override
+  String get landingHeroAnswerTitle => 'One pack. Three answers.';
+
+  @override
+  String get landingHeroCanvasLabel =>
+      'A biscuit pack marked Sugar Free turns over to show its label, and SmartNutri highlights maltodextrin, palm oil and salt.';
+
+  @override
+  String get landingHeroCtaDemo => 'Try an example';
+
+  @override
+  String get landingHeroCtaStart => 'Get started';
+
+  @override
+  String get landingHeroFoundMaltodextrin => 'Maltodextrin';
+
+  @override
+  String get landingHeroFoundMaltodextrinNote => 'A sugar under another name';
+
+  @override
+  String get landingHeroFoundPalm => 'Palm oil';
+
+  @override
+  String landingHeroFoundPalmNote(String value) {
+    return 'High in saturated fat: $value g per 100 g';
+  }
+
+  @override
+  String get landingHeroFoundSalt => 'Salt';
+
+  @override
+  String landingHeroFoundSaltNote(String value) {
+    return '$value g per 100 g';
+  }
+
+  @override
+  String get landingHeroFoundTitle => 'What SmartNutri found on the label';
+
+  @override
+  String get landingHeroGoalBpParent => 'Blood pressure';
+
+  @override
+  String get landingHeroGoalBuildMuscleAdult => 'Building muscle';
+
+  @override
+  String get landingHeroGoalDiabeticAdult => 'Blood sugar';
+
+  @override
+  String get landingHeroLabelTitle => 'Back of the pack';
+
+  @override
+  String get landingHeroLead =>
+      'SmartNutri reads the label and checks it against your health, diet and allergies, and for the people you buy food for. In English, हिंदी and मराठी.';
+
+  @override
+  String get landingHeroScrollHint => 'Scroll';
+
+  @override
+  String get landingHeroStageAnswer => 'Get your answer';
+
+  @override
+  String get landingHeroStagePick => 'Pick up the pack';
+
+  @override
+  String get landingHeroStageScan => 'Scan the label';
+
+  @override
+  String get landingHeroStageTurn => 'Turn it over';
+
+  @override
+  String get landingHeroStagesLabel => 'What happens as you scroll';
 
   @override
   String get landingHeroTitle =>
-      'Know if a packaged food is right for each member of your family';
+      'Scan any packaged food. Know if it\'s right for you.';
+
+  @override
+  String get landingHowAltAnswer => 'A man reads a pack in a shop aisle';
+
+  @override
+  String get landingHowAltCheck =>
+      'A woman checks label details on her phone at a table';
+
+  @override
+  String get landingHowAltScan =>
+      'A hand holds a phone next to a pack on a shop shelf';
+
+  @override
+  String get landingHowStep1Body =>
+      'Point your phone at the pack, in the shop or at home. If we don\'t know the product yet, a photo of the label is enough.';
+
+  @override
+  String get landingHowStep1Title =>
+      'Scan the barcode, or photograph the label';
+
+  @override
+  String get landingHowStep2Body =>
+      'You see the numbers we read from the label and confirm them. Nothing is saved until you do.';
+
+  @override
+  String get landingHowStep2Title => 'Check what we read';
+
+  @override
+  String landingHowStep3Body(
+    String avoid,
+    String caution,
+    String ok,
+    String unknown,
+  ) {
+    return '$ok, $caution, $avoid or $unknown, for you and each person you add, with the reasons in plain words.';
+  }
+
+  @override
+  String get landingHowStep3Title => 'Get an answer for each person';
+
+  @override
+  String landingHowStepLabel(String n) {
+    return 'Step $n';
+  }
 
   @override
   String get landingHowTitle => 'How it works';
+
+  @override
+  String get landingKitchenBackdropAlt =>
+      'A wooden kitchen counter in morning light';
+
+  @override
+  String get landingKitchenBody =>
+      'Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.';
+
+  @override
+  String get landingKitchenCredit =>
+      'NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.';
+
+  @override
+  String get landingKitchenListLabel => 'Packs on a kitchen counter';
+
+  @override
+  String get landingKitchenPackAltBlackPepper =>
+      'NessBid Black Pepper Powder pack';
+
+  @override
+  String get landingKitchenPackAltCardamom => 'NessBid Cardamom Powder pack';
+
+  @override
+  String get landingKitchenPackAltCinnamon => 'NessBid Cinnamon Powder pack';
+
+  @override
+  String get landingKitchenPackAltClove => 'NessBid Clove Powder pack';
+
+  @override
+  String get landingKitchenPackAltCumin => 'NessBid Cumin Powder pack';
+
+  @override
+  String get landingKitchenPackAltDryGinger => 'NessBid Dry Ginger Powder pack';
+
+  @override
+  String get landingKitchenPackAltKashmiriChilli =>
+      'NessBid Kashmiri Red Chilli Powder pack';
+
+  @override
+  String get landingKitchenTitle => 'Made for the packs in an Indian kitchen.';
 
   @override
   String get landingMetaDescription =>
@@ -1756,25 +2202,51 @@ class AppLocalizationsEn extends AppLocalizations {
       'SmartNutri AI – is this packaged food right for your family?';
 
   @override
-  String get landingStep1Body =>
-      'Scan the barcode, or take a photo of the nutrition label on the pack.';
+  String get landingNavDemo => 'Try it';
 
   @override
-  String get landingStep1Title => 'Scan or snap';
+  String get landingNavGoals => 'Your goal';
 
   @override
-  String get landingStep2Body =>
-      'You confirm the label details before anything is saved.';
+  String get landingNavHow => 'How it works';
 
   @override
-  String get landingStep2Title => 'Check what we read';
+  String get landingPortalWord => 'Open.';
 
   @override
-  String get landingStep3Body =>
-      'Get a simple result for each family member, with the reasons in plain words.';
+  String get landingTrustAdviceBody =>
+      'SmartNutri helps you read labels. It doesn\'t diagnose or treat anything. Ask your doctor or dietitian about your diet.';
 
   @override
-  String get landingStep3Title => 'See who it suits';
+  String get landingTrustAdviceTitle => 'Information, not medical advice';
+
+  @override
+  String get landingTrustBody =>
+      'Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.';
+
+  @override
+  String get landingTrustIndiaBody =>
+      'We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.';
+
+  @override
+  String get landingTrustIndiaTitle => 'Your health data is stored in India';
+
+  @override
+  String get landingTrustRulesLink => 'Read how we score';
+
+  @override
+  String get landingTrustTitle1 => 'Rules decide.';
+
+  @override
+  String get landingTrustTitle2 => 'AI only explains.';
+
+  @override
+  String landingTrustUnknownBody(String unknown) {
+    return 'If an allergy or diet check needs the ingredients and we can\'t read them clearly, the answer is “$unknown”, never OK. An allergy never gets an OK on a guess.';
+  }
+
+  @override
+  String get landingTrustUnknownTitle => 'Unknown is not safe';
 
   @override
   String get languageEn => 'English';
@@ -1896,6 +2368,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersAdd => 'Add a family member';
 
   @override
+  String membersAllergyChip(String allergen) {
+    return '$allergen allergy';
+  }
+
+  @override
   String membersBorn(String year) {
     return 'Born $year';
   }
@@ -2014,6 +2491,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersFormSave => 'Save';
 
   @override
+  String get membersFormSectionAbout => 'About them';
+
+  @override
+  String get membersFormSectionGoalBody => 'Goal and body';
+
+  @override
+  String get membersFormSectionHealth => 'Health and allergies';
+
+  @override
   String get membersFormSex => 'Sex (optional)';
 
   @override
@@ -2038,6 +2524,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersGoalWeightLoss => 'Lose weight';
+
+  @override
+  String get membersIncompleteBirthYear =>
+      'Add a year of birth to complete this profile';
 
   @override
   String get membersLimitReached =>
@@ -2105,6 +2595,260 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get methodologyPendingReview =>
       'These thresholds are working values, pending review by a clinician.';
+
+  @override
+  String get methodologyRuleAddedSugar => 'Added sugar';
+
+  @override
+  String get methodologyRuleAdult => 'Adult';
+
+  @override
+  String methodologyRuleAgeFrom(String n) {
+    return 'From age $n';
+  }
+
+  @override
+  String get methodologyRuleAnimalOther => 'Other animal products';
+
+  @override
+  String get methodologyRuleAppliesTo => 'Applies to';
+
+  @override
+  String get methodologyRuleArtificialSweetener => 'Artificial sweeteners';
+
+  @override
+  String get methodologyRuleAverage => 'Average';
+
+  @override
+  String get methodologyRuleAvoidPctOfLimit => 'Avoid above, % of daily limit';
+
+  @override
+  String get methodologyRuleAvoidSaltG => 'Avoid above, salt (g)';
+
+  @override
+  String get methodologyRuleAvoidSugarsG => 'Avoid above, sugars (g)';
+
+  @override
+  String get methodologyRuleBeverage => 'Beverages';
+
+  @override
+  String get methodologyRuleCarbs => 'Carbohydrate';
+
+  @override
+  String get methodologyRuleCardioHighIn => 'Also flagged when high in';
+
+  @override
+  String get methodologyRuleCautionCarbsPerServingG =>
+      'Caution above, carbohydrate per serving (g)';
+
+  @override
+  String get methodologyRuleCautionEnergyKcal => 'Caution above, energy (kcal)';
+
+  @override
+  String get methodologyRuleCautionNutriscore =>
+      'Caution at Nutri-Score grades';
+
+  @override
+  String get methodologyRuleCautionPctOfLimit =>
+      'Caution above, % of daily limit';
+
+  @override
+  String get methodologyRuleCautionSaltG => 'Caution above, salt (g)';
+
+  @override
+  String get methodologyRuleCautionSugarsG => 'Caution above, sugars (g)';
+
+  @override
+  String get methodologyRuleChildMaxAge => 'Child, under age';
+
+  @override
+  String get methodologyRuleChildSaltGByMinAge => 'Child salt limit by age (g)';
+
+  @override
+  String get methodologyRuleChildStatus => 'Status for children';
+
+  @override
+  String get methodologyRuleChildSugarGByMinAge =>
+      'Child sugar limit by age (g)';
+
+  @override
+  String get methodologyRuleContains => 'Contains';
+
+  @override
+  String get methodologyRuleDairy => 'Dairy';
+
+  @override
+  String get methodologyRuleDefault => 'Default';
+
+  @override
+  String get methodologyRuleDrink => 'Drink';
+
+  @override
+  String get methodologyRuleEnergy => 'Energy';
+
+  @override
+  String get methodologyRuleExclude => 'Not counted';
+
+  @override
+  String get methodologyRuleFat => 'Fat';
+
+  @override
+  String get methodologyRuleFatG => 'Fat (g)';
+
+  @override
+  String get methodologyRuleFemale => 'Female';
+
+  @override
+  String get methodologyRuleFood => 'Food';
+
+  @override
+  String get methodologyRuleFreeSugarDailyLimitG =>
+      'Daily free-sugar limit by age (g)';
+
+  @override
+  String get methodologyRuleGoodProteinGPer100kcal =>
+      'Good protein, g per 100 kcal';
+
+  @override
+  String get methodologyRuleGrade => 'Grade';
+
+  @override
+  String get methodologyRuleHighProteinMinEnergyPct =>
+      'High protein, at least % of energy';
+
+  @override
+  String get methodologyRuleInfant => 'Infant';
+
+  @override
+  String get methodologyRuleInfantMaxAge => 'Infant, under age';
+
+  @override
+  String get methodologyRuleInfantStatus => 'Status for infants';
+
+  @override
+  String get methodologyRuleJainExclusions => 'Jain exclusions';
+
+  @override
+  String get methodologyRuleLight => 'Light activity';
+
+  @override
+  String get methodologyRuleLowFatMaxG => 'Low fat, up to (g)';
+
+  @override
+  String get methodologyRuleLowSodiumMaxMg => 'Low sodium, up to (mg)';
+
+  @override
+  String get methodologyRuleLowSugarMaxG => 'Low sugar, up to (g)';
+
+  @override
+  String get methodologyRuleMaida => 'Maida (refined flour)';
+
+  @override
+  String get methodologyRuleMale => 'Male';
+
+  @override
+  String get methodologyRuleMax => 'Maximum';
+
+  @override
+  String get methodologyRuleMaxAge => 'Under age';
+
+  @override
+  String get methodologyRuleMaxPoints => 'Maximum points';
+
+  @override
+  String get methodologyRuleMin => 'Minimum';
+
+  @override
+  String get methodologyRuleMinors => 'Under 18';
+
+  @override
+  String get methodologyRuleModerate => 'Moderate activity';
+
+  @override
+  String get methodologyRuleMsg => 'MSG';
+
+  @override
+  String get methodologyRuleNearPct => 'Near the limit, %';
+
+  @override
+  String get methodologyRuleOtherProteinTerms => 'Other protein names';
+
+  @override
+  String get methodologyRulePalmOil => 'Palm oil';
+
+  @override
+  String get methodologyRulePossible => 'May contain';
+
+  @override
+  String get methodologyRuleProtein => 'Protein';
+
+  @override
+  String get methodologyRuleProteinAmountShortfallPct =>
+      'Protein claim shortfall allowed (%)';
+
+  @override
+  String get methodologyRuleProteinMinAge => 'Protein guide from age';
+
+  @override
+  String get methodologyRuleRefinedSugarTerms => 'Refined sugar names';
+
+  @override
+  String get methodologyRuleRounding => 'Rounding';
+
+  @override
+  String get methodologyRuleSaltG => 'Salt (g)';
+
+  @override
+  String get methodologyRuleSatFatG => 'Saturated fat (g)';
+
+  @override
+  String get methodologyRuleSedentary => 'Mostly sitting';
+
+  @override
+  String get methodologyRuleSourceOfProteinMinEnergyPct =>
+      'Source of protein, at least % of energy';
+
+  @override
+  String get methodologyRuleSugarFreeMaxG => 'Sugar free, up to (g)';
+
+  @override
+  String get methodologyRuleSugarG => 'Sugar (g)';
+
+  @override
+  String get methodologyRuleSugarsG => 'Sugars (g)';
+
+  @override
+  String get methodologyRuleSuspectMinProteinG =>
+      'Protein per 100 g that suggests a supplement';
+
+  @override
+  String get methodologyRuleSuspectProteinWords => 'Protein words';
+
+  @override
+  String get methodologyRuleSuspectTerms => 'Supplement words';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodCategories =>
+      'Whole-food categories';
+
+  @override
+  String get methodologyRuleSuspectWholeFoodTerms => 'Whole-food words';
+
+  @override
+  String get methodologyRuleTerms => 'Ingredient names';
+
+  @override
+  String get methodologyRuleUnrefinedSugarExcludes =>
+      'Not counted as refined sugar';
+
+  @override
+  String get methodologyRuleVery => 'Very active';
+
+  @override
+  String get methodologyRuleWeeks => 'Weeks';
+
+  @override
+  String get methodologyRuleWheyTerms => 'Whey names';
 
   @override
   String get methodologySectionAllergensDescription =>
@@ -2312,6 +3056,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSearch => 'Search';
 
   @override
+  String get navYouAndMore => 'You & more';
+
+  @override
   String get notfoundGoToLabel =>
       'We don\'t know this product yet — photograph its label';
 
@@ -2394,6 +3141,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileGiveConsent => 'Agree';
+
+  @override
+  String get profileGroupAccount => 'Account';
+
+  @override
+  String get profileGroupDanger => 'Danger zone';
+
+  @override
+  String get profileGroupPreferences => 'Preferences';
+
+  @override
+  String get profileGroupPrivacy => 'Privacy';
+
+  @override
+  String get profileHubConsents => 'Consents';
+
+  @override
+  String get profileHubConsentsBody => 'What you agreed to, and changing it';
+
+  @override
+  String get profileHubFeatures => 'All features';
+
+  @override
+  String get profileHubPrivacyTerms => 'Privacy and terms';
+
+  @override
+  String get profileHubQuickAdd => 'Quick add';
+
+  @override
+  String get profileHubSettings => 'Settings';
 
   @override
   String get profilePrivacyTitle => 'Privacy and consent';
@@ -2479,6 +3256,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We did not find a higher-protein option of this kind.';
 
   @override
+  String get proteinSwapsNoneLogged =>
+      'Log something today and we will suggest higher-protein options for it.';
+
+  @override
   String get proteinSwapsTitle => 'Higher-protein options';
 
   @override
@@ -2496,6 +3277,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String reasonAllergenContains(String allergen) {
     return 'Contains $allergen, which is on your avoid list.';
+  }
+
+  @override
+  String reasonAllergenIngredientsUnverified(String allergen) {
+    return 'These ingredients come from a public database and were not checked against the pack. Check the label for $allergen.';
   }
 
   @override
@@ -2567,6 +3353,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String reasonCustomAlertUnknown(String alerts) {
     return 'These alerts couldn\'t be checked: $alerts.';
+  }
+
+  @override
+  String reasonDietIngredientsUnverified(String diet) {
+    return 'These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the $diet diet.';
   }
 
   @override
@@ -2781,6 +3572,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportTitle => 'What\'s wrong with this product\'s data?';
 
   @override
+  String get resultFactsLabel => 'Product facts';
+
+  @override
   String get resultFamilyTitle => 'For your family';
 
   @override
@@ -2800,7 +3594,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultIngredients => 'Ingredients';
 
   @override
+  String get resultLoadingTitle => 'Checking it for your family…';
+
+  @override
   String get resultMembersTitle => 'For your family';
+
+  @override
+  String get resultMoreActions => 'More options';
 
   @override
   String get resultNoIngredients => 'Ingredients not available';
@@ -2812,10 +3612,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultNutritionTitle => 'Nutrition per 100 g/ml';
 
   @override
+  String resultProductPhoto(String name) {
+    return 'Photo of $name';
+  }
+
+  @override
   String get resultScanAnother => 'Scan another product';
 
   @override
+  String resultSuitsJump(String name, String status) {
+    return '$name: $status. Go to the result';
+  }
+
+  @override
   String get resultTitle => 'Result';
+
+  @override
+  String get resultWhoItSuits => 'For each person';
 
   @override
   String get resultYou => 'You';
@@ -2827,6 +3640,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanCameraUnavailable =>
       'No camera found. You can type the barcode instead.';
+
+  @override
+  String get scanHoldSteady => 'Hold steady';
 
   @override
   String get scanInvalid =>
@@ -2863,6 +3679,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanTitle => 'Scan a barcode';
+
+  @override
+  String get scanTorchOff => 'Turn the torch off';
+
+  @override
+  String get scanTorchOn => 'Turn the torch on';
 
   @override
   String get searchHint =>
@@ -3910,6 +4732,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceButtonHoldFor(String name) {
     return 'Hold to ask, $name';
   }
+
+  @override
+  String get voiceButtonTapStart => 'Tap to start asking';
+
+  @override
+  String get voiceButtonTapStop => 'Tap to stop and send';
 
   @override
   String voiceElapsed(String seconds) {

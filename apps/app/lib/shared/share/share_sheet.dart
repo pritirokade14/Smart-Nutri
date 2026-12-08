@@ -11,7 +11,6 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/observability/analytics.dart';
 import '../../core/theme/sn_colors.dart';
 import '../../core/theme/tokens.g.dart';
-import '../../features/meals/presentation/log_meal_sheet.dart';
 import '../widgets/buttons.dart';
 import '../widgets/off_attribution.dart';
 import 'share_text.dart';

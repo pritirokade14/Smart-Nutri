@@ -1,3 +1,4 @@
+import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 from starlette.testclient import TestClient
 
@@ -14,6 +15,19 @@ def test_engine_is_built_from_the_given_settings():
     url = "postgresql+psycopg://u:p@db.example.invalid:6543/custom"
     app = create_app(_settings(url))
     assert app.state.engine.url.render_as_string(hide_password=False) == url
+
+
+def test_bad_scoring_config_stops_the_app_at_creation(monkeypatch):
+    """The bundled scoring data is loaded (and validated) when the app is built, so a bad
+    thresholds.yaml fails the deploy instead of answering every analysis with a 500."""
+    from app import main
+
+    def bad_config():
+        raise ValueError("allergen_unverified_status must be one of ['unknown', 'avoid']")
+
+    monkeypatch.setattr(main, "load_config", bad_config)
+    with pytest.raises(ValueError, match="allergen_unverified_status"):
+        create_app(_settings("postgresql+psycopg://u:p@h.invalid/x"))
 
 
 def test_two_apps_get_independent_engines():

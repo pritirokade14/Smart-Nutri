@@ -28,13 +28,25 @@ String compareLocation(ProductRef a, ProductRef? b, {String? memberId}) =>
       'member_id': ?memberId,
     });
 
-/// `/search`, or `/search?a=|a_barcode=&member_id=` to pick the second
-/// product of a compare.
-String searchLocation({ProductRef? compareWith, String? memberId}) =>
-    _location('/search', {
-      ..._refParams('a', compareWith),
-      if (compareWith != null) 'member_id': ?memberId,
-    });
+/// A product chosen in search's pick mode, popped back to the caller.
+class PickedProduct {
+  const PickedProduct({required this.ref, required this.name});
+
+  final ProductRef ref;
+  final String name;
+}
+
+/// `/search`, `/search?pick=1` (pop the chosen [PickedProduct] back), or
+/// `/search?a=|a_barcode=&member_id=` to pick the second product of a compare.
+String searchLocation({
+  ProductRef? compareWith,
+  String? memberId,
+  bool pick = false,
+}) => _location('/search', {
+  ..._refParams('a', compareWith),
+  if (compareWith != null) 'member_id': ?memberId,
+  if (pick) 'pick': '1',
+});
 
 /// `/result?product_id=` for our products, else `/result?barcode=`.
 String resultLocation(ProductRef ref) => _location(

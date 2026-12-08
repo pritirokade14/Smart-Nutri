@@ -10,7 +10,6 @@ import '../../../core/network/api_client.dart';
 import '../../../core/observability/analytics.dart';
 import '../../../core/theme/sn_colors.dart';
 import '../../../core/theme/tokens.g.dart';
-import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/disclaimer_footer.dart';
 import '../../../shared/widgets/nutri_score_chip.dart';
 import '../../../shared/widgets/off_attribution.dart';
@@ -26,6 +25,10 @@ import 'product_discovery_providers.dart';
 /// Two products side by side, per 100 g/ml, with the "better" side of each
 /// row exactly as the API decided it (`CompareOut.better`). Nothing is
 /// compared on the device.
+///
+/// Opened bare (a tab or More) or with only one product, it shows two slots
+/// (A and B). Each opens search in pick mode and takes the product back;
+/// once both are set the comparison appears below.
 class CompareScreen extends ConsumerStatefulWidget {
   const CompareScreen({super.key, required this.a, this.b, this.memberId});
 
@@ -36,86 +39,218 @@ class CompareScreen extends ConsumerStatefulWidget {
   final String? memberId;
 
   static const pickKey = Key('compare-pick-products');
+  static const slotAKey = Key('compare-slot-a');
+  static const slotBKey = Key('compare-slot-b');
 
   @override
   ConsumerState<CompareScreen> createState() => _CompareScreenState();
 }
 
+typedef _CompareQuery = ({ProductRef a, ProductRef b, String? memberId});
+
 class _CompareScreenState extends ConsumerState<CompareScreen> {
+  ProductRef? _a;
+  ProductRef? _b;
+  String? _nameA;
+  String? _nameB;
+
   @override
   void initState() {
     super.initState();
-    if (widget.a != null && widget.b != null) {
+    _a = widget.a;
+    _b = widget.b;
+    if (_a != null && _b != null) {
       // Event name only.
       ref.read(analyticsProvider).track('compare_opened');
+    }
+  }
+
+  Future<void> _pick(bool isA) async {
+    final picked = await context.push<PickedProduct>(
+      searchLocation(pick: true),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (isA) {
+        _a = picked.ref;
+        _nameA = picked.name;
+      } else {
+        _b = picked.ref;
+        _nameB = picked.name;
+      }
+    });
+    if (_a != null && _b != null) {
+      ref.read(analyticsProvider).track('compare_opened');
+    }
+  }
+
+  Future<void> _refresh(_CompareQuery q) async {
+    ref.invalidate(compareProvider(q));
+    try {
+      await ref.read(compareProvider(q).future);
+    } catch (_) {
+      // The error state shows it.
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final a = widget.a;
-    final b = widget.b;
-    final Widget body;
-    if (a == null) {
-      // Opened from a tab or More: pick the products first.
-      body = Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(SnTokens.space4),
-          child: EmptyState(
-            icon: Icons.compare_arrows_rounded,
-            title: l10n.compareTitle,
-            body: l10n.searchHint,
-            action: PrimaryButton(
-              buttonKey: CompareScreen.pickKey,
-              label: l10n.searchTitle,
-              icon: Icons.search_rounded,
-              onPressed: () => context.push(searchLocation()),
-            ),
-          ),
-        ),
-      );
-    } else if (b == null) {
-      body = Center(
-        child: Padding(
-          padding: const EdgeInsets.all(SnTokens.space4),
-          child: PrimaryButton(
-            label: l10n.comparePickSecond,
-            icon: Icons.search_rounded,
-            onPressed: () => context.pushReplacement(
-              searchLocation(compareWith: a, memberId: widget.memberId),
-            ),
-          ),
+    final a = _a;
+    final b = _b;
+    final _CompareQuery? query = a != null && b != null
+        ? (a: a, b: b, memberId: widget.memberId)
+        : null;
+    final Widget results;
+    if (query == null) {
+      results = Padding(
+        padding: const EdgeInsets.only(top: SnTokens.space4),
+        child: EmptyState(
+          icon: Icons.compare_arrows_rounded,
+          title: l10n.compareTitle,
+          body: l10n.comparePickBoth,
         ),
       );
     } else {
-      final query = (a: a, b: b, memberId: widget.memberId);
-      body = ref
+      results = ref
           .watch(compareProvider(query))
           .when(
             skipLoadingOnRefresh: false,
-            loading: () => const SingleChildScrollView(
-              padding: EdgeInsets.all(SnTokens.space4),
+            loading: () => const Padding(
+              padding: EdgeInsets.only(top: SnTokens.space4),
               child: LoadingSkeleton(card: true, lines: 6),
             ),
-            error: (e, _) => Center(
-              child: SingleChildScrollView(
-                child: ErrorState(
-                  message: localizedErrorCode(
-                    l10n,
-                    e is DiscoveryFailure ? e.code : null,
-                  ),
-                  icon: Icons.cloud_off_rounded,
-                  onRetry: () => ref.invalidate(compareProvider(query)),
-                ),
+            error: (e, _) => ErrorState(
+              message: localizedErrorCode(
+                l10n,
+                e is DiscoveryFailure ? e.code : null,
               ),
+              icon: Icons.cloud_off_rounded,
+              onRetry: () => ref.invalidate(compareProvider(query)),
             ),
             data: (out) => _CompareView(out: out),
           );
     }
     return Scaffold(
       appBar: AppBar(title: Text(l10n.compareTitle)),
-      body: body,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          if (query != null) await _refresh(query);
+        },
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(SnTokens.space4),
+          children: [
+            Column(
+              key: CompareScreen.pickKey,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Slot(
+                  key: CompareScreen.slotAKey,
+                  label: l10n.compareSlotA,
+                  product: a,
+                  name: _nameA,
+                  onTap: () => _pick(true),
+                ),
+                const SizedBox(height: SnTokens.space2),
+                _Slot(
+                  key: CompareScreen.slotBKey,
+                  label: l10n.compareSlotB,
+                  product: b,
+                  name: _nameB,
+                  onTap: () => _pick(false),
+                ),
+              ],
+            ),
+            results,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One product slot: its label, the chosen product (if any) and a button to
+/// choose or change it.
+class _Slot extends StatelessWidget {
+  const _Slot({
+    super.key,
+    required this.label,
+    required this.product,
+    required this.name,
+    required this.onTap,
+  });
+
+  final String label;
+  final ProductRef? product;
+  final String? name;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final c = SnColors.of(context);
+    final chosen = product != null;
+    final title = chosen ? (name ?? label) : l10n.compareSlotChoose;
+    final action = chosen ? l10n.compareSlotChange : l10n.compareSlotChoose;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Semantics(
+        button: true,
+        label: '$label: $title. $action',
+        excludeSemantics: true,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(SnTokens.radiusLg),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 64),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: SnTokens.space3,
+                vertical: SnTokens.space2,
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    chosen ? Icons.check_circle_rounded : Icons.add_rounded,
+                    // Neutral ink: a green check by a product reads as "ok".
+                    color: chosen ? c.textPrimary : c.textSecondary,
+                  ),
+                  const SizedBox(width: SnTokens.space3),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          label,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: c.textSecondary,
+                          ),
+                        ),
+                        Text(title, style: theme.textTheme.titleMedium),
+                      ],
+                    ),
+                  ),
+                  if (chosen)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: SnTokens.space2,
+                      ),
+                      child: Text(
+                        l10n.compareSlotChange,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: c.textPrimary,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -200,8 +335,8 @@ class _CompareView extends StatelessWidget {
         better: better.sugarsPerServingG,
       ),
     ];
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(SnTokens.space4),
+    return Padding(
+      padding: const EdgeInsets.only(top: SnTokens.space4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -336,16 +471,18 @@ class _CompareRow extends StatelessWidget {
       BetterSide.same => l10n.compareBetterSame,
       _ => l10n.compareBetterUnknown,
     };
-    Widget cell(String side, Widget value) => Row(
+    // A Wrap, so the chip drops under the value when the column is narrow.
+    Widget cell(String side, Widget value) => Wrap(
+      spacing: SnTokens.space2,
+      runSpacing: SnTokens.space1,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Flexible(child: value),
-        if (better.json == side) ...[
-          const SizedBox(width: SnTokens.space2),
+        value,
+        if (better.json == side)
           _BetterChip(
             key: Key('compare-better-$side-$rowKey'),
             semantics: side == 'a' ? l10n.compareBetterA : l10n.compareBetterB,
           ),
-        ],
       ],
     );
     return Container(
@@ -382,7 +519,8 @@ class _CompareRow extends StatelessWidget {
 }
 
 /// "Better" on the side the API picked. A product comparison, not a member
-/// verdict, so it uses the brand colour rather than a verdict colour.
+/// verdict, so it is neutral ink: never a verdict colour, and never the green
+/// brand, which could read as "ok".
 class _BetterChip extends StatelessWidget {
   const _BetterChip({super.key, required this.semantics});
 
@@ -401,9 +539,9 @@ class _BetterChip extends StatelessWidget {
           vertical: SnTokens.space1 / 2,
         ),
         decoration: BoxDecoration(
-          color: c.brandSoft,
+          color: c.muted,
           borderRadius: BorderRadius.circular(SnTokens.radiusFull),
-          border: Border.all(color: c.brand),
+          border: Border.all(color: c.textPrimary),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -411,13 +549,13 @@ class _BetterChip extends StatelessWidget {
             Icon(
               Icons.thumb_up_rounded,
               size: SnTokens.fontSizeMd,
-              color: c.brand,
+              color: c.textPrimary,
             ),
             const SizedBox(width: SnTokens.space1),
             Text(
               l10n.compareBetterChip,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: c.brandStrong,
+                color: c.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),

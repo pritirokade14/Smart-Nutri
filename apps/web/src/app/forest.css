@@ -1,0 +1,28 @@
+/* "Forest" palette for the public pages (landing v3, the public header and
+   footer). Where a value matches the shared Forest tokens
+   (packages/design-tokens) it reuses them; the rest are landing-only brand
+   surfaces. None of these are verdict colours: verdicts always use the
+   shared --color-verdict-* tokens, and unknown stays grey. Kept apart from
+   globals.css so the verdict-colour checks there stay simple.
+   Dark mode: the landing page stays light (globals.css skips the dark swap
+   while .lp is shown); on other public pages the header and footer override
+   every token-backed value below with the deep values. */
+.forest {
+  --lp-page: var(--color-surface-canvas);
+  --lp-ink: var(--color-brand-strong);
+  --lp-muted: #4a5d55;
+  --lp-acc: var(--color-brand-primary);
+  --lp-on: var(--color-brand-on);
+  --lp-soft: #e3ede7;
+  --lp-line: #dde3dc;
+  --lp-card: var(--color-surface-default);
+  --lp-deep: #13322a;
+  --lp-deep-ink: #f2f5ef;
+  --lp-deep-muted: #b9c9c0;
+  --lp-hi: #f2c14e;
+  --lp-nav-h: 4.5rem;
+  /* The display stack, resolved here where next/font defines --font-jakarta
+     (the @theme --font-display only works through the font-display class). */
+  --lp-display:
+    var(--font-jakarta), var(--font-deva), var(--font-latin), sans-serif;
+}

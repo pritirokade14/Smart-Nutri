@@ -1,5 +1,5 @@
 import enMessages from "@smartnutri/i18n/messages/en.json";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PublicProduct } from "@/features/product/components/PublicProduct";
@@ -139,6 +139,19 @@ describe("PublicProduct", () => {
     evil.product.image_url = "https://evil.example/x.jpg";
     const { container } = view(evil);
     expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByTestId("product-initial").textContent).toBe("P");
+  });
+
+  it("a photo that fails to load becomes the initial-letter tile, never a broken image", () => {
+    const { container } = view(offProduct);
+    const img = container.querySelector("img");
+    if (!img) throw new Error("no image");
+    fireEvent.error(img);
+    expect(container.querySelector("img")).toBeNull();
+    const tile = screen.getByTestId("product-initial");
+    expect(tile.textContent).toBe("P");
+    expect(tile.getAttribute("aria-hidden")).toBe("true");
+    expect(tile.className).not.toMatch(/verdict/);
   });
 
   it("shows OFF attribution linked to the product page", () => {

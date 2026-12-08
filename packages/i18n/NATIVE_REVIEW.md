@@ -337,3 +337,161 @@ All of these are machine drafts in hi and mr.
 - [ ] **hi/mr `targets.how.{weight_trend,weight_latest}`**: "Weight used: {value} kg (your trend)" and "(your latest weigh-in)", shown in "How we got this".
 - [ ] **hi/mr `error.{weight_out_of_range,weight_not_found,date_range_too_long}`**: error messages (Marathi uses ४०० and २ ते ३००).
 - [ ] **hi/mr `diary.view.progress`**: "Progress" as a third Diary view next to Day and Week ("प्रगति" in both, with a spelling difference). Check it is not read as a medical outcome.
+
+## Beta seat cap
+- [ ] **hi/mr `error.beta_full`**: shown when the free beta has no seats left ("SmartNutri's free beta is full right now. Thank you for your interest — please check back soon."). Machine draft. Check "बीटा" / "बीटा" reads naturally for a trial version, and the tone is polite and apologetic, not a refusal.
+
+## UI polish 2026-12-08 (web fixes)
+Machine drafts in hi and mr.
+- [ ] **hi/mr `diary.meal_menu`**: "Meal options"
+- [ ] **hi/mr `diary.add_short`**: "+ Add"
+- [ ] **hi/mr `protein.swaps_none_logged`**: "Log something today and we will suggest higher-protein options for it."
+- [ ] **hi/mr `methodology.rule.age_from`**: "From age {n}"
+- [ ] **hi/mr `methodology.rule.beverage`**: "Beverages"
+- [ ] **hi/mr `methodology.rule.food`**: "Food"
+- [ ] **hi/mr `methodology.rule.drink`**: "Drink"
+- [ ] **hi/mr `methodology.rule.grade`**: "Grade"
+- [ ] **hi/mr `methodology.rule.max_points`**: "Maximum points"
+- [ ] **hi/mr `methodology.rule.fat`**: "Fat"
+- [ ] **hi/mr `methodology.rule.fat_g`**: "Fat (g)"
+- [ ] **hi/mr `methodology.rule.sat_fat_g`**: "Saturated fat (g)"
+- [ ] **hi/mr `methodology.rule.salt_g`**: "Salt (g)"
+- [ ] **hi/mr `methodology.rule.sugars_g`**: "Sugars (g)"
+- [ ] **hi/mr `methodology.rule.sugar_g`**: "Sugar (g)"
+- [ ] **hi/mr `methodology.rule.contains`**: "Contains"
+- [ ] **hi/mr `methodology.rule.possible`**: "May contain"
+- [ ] **hi/mr `methodology.rule.exclude`**: "Not counted"
+- [ ] **hi/mr `methodology.rule.terms`**: "Ingredient names"
+- [ ] **hi/mr `methodology.rule.applies_to`**: "Applies to"
+- [ ] **hi/mr `methodology.rule.avoid_sugars_g`**: "Avoid above, sugars (g)"
+- [ ] **hi/mr `methodology.rule.avoid_salt_g`**: "Avoid above, salt (g)"
+- [ ] **hi/mr `methodology.rule.caution_sugars_g`**: "Caution above, sugars (g)"
+- [ ] **hi/mr `methodology.rule.caution_salt_g`**: "Caution above, salt (g)"
+- [ ] **hi/mr `methodology.rule.caution_carbs_per_serving_g`**: "Caution above, carbohydrate per serving (g)"
+- [ ] **hi/mr `methodology.rule.caution_energy_kcal`**: "Caution above, energy (kcal)"
+- [ ] **hi/mr `methodology.rule.caution_nutriscore`**: "Caution at Nutri-Score grades"
+- [ ] **hi/mr `methodology.rule.good_protein_g_per_100kcal`**: "Good protein, g per 100 kcal"
+- [ ] **hi/mr `methodology.rule.cardio_high_in`**: "Also flagged when high in"
+- [ ] **hi/mr `methodology.rule.avoid_pct_of_limit`**: "Avoid above, % of daily limit"
+- [ ] **hi/mr `methodology.rule.caution_pct_of_limit`**: "Caution above, % of daily limit"
+- [ ] **hi/mr `methodology.rule.free_sugar_daily_limit_g`**: "Daily free-sugar limit by age (g)"
+- [ ] **hi/mr `methodology.rule.max_age`**: "Under age"
+- [ ] **hi/mr `methodology.rule.child_max_age`**: "Child, under age"
+- [ ] **hi/mr `methodology.rule.infant_max_age`**: "Infant, under age"
+- [ ] **hi/mr `methodology.rule.child_status`**: "Status for children"
+- [ ] **hi/mr `methodology.rule.infant_status`**: "Status for infants"
+- [ ] **hi/mr `methodology.rule.sugar_free_max_g`**: "Sugar free, up to (g)"
+- [ ] **hi/mr `methodology.rule.low_sugar_max_g`**: "Low sugar, up to (g)"
+- [ ] **hi/mr `methodology.rule.low_fat_max_g`**: "Low fat, up to (g)"
+- [ ] **hi/mr `methodology.rule.low_sodium_max_mg`**: "Low sodium, up to (mg)"
+- [ ] **hi/mr `methodology.rule.source_of_protein_min_energy_pct`**: "Source of protein, at least % of energy"
+- [ ] **hi/mr `methodology.rule.high_protein_min_energy_pct`**: "High protein, at least % of energy"
+- [ ] **hi/mr `methodology.rule.protein_amount_shortfall_pct`**: "Protein claim shortfall allowed (%)"
+- [ ] **hi/mr `methodology.rule.refined_sugar_terms`**: "Refined sugar names"
+- [ ] **hi/mr `methodology.rule.unrefined_sugar_excludes`**: "Not counted as refined sugar"
+- [ ] **hi/mr `methodology.rule.whey_terms`**: "Whey names"
+- [ ] **hi/mr `methodology.rule.other_protein_terms`**: "Other protein names"
+- [ ] **hi/mr `methodology.rule.protein_min_age`**: "Protein guide from age"
+- [ ] **hi/mr `methodology.rule.suspect_min_protein_g`**: "Protein per 100 g that suggests a supplement"
+- [ ] **hi/mr `methodology.rule.suspect_terms`**: "Supplement words"
+- [ ] **hi/mr `methodology.rule.suspect_protein_words`**: "Protein words"
+- [ ] **hi/mr `methodology.rule.suspect_whole_food_terms`**: "Whole-food words"
+- [ ] **hi/mr `methodology.rule.suspect_whole_food_categories`**: "Whole-food categories"
+- [ ] **hi/mr `methodology.rule.jain_exclusions`**: "Jain exclusions"
+- [ ] **hi/mr `methodology.rule.animal_other`**: "Other animal products"
+- [ ] **hi/mr `methodology.rule.dairy`**: "Dairy"
+- [ ] **hi/mr `methodology.rule.added_sugar`**: "Added sugar"
+- [ ] **hi/mr `methodology.rule.artificial_sweetener`**: "Artificial sweeteners"
+- [ ] **hi/mr `methodology.rule.maida`**: "Maida (refined flour)"
+- [ ] **hi/mr `methodology.rule.msg`**: "MSG"
+- [ ] **hi/mr `methodology.rule.palm_oil`**: "Palm oil"
+- [ ] **hi/mr `methodology.rule.adult`**: "Adult"
+- [ ] **hi/mr `methodology.rule.infant`**: "Infant"
+- [ ] **hi/mr `methodology.rule.child_salt_g_by_min_age`**: "Child salt limit by age (g)"
+- [ ] **hi/mr `methodology.rule.child_sugar_g_by_min_age`**: "Child sugar limit by age (g)"
+- [ ] **hi/mr `methodology.rule.near_pct`**: "Near the limit, %"
+- [ ] **hi/mr `methodology.rule.energy`**: "Energy"
+- [ ] **hi/mr `methodology.rule.protein`**: "Protein"
+- [ ] **hi/mr `methodology.rule.carbs`**: "Carbohydrate"
+- [ ] **hi/mr `methodology.rule.min`**: "Minimum"
+- [ ] **hi/mr `methodology.rule.max`**: "Maximum"
+- [ ] **hi/mr `methodology.rule.male`**: "Male"
+- [ ] **hi/mr `methodology.rule.female`**: "Female"
+- [ ] **hi/mr `methodology.rule.average`**: "Average"
+- [ ] **hi/mr `methodology.rule.default`**: "Default"
+- [ ] **hi/mr `methodology.rule.light`**: "Light activity"
+- [ ] **hi/mr `methodology.rule.moderate`**: "Moderate activity"
+- [ ] **hi/mr `methodology.rule.sedentary`**: "Mostly sitting"
+- [ ] **hi/mr `methodology.rule.very`**: "Very active"
+- [ ] **hi/mr `methodology.rule.minors`**: "Under 18"
+- [ ] **hi/mr `methodology.rule.weeks`**: "Weeks"
+- [ ] **hi/mr `methodology.rule.rounding`**: "Rounding"
+- [ ] **hi/mr `common.back`**: "Back"
+- [ ] **hi/mr `profile.group.account`**: "Account"
+- [ ] **hi/mr `profile.group.preferences`**: "Preferences"
+- [ ] **hi/mr `profile.group.privacy`**: "Privacy"
+- [ ] **hi/mr `profile.group.danger`**: "Danger zone"
+
+## UI polish 2026-12-08 (web look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `result.who_it_suits`**: the heading over the row of per-member status chips on a result ("Who it suits"). Drafted as "किसके लिए कैसा है" / "कोणासाठी कसे आहे" ("how it is for whom") because the row also shows Avoid; check it reads neutrally and not as "who it is safe for".
+- [ ] **hi/mr `result.suits_jump`**: screen-reader label of one chip, "{name}: {status}. Go to the result". Check the word order with a status word such as "टालें" / "टाळा".
+- [ ] **hi/mr `result.facts_label`, `result.loading_title`**: "Product facts" (the side panel) and "Checking it for your family…" (shown while a result loads). Check the progressive form reads naturally.
+- [ ] **hi/mr `home.checking_for`, `home.add_member_short`**: "Checking for" before the row of family names on Home, and the short "Add" chip after them. Check "किसके लिए जाँच" / "कोणासाठी तपासणी" reads as a label, not a question.
+- [ ] **hi/mr `home.focus`, `home.focus_change`, `home.focus_change_label`**: "Focus: {mode}" and its "Change" link (opens Profile). "फ़ोकस" / "फोकस" is a loanword; check whether "ध्यान" / "लक्ष" reads better.
+- [ ] **hi/mr `home.quick_title`, `home.quick.{log_food,add_member,compare,log_weight}`**: the four Home shortcuts. "झटपट काम" / "झटपट कामे" is a screen-reader heading only; check the action labels fit on two short lines.
+- [ ] **hi/mr `home.tips_title`**: "Good to know", heading of the Home tip row.
+- [ ] **hi/mr `members.allergy_chip`**: "{allergen} allergy", a chip on a Family row. Check "{allergen} से एलर्जी" / "{allergen} ॲलर्जी" with a typed allergy that is not on our list (shown as typed).
+- [ ] **hi/mr `members.incomplete_birth_year`**: a gentle nudge under a member with no year of birth. Check it reads as an invitation, not an error.
+- [ ] **hi/mr `members.form.section_about`, `members.form.section_health`**: section headings in the add and edit member form ("About them", "Health and allergies").
+
+## Unverified Open Food Facts ingredients (allergy and strict-diet safety)
+Machine drafts in hi and mr. Shown when a product's ingredients come from Open Food Facts and nobody has checked them against the pack with a label scan, for a member with an allergy (`{allergen}`) or a Jain or vegan diet (`{diet}`). The verdict is "Label unclear" (`unknown`).
+- [ ] **hi/mr `reason.allergen_ingredients_unverified`**: "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}." Check it is calm and plain (no alarm), that "सार्वजनिक डेटाबेस" reads naturally, and that the sentence does not agree in gender with `{allergen}` (hi "की जाँच" agrees with जाँच; mr "आहे का" is neutral).
+- [ ] **hi/mr `reason.diet_ingredients_unverified`**: the same for a diet ("Check the label to see if it fits the {diet} diet."). `{diet}` is a `diet.*` label (जैन, वीगन).
+
+## UI polish 2026-12-08 (android fixes)
+Machine drafts in hi and mr.
+- [ ] **hi/mr `compare.slot_a`**: "Product A"
+- [ ] **hi/mr `compare.slot_b`**: "Product B"
+- [ ] **hi/mr `compare.slot_choose`**: "Choose a product"
+- [ ] **hi/mr `compare.slot_change`**: "Change"
+- [ ] **hi/mr `compare.pick_both`**: "Choose two products to see them side by side."
+- [ ] **hi/mr `diary.add_recent_favourites`**: "Recent and favourites"
+- [ ] **hi/mr `confirm.label_photo`**: "Your label photo. Tap to enlarge and check the values against it."
+- [ ] **hi/mr `members.form.section_goal_body`**: "Goal and body"
+- [ ] **hi/mr `scan.hold_steady`**: "Hold steady"
+- [ ] **hi/mr `scan.torch_on`**: "Turn the torch on"
+- [ ] **hi/mr `scan.torch_off`**: "Turn the torch off"
+- [ ] **hi/mr `common.decrease_amount`**: "Decrease amount"
+- [ ] **hi/mr `common.increase_amount`**: "Increase amount"
+- [ ] **hi/mr `voice.button_tap_start`**: "Tap to start asking"
+- [ ] **hi/mr `voice.button_tap_stop`**: "Tap to stop and send"
+
+## UI polish 2026-12-08 (android look)
+All of these are machine drafts in hi and mr.
+- [ ] **hi/mr `nav.you_and_more`**: the last tab of the Android app, which holds the account, every feature and the settings ("आप और बाकी" / "तुम्ही आणि इतर"). Check it reads as "you, and everything else", fits a tab label, and is not read as "you and others" (people).
+- [ ] **hi/mr `home.{hero_title,hero_body,scan_barcode,label_photo}`**: the Home hero, "Is this food right for us?" with two buttons. Check the question sounds natural for a family ("हमारे लिए" / "आपल्यासाठी") and makes no medical claim.
+- [ ] **hi/mr `home.checking_for`**: sits before the member chips on Home ("किसके लिए जाँच" / "कोणासाठी तपासणी", shared with the web). The quick actions and the Add chip reuse the web's `home.quick_title`, `home.quick.*` and `home.add_member_short`.
+- [ ] **hi/mr `profile.hub.{features,quick_add,settings,consents,consents_body,privacy_terms}`**: section and tile labels on "You & more".
+- [ ] **hi/mr `result.{more_actions,product_photo}`**: the overflow-menu tooltip and the product photo's spoken label. Check the Marathi "{name} चा फोटो" (the particle does not agree with every name). The per-member chips reuse the web's `result.who_it_suits` and `result.suits_jump`.
+
+## Landing page v3 (Forest)
+The whole `landing.*` namespace was rewritten for the new public landing page (web only; Android does not show it). Everything in hi and mr is a machine draft. The old `landing.*` keys were removed (only the web landing page used them); `landing.meta_title` and `landing.meta_description` are unchanged.
+- [ ] **hi/mr `landing.hero.title`, `landing.hero.lead`**: the headline and the line under it. Check the headline reads as two short sentences and fits on two or three lines on a phone. The lead keeps "English, हिंदी and मराठी" with each language name in its own script on purpose.
+- [ ] **hi/mr `landing.hero.stage.*`, `landing.hero.found.*`, `landing.hero.found_title`, `landing.hero.answer_title`, `landing.hero.answer_note`, `landing.hero.goal.*`**: the scroll story (pick up the pack, turn it over, scan, answer), the "What SmartNutri found" card (maltodextrin, palm oil, salt, each with a short note) and the per-person answer card. `goal.*` are neutral two-word labels for three example people ("Blood sugar", "Blood pressure", "Building muscle"). Check none of them reads as a diagnosis or as a promise to manage a condition.
+- [ ] **hi/mr `landing.demo.*`**: the "Try it yourself" demo. `example_note` must say clearly that these are example products and example people, not the reader's results. `person.*` / `person_detail.*` name six example people by their goal or need (no names). `live` and `live_item` are screen-reader announcements ("{product}. {summary}", "{person}: {status}"); check the punctuation reads well aloud (hi uses "।"). `no_reasons` is shown when the rules flagged nothing; check it does not read as "safe".
+- [ ] **hi/mr `landing.how.*`**: three steps. `step3_body` lists the four status words through placeholders (`{ok}`, `{caution}`, `{avoid}`, `{unknown}` from `status.*`); check the list joins naturally ("या" / "किंवा").
+- [ ] **hi/mr `landing.claims.title`**: "The front says “{claim}”. The label shows {value} g of sugar per 100 g." `{claim}` is `claim.sugar_free`; `{value}` is a number from the example product. Check the units (ग्राम / ग्रॅम) and the quotation marks.
+- [ ] **hi/mr `landing.goals.*`**: six goal panels. The titles reuse `user_types.tile.*.title`; the panel text is new. Check every panel is neutral (information, not treatment).
+- [ ] **hi/mr `landing.portal.word`**: one large decorative word the page zooms into ("Open." in English). Drafted as "पारदर्शी" / "पारदर्शक" ("transparent"). It is hidden from screen readers; check it is a single short word that reads as a strong statement on its own.
+- [ ] **hi/mr `landing.trust.*`**: "Rules decide. AI only explains." (`title_1`, `title_2`, shown as two lines) and three cards: unknown is not safe, information not medical advice, where health data is stored. Both locales now use "अज्ञात" for "Unknown" in `unknown_title`; check it matches how `status.unknown` is used elsewhere, and that `advice_body` does not imply diagnosis or treatment.
+- [ ] **hi/mr safety-review rewrites (2026-12)**: these were reworded after the nutrition-safety review so they are literally true; check the translation keeps each condition, not just the gist.
+  - `landing.trust.unknown_body`: the "{unknown}, never OK" rule applies when an allergy or diet check needs the ingredients and we can't read them clearly. It must not read as "whenever we can't read the ingredients".
+  - `landing.goals.panel.allergy_diet`: "...we say so, and in that case it's never OK". "Never OK" is tied to that case only.
+  - `landing.trust.india_title`, `landing.trust.india_body`: health data is *stored* in Mumbai, India; AI models that see health details are *processed* in India; names are removed *before sending*; crash reports and analytics never receive health data. Must not say the data "stays in India".
+  - `landing.trust.body`: "nutrition rules we publish (see How we score)". "How we score" should match the wording of `landing.trust.rules_link`.
+  - `landing.hero.answer_note`: "Example product and example people". Both must read as examples.
+  - mr `landing.demo.person_detail.alert_child`: now "वरून घातलेली साखर" for "added sugar" (was "जास्तीची साखर", which reads as "extra sugar"). Check hi "अतिरिक्त चीनी" is also read as "added", not "too much".
+- [ ] **hi/mr `landing.cta.*`, `landing.nav.*`**: the closing call to action and the three nav links ("Try it", "How it works", "Your goal").
+- [ ] **hi/mr image alt text (`landing.demo.photo_alt.*`, `landing.how.alt.*`, `landing.claims.alt.*`, `landing.goals.alt.*`, `landing.cta.photo_alt`)**: short descriptions of the photos; check they describe the picture and nothing more.

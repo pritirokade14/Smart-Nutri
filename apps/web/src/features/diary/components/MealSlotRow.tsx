@@ -81,6 +81,7 @@ export function MealSlotRow({
             variant="ghost"
             size="sm"
             aria-label={t("diary.slots.move_up", { title })}
+            className="min-h-11 min-w-11"
             data-testid="meal-slot-up"
             disabled={busy || index === 0}
             onClick={() => onMove(-1)}
@@ -91,6 +92,7 @@ export function MealSlotRow({
             variant="ghost"
             size="sm"
             aria-label={t("diary.slots.move_down", { title })}
+            className="min-h-11 min-w-11"
             data-testid="meal-slot-down"
             disabled={busy || index === count - 1}
             onClick={() => onMove(1)}

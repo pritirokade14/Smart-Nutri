@@ -156,6 +156,7 @@ String localizedErrorCode(AppLocalizations l10n, String? code) {
     'user_type_not_selected' => l10n.errorUserTypeNotSelected,
     'follow_up_without_type' => l10n.errorFollowUpWithoutType,
     'user_types_not_found' => l10n.errorUserTypesNotFound,
+    'beta_full' => l10n.errorBetaFull,
     'internal_error' => l10n.errorInternalError,
     _ => l10n.errorInternalError,
   };

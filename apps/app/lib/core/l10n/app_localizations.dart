@@ -538,6 +538,12 @@ abstract class AppLocalizations {
   /// **'Whey protein'**
   String get claimWheyProtein;
 
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
   /// No description provided for @commonCancel.
   ///
   /// In en, this message translates to:
@@ -556,6 +562,12 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get commonComingSoon;
 
+  /// No description provided for @commonDecreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease amount'**
+  String get commonDecreaseAmount;
+
   /// No description provided for @commonDisclaimer.
   ///
   /// In en, this message translates to:
@@ -573,6 +585,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to the home page'**
   String get commonGoHome;
+
+  /// No description provided for @commonIncreaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase amount'**
+  String get commonIncreaseAmount;
 
   /// No description provided for @commonLoading.
   ///
@@ -634,6 +652,12 @@ abstract class AppLocalizations {
   /// **'Cannot compare: missing on a label'**
   String get compareBetterUnknown;
 
+  /// No description provided for @comparePickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two products to see them side by side.'**
+  String get comparePickBoth;
+
   /// No description provided for @comparePickSecond.
   ///
   /// In en, this message translates to:
@@ -681,6 +705,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sugars (per 100 g/ml)'**
   String get compareRowSugarsG;
+
+  /// No description provided for @compareSlotA.
+  ///
+  /// In en, this message translates to:
+  /// **'Product A'**
+  String get compareSlotA;
+
+  /// No description provided for @compareSlotB.
+  ///
+  /// In en, this message translates to:
+  /// **'Product B'**
+  String get compareSlotB;
+
+  /// No description provided for @compareSlotChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get compareSlotChange;
+
+  /// No description provided for @compareSlotChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product'**
+  String get compareSlotChoose;
 
   /// No description provided for @compareTitle.
   ///
@@ -909,6 +957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ingredients'**
   String get confirmIngredients;
+
+  /// No description provided for @confirmLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your label photo. Tap to enlarge and check the values against it.'**
+  String get confirmLabelPhoto;
 
   /// No description provided for @confirmLeaveBlankHint.
   ///
@@ -1336,6 +1390,18 @@ abstract class AppLocalizations {
   /// **'Add food'**
   String get diaryAdd;
 
+  /// No description provided for @diaryAddRecentFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent and favourites'**
+  String get diaryAddRecentFavourites;
+
+  /// No description provided for @diaryAddShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get diaryAddShort;
+
   /// No description provided for @diaryAddToSlot.
   ///
   /// In en, this message translates to:
@@ -1461,6 +1527,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark as partly logged'**
   String get diaryMarkPartial;
+
+  /// No description provided for @diaryMealMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal options'**
+  String get diaryMealMenu;
 
   /// No description provided for @diaryMove.
   ///
@@ -1881,6 +1953,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You already have a food with this barcode.'**
   String get errorBarcodeAlreadyUsed;
+
+  /// No description provided for @errorBetaFull.
+  ///
+  /// In en, this message translates to:
+  /// **'SmartNutri\'s free beta is full right now. Thank you for your interest — please check back soon.'**
+  String get errorBetaFull;
 
   /// No description provided for @errorBodyFatOutOfRange.
   ///
@@ -2818,6 +2896,12 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get historyToday;
 
+  /// No description provided for @homeAddMemberShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeAddMemberShort;
+
   /// No description provided for @homeCardsAllergyCheckAddCta.
   ///
   /// In en, this message translates to:
@@ -2974,11 +3058,53 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get homeCardsWeeklyFamilyTitle;
 
+  /// No description provided for @homeCheckingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for'**
+  String get homeCheckingFor;
+
+  /// No description provided for @homeFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus: {mode}'**
+  String homeFocus(String mode);
+
+  /// No description provided for @homeFocusChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get homeFocusChange;
+
+  /// No description provided for @homeFocusChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your focus'**
+  String get homeFocusChangeLabel;
+
+  /// No description provided for @homeHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a pack for everyone in your family at once.'**
+  String get homeHeroBody;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this food right for us?'**
+  String get homeHeroTitle;
+
   /// No description provided for @homeLabelBody.
   ///
   /// In en, this message translates to:
   /// **'No barcode, or a product we don\'t know yet? Photograph the label.'**
   String get homeLabelBody;
+
+  /// No description provided for @homeLabelPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Label photo'**
+  String get homeLabelPhoto;
 
   /// No description provided for @homeLabelTitle.
   ///
@@ -2991,6 +3117,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type the nutrition facts from the pack yourself.'**
   String get homeManualBody;
+
+  /// No description provided for @homeQuickAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add family member'**
+  String get homeQuickAddMember;
+
+  /// No description provided for @homeQuickCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get homeQuickCompare;
+
+  /// No description provided for @homeQuickLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log food'**
+  String get homeQuickLogFood;
+
+  /// No description provided for @homeQuickLogWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Log weight'**
+  String get homeQuickLogWeight;
+
+  /// No description provided for @homeQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickTitle;
 
   /// No description provided for @homeRecentEmptyBody.
   ///
@@ -3010,6 +3166,12 @@ abstract class AppLocalizations {
   /// **'Recent scans'**
   String get homeRecentTitle;
 
+  /// No description provided for @homeScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get homeScanBarcode;
+
   /// No description provided for @homeScanBody.
   ///
   /// In en, this message translates to:
@@ -3027,6 +3189,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What would you like to check today?'**
   String get homeSubtitle;
+
+  /// No description provided for @homeTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know'**
+  String get homeTipsTitle;
 
   /// No description provided for @homeWelcome.
   ///
@@ -3124,35 +3292,628 @@ abstract class AppLocalizations {
   /// **'Uploading the photo…'**
   String get labelUploading;
 
-  /// No description provided for @landingCtaStart.
+  /// No description provided for @landingClaimsAltOats.
+  ///
+  /// In en, this message translates to:
+  /// **'A bowl of oats and almonds beside a plain cereal pack'**
+  String get landingClaimsAltOats;
+
+  /// No description provided for @landingClaimsAltSfBiscuit.
+  ///
+  /// In en, this message translates to:
+  /// **'A stack of round biscuits beside a plain paper pack'**
+  String get landingClaimsAltSfBiscuit;
+
+  /// No description provided for @landingClaimsAltWheyPowder.
+  ///
+  /// In en, this message translates to:
+  /// **'A woman in sportswear holds a plain pouch in her kitchen'**
+  String get landingClaimsAltWheyPowder;
+
+  /// No description provided for @landingClaimsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We check front-of-pack claims against the nutrition table and FSSAI limits. Three of our example products:'**
+  String get landingClaimsBody;
+
+  /// No description provided for @landingClaimsOnFront.
+  ///
+  /// In en, this message translates to:
+  /// **'On the front'**
+  String get landingClaimsOnFront;
+
+  /// No description provided for @landingClaimsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The front says “{claim}”. The label shows {value} g of sugar per 100 g.'**
+  String landingClaimsTitle(String claim, String value);
+
+  /// No description provided for @landingCtaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android and the web, in English, हिंदी and मराठी.'**
+  String get landingCtaBody;
+
+  /// No description provided for @landingCtaPhotoAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone checks a pack on their phone in a home kitchen in the evening'**
+  String get landingCtaPhotoAlt;
+
+  /// No description provided for @landingCtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your next snack before you buy it.'**
+  String get landingCtaTitle;
+
+  /// No description provided for @landingDemoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a product, then tap a person to see why they got that answer.'**
+  String get landingDemoBody;
+
+  /// No description provided for @landingDemoExampleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Example products and example people, checked by SmartNutri\'s rules. These are not your results.'**
+  String get landingDemoExampleNote;
+
+  /// No description provided for @landingDemoHideWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get landingDemoHideWhy;
+
+  /// No description provided for @landingDemoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe, or use the arrow keys'**
+  String get landingDemoHint;
+
+  /// No description provided for @landingDemoLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{product}. {summary}'**
+  String landingDemoLive(String product, String summary);
+
+  /// No description provided for @landingDemoLiveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{person}: {status}'**
+  String landingDemoLiveItem(String person, String status);
+
+  /// No description provided for @landingDemoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next product'**
+  String get landingDemoNext;
+
+  /// No description provided for @landingDemoNoReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule flagged anything for this person.'**
+  String get landingDemoNoReasons;
+
+  /// No description provided for @landingDemoOnFront.
+  ///
+  /// In en, this message translates to:
+  /// **'On the front: {claim}'**
+  String landingDemoOnFront(String claim);
+
+  /// No description provided for @landingDemoPersonAlertChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child, 9'**
+  String get landingDemoPersonAlertChild;
+
+  /// No description provided for @landingDemoPersonBpParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure'**
+  String get landingDemoPersonBpParent;
+
+  /// No description provided for @landingDemoPersonDetailAlertChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child, 9, avoiding added sugar and sweeteners'**
+  String get landingDemoPersonDetailAlertChild;
+
+  /// No description provided for @landingDemoPersonDetailBpParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent, 70, with high blood pressure'**
+  String get landingDemoPersonDetailBpParent;
+
+  /// No description provided for @landingDemoPersonDetailDiabeticAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult, 52, with diabetes'**
+  String get landingDemoPersonDetailDiabeticAdult;
+
+  /// No description provided for @landingDemoPersonDetailPeanutAllergic.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult with a peanut allergy'**
+  String get landingDemoPersonDetailPeanutAllergic;
+
+  /// No description provided for @landingDemoPersonDetailVeganAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult who eats vegan'**
+  String get landingDemoPersonDetailVeganAdult;
+
+  /// No description provided for @landingDemoPersonDetailWeightLossAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult who is losing weight'**
+  String get landingDemoPersonDetailWeightLossAdult;
+
+  /// No description provided for @landingDemoPersonDiabeticAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood sugar'**
+  String get landingDemoPersonDiabeticAdult;
+
+  /// No description provided for @landingDemoPersonPeanutAllergic.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanut allergy'**
+  String get landingDemoPersonPeanutAllergic;
+
+  /// No description provided for @landingDemoPersonVeganAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get landingDemoPersonVeganAdult;
+
+  /// No description provided for @landingDemoPersonWeightLossAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Losing weight'**
+  String get landingDemoPersonWeightLossAdult;
+
+  /// No description provided for @landingDemoPhotoAltCola.
+  ///
+  /// In en, this message translates to:
+  /// **'A glass of cola with ice'**
+  String get landingDemoPhotoAltCola;
+
+  /// No description provided for @landingDemoPhotoAltCurd.
+  ///
+  /// In en, this message translates to:
+  /// **'A clay bowl of fresh curd with a spoon'**
+  String get landingDemoPhotoAltCurd;
+
+  /// No description provided for @landingDemoPhotoAltNamkeen.
+  ///
+  /// In en, this message translates to:
+  /// **'A bowl of namkeen mixture with peanuts and curry leaves'**
+  String get landingDemoPhotoAltNamkeen;
+
+  /// No description provided for @landingDemoPhotoAltSfBiscuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Round biscuits on a plate beside a cup of tea'**
+  String get landingDemoPhotoAltSfBiscuit;
+
+  /// No description provided for @landingDemoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String landingDemoPosition(String current, String total);
+
+  /// No description provided for @landingDemoPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous product'**
+  String get landingDemoPrev;
+
+  /// No description provided for @landingDemoProductCola.
+  ///
+  /// In en, this message translates to:
+  /// **'Cola'**
+  String get landingDemoProductCola;
+
+  /// No description provided for @landingDemoProductCurd.
+  ///
+  /// In en, this message translates to:
+  /// **'Curd (dahi)'**
+  String get landingDemoProductCurd;
+
+  /// No description provided for @landingDemoProductNamkeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Namkeen'**
+  String get landingDemoProductNamkeen;
+
+  /// No description provided for @landingDemoProductSfBiscuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar-free biscuits'**
+  String get landingDemoProductSfBiscuit;
+
+  /// No description provided for @landingDemoShowWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get landingDemoShowWhy;
+
+  /// No description provided for @landingDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it yourself'**
+  String get landingDemoTitle;
+
+  /// No description provided for @landingGoalsAltAllergyDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands hold a pack in front of a shop shelf'**
+  String get landingGoalsAltAllergyDiet;
+
+  /// No description provided for @landingGoalsAltEatBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs of snacks on a shop shelf'**
+  String get landingGoalsAltEatBetter;
+
+  /// No description provided for @landingGoalsAltFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'A basket of fruit, vegetables, milk and groceries'**
+  String get landingGoalsAltFamily;
+
+  /// No description provided for @landingGoalsAltGym.
+  ///
+  /// In en, this message translates to:
+  /// **'A tub of protein powder and a shaker on a gym bench'**
+  String get landingGoalsAltGym;
+
+  /// No description provided for @landingGoalsAltHealthCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'An older woman reads the label of a pack in her kitchen'**
+  String get landingGoalsAltHealthCondition;
+
+  /// No description provided for @landingGoalsAltWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'A thali with roti, dal, curd and salad'**
+  String get landingGoalsAltWeightLoss;
+
+  /// No description provided for @landingGoalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to three when you sign up. The rules behind every answer are the same for everyone.'**
+  String get landingGoalsBody;
+
+  /// No description provided for @landingGoalsPanelAllergyDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so, and in that case it\'s never OK.'**
+  String get landingGoalsPanelAllergyDiet;
+
+  /// No description provided for @landingGoalsPanelEatBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare products and understand the label, line by line.'**
+  String get landingGoalsPanelEatBetter;
+
+  /// No description provided for @landingGoalsPanelFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Add children, parents or grandparents. Each person gets their own answer for the same product.'**
+  String get landingGoalsPanelFamily;
+
+  /// No description provided for @landingGoalsPanelGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein per serving, per 100 g and per 100 kcal, with protein claims checked against the label.'**
+  String get landingGoalsPanelGym;
+
+  /// No description provided for @landingGoalsPanelHealthCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks sugar, salt and fat for diabetes, prediabetes, PCOS or high blood pressure.'**
+  String get landingGoalsPanelHealthCondition;
+
+  /// No description provided for @landingGoalsPanelWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'See calories, sugar and protein, and keep a food diary in katori and roti.'**
+  String get landingGoalsPanelWeightLoss;
+
+  /// No description provided for @landingGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for your goal, whatever it is.'**
+  String get landingGoalsTitle;
+
+  /// No description provided for @landingHeroAnswerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Example product and example people, checked by the same rules as the app.'**
+  String get landingHeroAnswerNote;
+
+  /// No description provided for @landingHeroAnswerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One pack. Three answers.'**
+  String get landingHeroAnswerTitle;
+
+  /// No description provided for @landingHeroCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A biscuit pack marked Sugar Free turns over to show its label, and SmartNutri highlights maltodextrin, palm oil and salt.'**
+  String get landingHeroCanvasLabel;
+
+  /// No description provided for @landingHeroCtaDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an example'**
+  String get landingHeroCtaDemo;
+
+  /// No description provided for @landingHeroCtaStart.
   ///
   /// In en, this message translates to:
   /// **'Get started'**
-  String get landingCtaStart;
+  String get landingHeroCtaStart;
 
-  /// No description provided for @landingEyebrow.
+  /// No description provided for @landingHeroFoundMaltodextrin.
   ///
   /// In en, this message translates to:
-  /// **'For Indian families'**
-  String get landingEyebrow;
+  /// **'Maltodextrin'**
+  String get landingHeroFoundMaltodextrin;
 
-  /// No description provided for @landingHeroBody.
+  /// No description provided for @landingHeroFoundMaltodextrinNote.
   ///
   /// In en, this message translates to:
-  /// **'Scan a barcode or photograph the label. SmartNutri reads it, checks it against each person\'s age, allergies and diet, and tells you why.'**
-  String get landingHeroBody;
+  /// **'A sugar under another name'**
+  String get landingHeroFoundMaltodextrinNote;
+
+  /// No description provided for @landingHeroFoundPalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm oil'**
+  String get landingHeroFoundPalm;
+
+  /// No description provided for @landingHeroFoundPalmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'High in saturated fat: {value} g per 100 g'**
+  String landingHeroFoundPalmNote(String value);
+
+  /// No description provided for @landingHeroFoundSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt'**
+  String get landingHeroFoundSalt;
+
+  /// No description provided for @landingHeroFoundSaltNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} g per 100 g'**
+  String landingHeroFoundSaltNote(String value);
+
+  /// No description provided for @landingHeroFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What SmartNutri found on the label'**
+  String get landingHeroFoundTitle;
+
+  /// No description provided for @landingHeroGoalBpParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure'**
+  String get landingHeroGoalBpParent;
+
+  /// No description provided for @landingHeroGoalBuildMuscleAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Building muscle'**
+  String get landingHeroGoalBuildMuscleAdult;
+
+  /// No description provided for @landingHeroGoalDiabeticAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood sugar'**
+  String get landingHeroGoalDiabeticAdult;
+
+  /// No description provided for @landingHeroLabelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back of the pack'**
+  String get landingHeroLabelTitle;
+
+  /// No description provided for @landingHeroLead.
+  ///
+  /// In en, this message translates to:
+  /// **'SmartNutri reads the label and checks it against your health, diet and allergies, and for the people you buy food for. In English, हिंदी and मराठी.'**
+  String get landingHeroLead;
+
+  /// No description provided for @landingHeroScrollHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll'**
+  String get landingHeroScrollHint;
+
+  /// No description provided for @landingHeroStageAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your answer'**
+  String get landingHeroStageAnswer;
+
+  /// No description provided for @landingHeroStagePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up the pack'**
+  String get landingHeroStagePick;
+
+  /// No description provided for @landingHeroStageScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the label'**
+  String get landingHeroStageScan;
+
+  /// No description provided for @landingHeroStageTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it over'**
+  String get landingHeroStageTurn;
+
+  /// No description provided for @landingHeroStagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens as you scroll'**
+  String get landingHeroStagesLabel;
 
   /// No description provided for @landingHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Know if a packaged food is right for each member of your family'**
+  /// **'Scan any packaged food. Know if it\'s right for you.'**
   String get landingHeroTitle;
+
+  /// No description provided for @landingHowAltAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'A man reads a pack in a shop aisle'**
+  String get landingHowAltAnswer;
+
+  /// No description provided for @landingHowAltCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'A woman checks label details on her phone at a table'**
+  String get landingHowAltCheck;
+
+  /// No description provided for @landingHowAltScan.
+  ///
+  /// In en, this message translates to:
+  /// **'A hand holds a phone next to a pack on a shop shelf'**
+  String get landingHowAltScan;
+
+  /// No description provided for @landingHowStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your phone at the pack, in the shop or at home. If we don\'t know the product yet, a photo of the label is enough.'**
+  String get landingHowStep1Body;
+
+  /// No description provided for @landingHowStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the barcode, or photograph the label'**
+  String get landingHowStep1Title;
+
+  /// No description provided for @landingHowStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You see the numbers we read from the label and confirm them. Nothing is saved until you do.'**
+  String get landingHowStep2Body;
+
+  /// No description provided for @landingHowStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what we read'**
+  String get landingHowStep2Title;
+
+  /// No description provided for @landingHowStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'{ok}, {caution}, {avoid} or {unknown}, for you and each person you add, with the reasons in plain words.'**
+  String landingHowStep3Body(
+    String avoid,
+    String caution,
+    String ok,
+    String unknown,
+  );
+
+  /// No description provided for @landingHowStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an answer for each person'**
+  String get landingHowStep3Title;
+
+  /// No description provided for @landingHowStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String landingHowStepLabel(String n);
 
   /// No description provided for @landingHowTitle.
   ///
   /// In en, this message translates to:
   /// **'How it works'**
   String get landingHowTitle;
+
+  /// No description provided for @landingKitchenBackdropAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'A wooden kitchen counter in morning light'**
+  String get landingKitchenBackdropAlt;
+
+  /// No description provided for @landingKitchenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.'**
+  String get landingKitchenBody;
+
+  /// No description provided for @landingKitchenCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.'**
+  String get landingKitchenCredit;
+
+  /// No description provided for @landingKitchenListLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs on a kitchen counter'**
+  String get landingKitchenListLabel;
+
+  /// No description provided for @landingKitchenPackAltBlackPepper.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Black Pepper Powder pack'**
+  String get landingKitchenPackAltBlackPepper;
+
+  /// No description provided for @landingKitchenPackAltCardamom.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cardamom Powder pack'**
+  String get landingKitchenPackAltCardamom;
+
+  /// No description provided for @landingKitchenPackAltCinnamon.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cinnamon Powder pack'**
+  String get landingKitchenPackAltCinnamon;
+
+  /// No description provided for @landingKitchenPackAltClove.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Clove Powder pack'**
+  String get landingKitchenPackAltClove;
+
+  /// No description provided for @landingKitchenPackAltCumin.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cumin Powder pack'**
+  String get landingKitchenPackAltCumin;
+
+  /// No description provided for @landingKitchenPackAltDryGinger.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Dry Ginger Powder pack'**
+  String get landingKitchenPackAltDryGinger;
+
+  /// No description provided for @landingKitchenPackAltKashmiriChilli.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Kashmiri Red Chilli Powder pack'**
+  String get landingKitchenPackAltKashmiriChilli;
+
+  /// No description provided for @landingKitchenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for the packs in an Indian kitchen.'**
+  String get landingKitchenTitle;
 
   /// No description provided for @landingMetaDescription.
   ///
@@ -3166,41 +3927,89 @@ abstract class AppLocalizations {
   /// **'SmartNutri AI – is this packaged food right for your family?'**
   String get landingMetaTitle;
 
-  /// No description provided for @landingStep1Body.
+  /// No description provided for @landingNavDemo.
   ///
   /// In en, this message translates to:
-  /// **'Scan the barcode, or take a photo of the nutrition label on the pack.'**
-  String get landingStep1Body;
+  /// **'Try it'**
+  String get landingNavDemo;
 
-  /// No description provided for @landingStep1Title.
+  /// No description provided for @landingNavGoals.
   ///
   /// In en, this message translates to:
-  /// **'Scan or snap'**
-  String get landingStep1Title;
+  /// **'Your goal'**
+  String get landingNavGoals;
 
-  /// No description provided for @landingStep2Body.
+  /// No description provided for @landingNavHow.
   ///
   /// In en, this message translates to:
-  /// **'You confirm the label details before anything is saved.'**
-  String get landingStep2Body;
+  /// **'How it works'**
+  String get landingNavHow;
 
-  /// No description provided for @landingStep2Title.
+  /// No description provided for @landingPortalWord.
   ///
   /// In en, this message translates to:
-  /// **'Check what we read'**
-  String get landingStep2Title;
+  /// **'Open.'**
+  String get landingPortalWord;
 
-  /// No description provided for @landingStep3Body.
+  /// No description provided for @landingTrustAdviceBody.
   ///
   /// In en, this message translates to:
-  /// **'Get a simple result for each family member, with the reasons in plain words.'**
-  String get landingStep3Body;
+  /// **'SmartNutri helps you read labels. It doesn\'t diagnose or treat anything. Ask your doctor or dietitian about your diet.'**
+  String get landingTrustAdviceBody;
 
-  /// No description provided for @landingStep3Title.
+  /// No description provided for @landingTrustAdviceTitle.
   ///
   /// In en, this message translates to:
-  /// **'See who it suits'**
-  String get landingStep3Title;
+  /// **'Information, not medical advice'**
+  String get landingTrustAdviceTitle;
+
+  /// No description provided for @landingTrustBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.'**
+  String get landingTrustBody;
+
+  /// No description provided for @landingTrustIndiaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.'**
+  String get landingTrustIndiaBody;
+
+  /// No description provided for @landingTrustIndiaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health data is stored in India'**
+  String get landingTrustIndiaTitle;
+
+  /// No description provided for @landingTrustRulesLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Read how we score'**
+  String get landingTrustRulesLink;
+
+  /// No description provided for @landingTrustTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules decide.'**
+  String get landingTrustTitle1;
+
+  /// No description provided for @landingTrustTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'AI only explains.'**
+  String get landingTrustTitle2;
+
+  /// No description provided for @landingTrustUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If an allergy or diet check needs the ingredients and we can\'t read them clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.'**
+  String landingTrustUnknownBody(String unknown);
+
+  /// No description provided for @landingTrustUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown is not safe'**
+  String get landingTrustUnknownTitle;
 
   /// No description provided for @languageEn.
   ///
@@ -3406,6 +4215,12 @@ abstract class AppLocalizations {
   /// **'Add a family member'**
   String get membersAdd;
 
+  /// No description provided for @membersAllergyChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{allergen} allergy'**
+  String membersAllergyChip(String allergen);
+
   /// No description provided for @membersBorn.
   ///
   /// In en, this message translates to:
@@ -3604,6 +4419,24 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get membersFormSave;
 
+  /// No description provided for @membersFormSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About them'**
+  String get membersFormSectionAbout;
+
+  /// No description provided for @membersFormSectionGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal and body'**
+  String get membersFormSectionGoalBody;
+
+  /// No description provided for @membersFormSectionHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and allergies'**
+  String get membersFormSectionHealth;
+
   /// No description provided for @membersFormSex.
   ///
   /// In en, this message translates to:
@@ -3651,6 +4484,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lose weight'**
   String get membersGoalWeightLoss;
+
+  /// No description provided for @membersIncompleteBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a year of birth to complete this profile'**
+  String get membersIncompleteBirthYear;
 
   /// No description provided for @membersLimitReached.
   ///
@@ -3771,6 +4610,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These thresholds are working values, pending review by a clinician.'**
   String get methodologyPendingReview;
+
+  /// No description provided for @methodologyRuleAddedSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Added sugar'**
+  String get methodologyRuleAddedSugar;
+
+  /// No description provided for @methodologyRuleAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get methodologyRuleAdult;
+
+  /// No description provided for @methodologyRuleAgeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From age {n}'**
+  String methodologyRuleAgeFrom(String n);
+
+  /// No description provided for @methodologyRuleAnimalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other animal products'**
+  String get methodologyRuleAnimalOther;
+
+  /// No description provided for @methodologyRuleAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get methodologyRuleAppliesTo;
+
+  /// No description provided for @methodologyRuleArtificialSweetener.
+  ///
+  /// In en, this message translates to:
+  /// **'Artificial sweeteners'**
+  String get methodologyRuleArtificialSweetener;
+
+  /// No description provided for @methodologyRuleAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get methodologyRuleAverage;
+
+  /// No description provided for @methodologyRuleAvoidPctOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, % of daily limit'**
+  String get methodologyRuleAvoidPctOfLimit;
+
+  /// No description provided for @methodologyRuleAvoidSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, salt (g)'**
+  String get methodologyRuleAvoidSaltG;
+
+  /// No description provided for @methodologyRuleAvoidSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid above, sugars (g)'**
+  String get methodologyRuleAvoidSugarsG;
+
+  /// No description provided for @methodologyRuleBeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Beverages'**
+  String get methodologyRuleBeverage;
+
+  /// No description provided for @methodologyRuleCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrate'**
+  String get methodologyRuleCarbs;
+
+  /// No description provided for @methodologyRuleCardioHighIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Also flagged when high in'**
+  String get methodologyRuleCardioHighIn;
+
+  /// No description provided for @methodologyRuleCautionCarbsPerServingG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, carbohydrate per serving (g)'**
+  String get methodologyRuleCautionCarbsPerServingG;
+
+  /// No description provided for @methodologyRuleCautionEnergyKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, energy (kcal)'**
+  String get methodologyRuleCautionEnergyKcal;
+
+  /// No description provided for @methodologyRuleCautionNutriscore.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution at Nutri-Score grades'**
+  String get methodologyRuleCautionNutriscore;
+
+  /// No description provided for @methodologyRuleCautionPctOfLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, % of daily limit'**
+  String get methodologyRuleCautionPctOfLimit;
+
+  /// No description provided for @methodologyRuleCautionSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, salt (g)'**
+  String get methodologyRuleCautionSaltG;
+
+  /// No description provided for @methodologyRuleCautionSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution above, sugars (g)'**
+  String get methodologyRuleCautionSugarsG;
+
+  /// No description provided for @methodologyRuleChildMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child, under age'**
+  String get methodologyRuleChildMaxAge;
+
+  /// No description provided for @methodologyRuleChildSaltGByMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child salt limit by age (g)'**
+  String get methodologyRuleChildSaltGByMinAge;
+
+  /// No description provided for @methodologyRuleChildStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status for children'**
+  String get methodologyRuleChildStatus;
+
+  /// No description provided for @methodologyRuleChildSugarGByMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Child sugar limit by age (g)'**
+  String get methodologyRuleChildSugarGByMinAge;
+
+  /// No description provided for @methodologyRuleContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains'**
+  String get methodologyRuleContains;
+
+  /// No description provided for @methodologyRuleDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get methodologyRuleDairy;
+
+  /// No description provided for @methodologyRuleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get methodologyRuleDefault;
+
+  /// No description provided for @methodologyRuleDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink'**
+  String get methodologyRuleDrink;
+
+  /// No description provided for @methodologyRuleEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get methodologyRuleEnergy;
+
+  /// No description provided for @methodologyRuleExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get methodologyRuleExclude;
+
+  /// No description provided for @methodologyRuleFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get methodologyRuleFat;
+
+  /// No description provided for @methodologyRuleFatG.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g)'**
+  String get methodologyRuleFatG;
+
+  /// No description provided for @methodologyRuleFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get methodologyRuleFemale;
+
+  /// No description provided for @methodologyRuleFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get methodologyRuleFood;
+
+  /// No description provided for @methodologyRuleFreeSugarDailyLimitG.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily free-sugar limit by age (g)'**
+  String get methodologyRuleFreeSugarDailyLimitG;
+
+  /// No description provided for @methodologyRuleGoodProteinGPer100kcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Good protein, g per 100 kcal'**
+  String get methodologyRuleGoodProteinGPer100kcal;
+
+  /// No description provided for @methodologyRuleGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get methodologyRuleGrade;
+
+  /// No description provided for @methodologyRuleHighProteinMinEnergyPct.
+  ///
+  /// In en, this message translates to:
+  /// **'High protein, at least % of energy'**
+  String get methodologyRuleHighProteinMinEnergyPct;
+
+  /// No description provided for @methodologyRuleInfant.
+  ///
+  /// In en, this message translates to:
+  /// **'Infant'**
+  String get methodologyRuleInfant;
+
+  /// No description provided for @methodologyRuleInfantMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Infant, under age'**
+  String get methodologyRuleInfantMaxAge;
+
+  /// No description provided for @methodologyRuleInfantStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status for infants'**
+  String get methodologyRuleInfantStatus;
+
+  /// No description provided for @methodologyRuleJainExclusions.
+  ///
+  /// In en, this message translates to:
+  /// **'Jain exclusions'**
+  String get methodologyRuleJainExclusions;
+
+  /// No description provided for @methodologyRuleLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light activity'**
+  String get methodologyRuleLight;
+
+  /// No description provided for @methodologyRuleLowFatMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Low fat, up to (g)'**
+  String get methodologyRuleLowFatMaxG;
+
+  /// No description provided for @methodologyRuleLowSodiumMaxMg.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sodium, up to (mg)'**
+  String get methodologyRuleLowSodiumMaxMg;
+
+  /// No description provided for @methodologyRuleLowSugarMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sugar, up to (g)'**
+  String get methodologyRuleLowSugarMaxG;
+
+  /// No description provided for @methodologyRuleMaida.
+  ///
+  /// In en, this message translates to:
+  /// **'Maida (refined flour)'**
+  String get methodologyRuleMaida;
+
+  /// No description provided for @methodologyRuleMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get methodologyRuleMale;
+
+  /// No description provided for @methodologyRuleMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get methodologyRuleMax;
+
+  /// No description provided for @methodologyRuleMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Under age'**
+  String get methodologyRuleMaxAge;
+
+  /// No description provided for @methodologyRuleMaxPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum points'**
+  String get methodologyRuleMaxPoints;
+
+  /// No description provided for @methodologyRuleMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum'**
+  String get methodologyRuleMin;
+
+  /// No description provided for @methodologyRuleMinors.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get methodologyRuleMinors;
+
+  /// No description provided for @methodologyRuleModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate activity'**
+  String get methodologyRuleModerate;
+
+  /// No description provided for @methodologyRuleMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'MSG'**
+  String get methodologyRuleMsg;
+
+  /// No description provided for @methodologyRuleNearPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the limit, %'**
+  String get methodologyRuleNearPct;
+
+  /// No description provided for @methodologyRuleOtherProteinTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Other protein names'**
+  String get methodologyRuleOtherProteinTerms;
+
+  /// No description provided for @methodologyRulePalmOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm oil'**
+  String get methodologyRulePalmOil;
+
+  /// No description provided for @methodologyRulePossible.
+  ///
+  /// In en, this message translates to:
+  /// **'May contain'**
+  String get methodologyRulePossible;
+
+  /// No description provided for @methodologyRuleProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get methodologyRuleProtein;
+
+  /// No description provided for @methodologyRuleProteinAmountShortfallPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein claim shortfall allowed (%)'**
+  String get methodologyRuleProteinAmountShortfallPct;
+
+  /// No description provided for @methodologyRuleProteinMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein guide from age'**
+  String get methodologyRuleProteinMinAge;
+
+  /// No description provided for @methodologyRuleRefinedSugarTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Refined sugar names'**
+  String get methodologyRuleRefinedSugarTerms;
+
+  /// No description provided for @methodologyRuleRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding'**
+  String get methodologyRuleRounding;
+
+  /// No description provided for @methodologyRuleSaltG.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt (g)'**
+  String get methodologyRuleSaltG;
+
+  /// No description provided for @methodologyRuleSatFatG.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturated fat (g)'**
+  String get methodologyRuleSatFatG;
+
+  /// No description provided for @methodologyRuleSedentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly sitting'**
+  String get methodologyRuleSedentary;
+
+  /// No description provided for @methodologyRuleSourceOfProteinMinEnergyPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Source of protein, at least % of energy'**
+  String get methodologyRuleSourceOfProteinMinEnergyPct;
+
+  /// No description provided for @methodologyRuleSugarFreeMaxG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar free, up to (g)'**
+  String get methodologyRuleSugarFreeMaxG;
+
+  /// No description provided for @methodologyRuleSugarG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar (g)'**
+  String get methodologyRuleSugarG;
+
+  /// No description provided for @methodologyRuleSugarsG.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugars (g)'**
+  String get methodologyRuleSugarsG;
+
+  /// No description provided for @methodologyRuleSuspectMinProteinG.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein per 100 g that suggests a supplement'**
+  String get methodologyRuleSuspectMinProteinG;
+
+  /// No description provided for @methodologyRuleSuspectProteinWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein words'**
+  String get methodologyRuleSuspectProteinWords;
+
+  /// No description provided for @methodologyRuleSuspectTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement words'**
+  String get methodologyRuleSuspectTerms;
+
+  /// No description provided for @methodologyRuleSuspectWholeFoodCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-food categories'**
+  String get methodologyRuleSuspectWholeFoodCategories;
+
+  /// No description provided for @methodologyRuleSuspectWholeFoodTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-food words'**
+  String get methodologyRuleSuspectWholeFoodTerms;
+
+  /// No description provided for @methodologyRuleTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient names'**
+  String get methodologyRuleTerms;
+
+  /// No description provided for @methodologyRuleUnrefinedSugarExcludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted as refined sugar'**
+  String get methodologyRuleUnrefinedSugarExcludes;
+
+  /// No description provided for @methodologyRuleVery.
+  ///
+  /// In en, this message translates to:
+  /// **'Very active'**
+  String get methodologyRuleVery;
+
+  /// No description provided for @methodologyRuleWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get methodologyRuleWeeks;
+
+  /// No description provided for @methodologyRuleWheyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Whey names'**
+  String get methodologyRuleWheyTerms;
 
   /// No description provided for @methodologySectionAllergensDescription.
   ///
@@ -4132,6 +5451,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get navSearch;
 
+  /// No description provided for @navYouAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You & more'**
+  String get navYouAndMore;
+
   /// No description provided for @notfoundGoToLabel.
   ///
   /// In en, this message translates to:
@@ -4276,6 +5601,66 @@ abstract class AppLocalizations {
   /// **'Agree'**
   String get profileGiveConsent;
 
+  /// No description provided for @profileGroupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileGroupAccount;
+
+  /// No description provided for @profileGroupDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get profileGroupDanger;
+
+  /// No description provided for @profileGroupPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profileGroupPreferences;
+
+  /// No description provided for @profileGroupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get profileGroupPrivacy;
+
+  /// No description provided for @profileHubConsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get profileHubConsents;
+
+  /// No description provided for @profileHubConsentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you agreed to, and changing it'**
+  String get profileHubConsentsBody;
+
+  /// No description provided for @profileHubFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'All features'**
+  String get profileHubFeatures;
+
+  /// No description provided for @profileHubPrivacyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and terms'**
+  String get profileHubPrivacyTerms;
+
+  /// No description provided for @profileHubQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get profileHubQuickAdd;
+
+  /// No description provided for @profileHubSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileHubSettings;
+
   /// No description provided for @profilePrivacyTitle.
   ///
   /// In en, this message translates to:
@@ -4414,6 +5799,12 @@ abstract class AppLocalizations {
   /// **'We did not find a higher-protein option of this kind.'**
   String get proteinSwapsEmpty;
 
+  /// No description provided for @proteinSwapsNoneLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Log something today and we will suggest higher-protein options for it.'**
+  String get proteinSwapsNoneLogged;
+
   /// No description provided for @proteinSwapsTitle.
   ///
   /// In en, this message translates to:
@@ -4443,6 +5834,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contains {allergen}, which is on your avoid list.'**
   String reasonAllergenContains(String allergen);
+
+  /// No description provided for @reasonAllergenIngredientsUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}.'**
+  String reasonAllergenIngredientsUnverified(String allergen);
 
   /// No description provided for @reasonAllergenMayContain.
   ///
@@ -4515,6 +5912,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These alerts couldn\'t be checked: {alerts}.'**
   String reasonCustomAlertUnknown(String alerts);
+
+  /// No description provided for @reasonDietIngredientsUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the {diet} diet.'**
+  String reasonDietIngredientsUnverified(String diet);
 
   /// No description provided for @reasonDietUnknown.
   ///
@@ -4846,6 +6249,12 @@ abstract class AppLocalizations {
   /// **'What\'s wrong with this product\'s data?'**
   String get reportTitle;
 
+  /// No description provided for @resultFactsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product facts'**
+  String get resultFactsLabel;
+
   /// No description provided for @resultFamilyTitle.
   ///
   /// In en, this message translates to:
@@ -4876,11 +6285,23 @@ abstract class AppLocalizations {
   /// **'Ingredients'**
   String get resultIngredients;
 
+  /// No description provided for @resultLoadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking it for your family…'**
+  String get resultLoadingTitle;
+
   /// No description provided for @resultMembersTitle.
   ///
   /// In en, this message translates to:
   /// **'For your family'**
   String get resultMembersTitle;
+
+  /// No description provided for @resultMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get resultMoreActions;
 
   /// No description provided for @resultNoIngredients.
   ///
@@ -4900,17 +6321,35 @@ abstract class AppLocalizations {
   /// **'Nutrition per 100 g/ml'**
   String get resultNutritionTitle;
 
+  /// No description provided for @resultProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {name}'**
+  String resultProductPhoto(String name);
+
   /// No description provided for @resultScanAnother.
   ///
   /// In en, this message translates to:
   /// **'Scan another product'**
   String get resultScanAnother;
 
+  /// No description provided for @resultSuitsJump.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {status}. Go to the result'**
+  String resultSuitsJump(String name, String status);
+
   /// No description provided for @resultTitle.
   ///
   /// In en, this message translates to:
   /// **'Result'**
   String get resultTitle;
+
+  /// No description provided for @resultWhoItSuits.
+  ///
+  /// In en, this message translates to:
+  /// **'For each person'**
+  String get resultWhoItSuits;
 
   /// No description provided for @resultYou.
   ///
@@ -4929,6 +6368,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No camera found. You can type the barcode instead.'**
   String get scanCameraUnavailable;
+
+  /// No description provided for @scanHoldSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold steady'**
+  String get scanHoldSteady;
 
   /// No description provided for @scanInvalid.
   ///
@@ -4995,6 +6440,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan a barcode'**
   String get scanTitle;
+
+  /// No description provided for @scanTorchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch off'**
+  String get scanTorchOff;
+
+  /// No description provided for @scanTorchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the torch on'**
+  String get scanTorchOn;
 
   /// No description provided for @searchHint.
   ///
@@ -6519,6 +7976,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to ask, {name}'**
   String voiceButtonHoldFor(String name);
+
+  /// No description provided for @voiceButtonTapStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start asking'**
+  String get voiceButtonTapStart;
+
+  /// No description provided for @voiceButtonTapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to stop and send'**
+  String get voiceButtonTapStop;
 
   /// No description provided for @voiceElapsed.
   ///

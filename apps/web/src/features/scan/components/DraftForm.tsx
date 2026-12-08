@@ -202,6 +202,10 @@ export function DraftForm({
   const [mayContainAck, setMayContainAck] = useState(false);
   const [claims, setClaims] = useState((draft?.claims ?? []).join("\n"));
   const [veg, setVeg] = useState<VegMark | "">(draft?.veg_mark ?? "");
+  // A fresh manual form stays calm: "Choose one" appears once the user starts
+  // filling it in. A scanned draft shows its forced choices straight away.
+  const [touched, setTouched] = useState(false);
+  const showRequired = isScan || touched;
 
   const shownBasis: Basis = basis || hints.fallback;
   const source = hints.source[shownBasis];
@@ -315,11 +319,11 @@ export function DraftForm({
       </p>
     ) : null;
 
-  const chooseRequired = (
+  const chooseRequired = showRequired ? (
     <p className="text-sm font-semibold text-verdict-caution">
       {t("confirm.choose_required")}
     </p>
-  );
+  ) : null;
 
   // Unticked by default; never pre-ticked.
   const confirmBox = (f: ConfirmableField) => (
@@ -345,13 +349,17 @@ export function DraftForm({
     }`;
   const inputClass = fieldInputClass;
   const labelText = "block text-md font-medium text-text-primary";
+  // A pill; the radio input stays real (screen readers, keyboard) but is
+  // visually hidden, and the pill shows the checked and focus states.
   const choiceClass =
-    "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-surface-default px-4 text-md text-text-primary has-[:checked]:border-brand-primary has-[:checked]:bg-brand-soft has-[:checked]:font-semibold";
+    "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-surface-default px-4 text-md text-text-primary has-[:checked]:border-brand-primary has-[:checked]:bg-brand-soft has-[:checked]:font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-primary";
+  const radioClass = "sr-only";
 
   return (
     <form
       className="space-y-6"
       noValidate
+      onChange={() => setTouched(true)}
       onSubmit={(e) => {
         e.preventDefault();
         if (!blocked && parsed.success) onSave(parsed.data);
@@ -416,6 +424,7 @@ export function DraftForm({
               <label key={c} className={choiceClass}>
                 <input
                   type="radio"
+                  className={radioClass}
                   name="category"
                   value={c}
                   checked={category === c}
@@ -451,6 +460,7 @@ export function DraftForm({
                 >
                   <input
                     type="radio"
+                    className={radioClass}
                     name="basis"
                     value={b}
                     checked={basis === b}
@@ -519,6 +529,7 @@ export function DraftForm({
                 <label key={u} className={choiceClass}>
                   <input
                     type="radio"
+                    className={radioClass}
                     name="sodium_unit"
                     value={u}
                     checked={sodiumUnit === u}
@@ -533,8 +544,8 @@ export function DraftForm({
           </fieldset>
         ) : null}
 
-        <section className={`${cardClass} space-y-2 p-2 sm:p-3`}>
-          <p className="flex items-start gap-2 px-3 pt-2 text-sm text-text-secondary">
+        <section className="space-y-2 border-t border-border-default pt-3">
+          <p className="flex items-start gap-2 px-3 text-sm text-text-secondary">
             <InfoIcon className="mt-0.5 size-4 shrink-0" />
             {t("confirm.leave_blank_hint")}
           </p>
@@ -553,74 +564,76 @@ export function DraftForm({
               {t("confirm.derived_per_serving", { serving: shown(serving) })}
             </p>
           ) : null}
-          {NUTRIENT_FIELDS.map((f) => {
-            const id = `${uid}-${f}`;
-            const isSodium = f === "sodium_mg";
-            // The picker's unit sits beside the input; otherwise the label
-            // already says "(mg)".
-            const label =
-              isSodium && unitPicker
-                ? t("confirm.sodium")
-                : t(`confirm.field.${f}`);
-            const invalid = invalidNumbers.has(f) || serverFields.has(f);
-            const box = boxes.has(f as ConfirmableField);
-            return (
-              <div
-                key={f}
-                data-testid={`row-${f}`}
-                data-highlight={highlights.has(f) ? "true" : "false"}
-                className={rowClass(f)}
-              >
-                <label htmlFor={id} className={labelText}>
-                  {label}
-                </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    id={id}
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={shown(values[f])}
-                    aria-invalid={invalid || undefined}
-                    onChange={(e) => editNutrient(f, e.target.value)}
-                    className={inputClass}
-                  />
-                  {isSodium && unitPicker ? (
-                    <span
-                      data-testid="sodium-unit"
-                      className="shrink-0 text-md text-text-secondary"
-                    >
-                      {sodiumUnit
-                        ? t(`confirm.sodium_unit_option.${sodiumUnit}`)
-                        : `${t("confirm.sodium_unit_option.mg")} / ${t("confirm.sodium_unit_option.g")}`}
-                    </span>
+          <div className="grid gap-x-2 gap-y-1 sm:grid-cols-2">
+            {NUTRIENT_FIELDS.map((f) => {
+              const id = `${uid}-${f}`;
+              const isSodium = f === "sodium_mg";
+              // The picker's unit sits beside the input; otherwise the label
+              // already says "(mg)".
+              const label =
+                isSodium && unitPicker
+                  ? t("confirm.sodium")
+                  : t(`confirm.field.${f}`);
+              const invalid = invalidNumbers.has(f) || serverFields.has(f);
+              const box = boxes.has(f as ConfirmableField);
+              return (
+                <div
+                  key={f}
+                  data-testid={`row-${f}`}
+                  data-highlight={highlights.has(f) ? "true" : "false"}
+                  className={rowClass(f)}
+                >
+                  <label htmlFor={id} className={labelText}>
+                    {label}
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      id={id}
+                      type="text"
+                      inputMode="decimal"
+                      autoComplete="off"
+                      value={shown(values[f])}
+                      aria-invalid={invalid || undefined}
+                      onChange={(e) => editNutrient(f, e.target.value)}
+                      className={inputClass}
+                    />
+                    {isSodium && unitPicker ? (
+                      <span
+                        data-testid="sodium-unit"
+                        className="shrink-0 text-md text-text-secondary"
+                      >
+                        {sodiumUnit
+                          ? t(`confirm.sodium_unit_option.${sodiumUnit}`)
+                          : `${t("confirm.sodium_unit_option.mg")} / ${t("confirm.sodium_unit_option.g")}`}
+                      </span>
+                    ) : null}
+                  </div>
+                  {box ? (
+                    <>
+                      <p className="text-sm text-text-secondary">
+                        {t("confirm.withheld_hint")}
+                      </p>
+                      {confirmBox(f as ConfirmableField)}
+                    </>
                   ) : null}
-                </div>
-                {box ? (
-                  <>
-                    <p className="text-sm text-text-secondary">
-                      {t("confirm.withheld_hint")}
+                  {invalidNumbers.has(f) && !serverFields.has(f) ? (
+                    <p
+                      role="alert"
+                      className="text-sm font-medium text-text-primary"
+                    >
+                      {t("error.validation_error")}
                     </p>
-                    {confirmBox(f as ConfirmableField)}
-                  </>
-                ) : null}
-                {invalidNumbers.has(f) && !serverFields.has(f) ? (
-                  <p
-                    role="alert"
-                    className="text-sm font-medium text-text-primary"
-                  >
-                    {t("error.validation_error")}
-                  </p>
-                ) : null}
-                {fieldError(f)}
-              </div>
-            );
-          })}
+                  ) : null}
+                  {fieldError(f)}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section
           data-testid="row-ingredients"
-          className={`${cardClass} ${rowClass("ingredients")} space-y-3 p-4`}
+          className={`${rowClass("ingredients")} space-y-3 border-t border-border-default pt-4`}
         >
           <h2 className="text-md font-semibold text-text-primary">
             {t("confirm.ingredients")}
@@ -730,6 +743,7 @@ export function DraftForm({
               <label key={v || "none"} className={choiceClass}>
                 <input
                   type="radio"
+                  className={radioClass}
                   name="veg_mark"
                   value={v || "none"}
                   checked={veg === v}
@@ -748,13 +762,16 @@ export function DraftForm({
         {t("confirm.not_medical_advice")}
       </p>
 
-      <button
-        type="submit"
-        disabled={blocked}
-        className={buttonClass({ size: "lg", block: true })}
-      >
-        {busy ? t("common.loading") : t("confirm.save")}
-      </button>
+      {/* Sticky above the bottom tab bar (4rem) on mobile. */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 border-t border-border-default bg-surface-default px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+        <button
+          type="submit"
+          disabled={blocked}
+          className={buttonClass({ size: "lg", block: true })}
+        >
+          {busy ? t("common.loading") : t("confirm.save")}
+        </button>
+      </div>
     </form>
   );
 }
@@ -776,7 +793,7 @@ function Statement(props: {
   return (
     <div
       data-testid={`row-${props.field}`}
-      className={`${cardClass} space-y-2 p-4 ${
+      className={`space-y-2 border-t border-border-default p-3 ${
         props.highlighted
           ? "border-2 border-verdict-caution bg-verdict-soft-caution"
           : ""

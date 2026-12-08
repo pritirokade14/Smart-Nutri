@@ -6,7 +6,7 @@ Shared, realistic test cases: Indian products and family members, with the **ver
 
 ```
 members/<id>.json                 # e.g. diabetic_adult, milk_allergic_child, jain_adult, bp_parent, infant, palm_alert_adult (optional "custom_alerts")
-products/<name>.json              # per_100g nutrition, serving_size_g, ingredients, claims, "source"
+products/<name>.json              # per_100g nutrition, serving_size_g, ingredients, claims, "source" (optional "ingredients_verified", default true)
 expected/<name>.<member>.json     # { "status": "avoid", "reasons": [{"code": "...", "severity": "avoid"}, ...] } (engine order)
 responses/                        # generated golden API responses (see "Golden API responses")
 ```
@@ -20,7 +20,7 @@ uv run python scripts/generate_fixture_expectations.py          # --check (defau
 uv run python scripts/generate_fixture_expectations.py --write  # writes/removes only the files that differ and lists them
 ```
 
-Changing any expectation needs the `nutrition-safety-reviewer`. The product and member loaders are strict: unknown JSON keys are rejected, and `category` (products) and `diet` (members) are required.
+Changing any expectation needs the `nutrition-safety-reviewer`. The product and member loaders are strict: unknown JSON keys are rejected, and `category` (products) and `diet` (members) are required. A product's optional `ingredients_verified` must be `true` or `false`; it defaults to `true` (our own checked catalogue).
 
 ## Golden API responses (`responses/`)
 
@@ -42,14 +42,16 @@ responses/voice/answer_avoid_fallback.json  # the same with source "fallback"
 responses/voice/answer_avoid_text_only.json  # the same with audio_base64 null (over the inline audio cap: text only)
 ```
 
-- **`index.json`:** `{"reference_date": "2026-01-01", "account_id": "<uuid>", "products": {"<product>": "<uuid>"}, "members": {"<member>": "<uuid>"}, "scans": {"<product>": "<uuid>"}}`. UUIDs are `uuid5(NAMESPACE_URL, "https://smartnutri.app/test-fixtures/<kind>/<name>")`.
+- **`index.json`:** `{"reference_date": "2026-01-01", "account_id": "<uuid>", "products": {"<product>": "<uuid>"}, "barcodes": {"<product>": "<ean13>"}, "members": {"<member>": "<uuid>"}, "scans": {"<product>": "<uuid>"}}`. UUIDs are `uuid5(NAMESPACE_URL, "https://smartnutri.app/test-fixtures/<kind>/<name>")`. `products` lists only own catalogue products (they have a `product_id`); products served from Open Food Facts are in `barcodes` instead. `scans` lists every product.
 - **`analyze/<product>.json`:** `{scan_id, product, report, verdicts, explanation}`. `verdicts` holds one entry per member, sorted by member file name (`alert_child`, `alert_infant`, ...): `{member_id, member_name, relation, is_primary, status, reasons: [{code, severity, params}], profile_set_up}`. Fixture members are all `relation: "other"`, `is_primary: false`. `explanation` is always the "unavailable" object (`{text: null, tips: [], language: "en", source: "unavailable", prompt_version, member_refs: {}}`): the goldens never call an LLM. To find the verdict for `<product>.<member>`, look up `index.json` `members[<member>]` and match `member_id`; it agrees with `expected/<product>.<member>.json` (status, then codes and severities in order).
 - **`public/<product>.json`:** `{product, report, score_label: "calculated_by_smartnutri"}`. No member data.
 - `profile_set_up` is display metadata (false when the member has no birth year, so age/allergies/diet may not be set). It is false only for the members with `"age": null` (`no_age`, `alert_no_age`) and never affects status or reasons.
-- Fixture products are served as our own verified catalogue products (`product.source = "smartnutri"`, `attribution = null`, `barcode = null`). Ages are turned into birth years against the fixed `reference_date`, which is also the engine's "today", so the files never change on 1 January.
+- Fixture products are served as our own verified catalogue products (`product.source = "smartnutri"`, `attribution = null`, `barcode = null`), except products with `"ingredients_verified": false`. Those are served exactly as an Open Food Facts lookup: `source = "openfoodfacts"`, `product_id = null`, `attribution = "attribution.off"`, and a fixed EAN-13 from `index.json` `barcodes` in the GS1 restricted-circulation range (prefix `20`: not a GS1-allocated code, though some in-store own-brand packs use this range, so tests send it only to a stubbed OFF payload, never a live lookup). The exporter builds a synthetic OFF payload from the fixture and refuses one that does not map back to it exactly. Ages are turned into birth years against the fixed `reference_date`, which is also the engine's "today", so the files never change on 1 January.
 - All files use sorted keys, 2-space indent and a trailing newline.
 
 The products mirror the Plan 1 engine fixtures (`sf_biscuit`, `namkeen`, `curd`, `oats`, `cola`, `water`, `no_ingredients`) plus real packs added over time. `kiwi_yogurt` (Plan 5) is synthetic: it carries a typed-in allergen (kiwi) and a sweetener for the alert members.
+
+`off_roasted_chana` is synthetic too, shaped like an Open Food Facts import (not real OFF data): its ingredients are listed but `"ingredients_verified": false`, and none of them is a listed allergen or a Jain or vegan exclusion. It is the shared case for crowd-sourced lists that never clear an allergy: every allergic member gets `allergen_ingredients_unverified` (`unknown`; `kiwi_child` also keeps `allergen_unrecognised`), and `jain_adult` and `vegan_adult` get `diet_ingredients_unverified` (`unknown`). A found allergen would still be `avoid`, so keep allergens out of its ingredients. `tests/api/analyze/test_shared_fixtures.py` checks both codes stay covered.
 
 Plan 5 members: `kiwi_child` (free-text allergen `kiwi`), and members with `custom_alerts` at every age band: `palm_alert_adult` (30), `alert_child` (9), `alert_infant` (1) and `alert_no_age` (`null`). Together they emit `custom_alert` (e.g. `sf_biscuit`, `kiwi_yogurt`) and `custom_alert_unknown` (`no_ingredients`), which `tests/fixtures/test_shared_fixtures.py` checks.
 

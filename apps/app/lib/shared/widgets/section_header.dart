@@ -30,16 +30,18 @@ class SectionHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (icon != null) ...[
+            // Neutral tile: headers sit right above verdict cards (Family,
+            // Alternatives), where a green (brand) tile could read as "ok".
             Container(
               padding: const EdgeInsets.all(SnTokens.space2),
               decoration: BoxDecoration(
-                color: c.brandSoft,
+                color: c.muted,
                 borderRadius: BorderRadius.circular(SnTokens.radiusMd),
               ),
               child: Icon(
                 icon,
                 size: SnTokens.fontSizeLg,
-                color: c.brandStrong,
+                color: c.textPrimary,
               ),
             ),
             const SizedBox(width: SnTokens.space3),

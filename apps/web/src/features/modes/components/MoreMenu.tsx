@@ -52,14 +52,29 @@ export function ActiveMoreList({ locale }: { locale: string }) {
   return <MoreList locale={locale} mode={mode} />;
 }
 
-/** The Home header's "More" button: a dialog with the More list. */
-export function MoreButton({ locale }: { locale: string }) {
+/**
+ * The Home header's "More" button: a bottom sheet with the More list. Small
+ * screens only by default (`md:hidden`): on wide screens the side rail
+ * already lists every More destination.
+ */
+export function MoreButton({
+  locale,
+  className = "md:hidden",
+}: {
+  locale: string;
+  className?: string;
+}) {
   const t = useTranslations();
   const { mode } = useActiveMode();
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        size="sm"
+        className={className}
+        onClick={() => setOpen(true)}
+      >
         <MoreIcon className="size-5 shrink-0" />
         {t("modes.more")}
       </Button>
@@ -68,6 +83,7 @@ export function MoreButton({ locale }: { locale: string }) {
           title={t("modes.more_title")}
           onClose={() => setOpen(false)}
           testId="more-dialog"
+          variant="sheet"
           actions={
             <Button variant="outline" onClick={() => setOpen(false)}>
               {t("common.close")}

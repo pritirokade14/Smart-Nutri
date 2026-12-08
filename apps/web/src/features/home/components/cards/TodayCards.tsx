@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ScanIcon } from "@/components/ui/icons";
 import { BandBadge } from "@/features/history/components/BandBadge";
 import {
   formatAmount,
@@ -53,16 +53,17 @@ export function TodaySugarSaltCard({ primary }: { primary?: MemberOut }) {
                     <p className="text-sm font-semibold text-text-secondary">
                       {t(`summary.nutrient.${r.key}`)}
                     </p>
-                    <p className="text-md text-text-primary">
-                      {total === null
-                        ? t("summary.band.unknown")
-                        : limit == null
+                    {/* No total: the badge alone says "Not enough data". */}
+                    {total === null ? null : (
+                      <p className="text-md text-text-primary">
+                        {limit == null
                           ? t("summary.total_g", { total: formatAmount(total) })
                           : t("summary.total_of_limit", {
                               total: formatAmount(total),
                               limit: formatAmount(limit),
                             })}
-                    </p>
+                      </p>
+                    )}
                   </div>
                   <BandBadge
                     band={shownBand(readBand(s.bands, r.band), total)}
@@ -126,6 +127,7 @@ export function RecentScansCard({ primary }: { primary?: MemberOut }) {
         query={meals}
         render={(list) =>
           list.length === 0 ? (
+            // Nothing yet: the next step is a scan, not the Diary.
             <div className="space-y-1">
               <p className="text-md font-semibold text-text-primary">
                 {t("home.recent_empty_title")}
@@ -133,36 +135,45 @@ export function RecentScansCard({ primary }: { primary?: MemberOut }) {
               <p className="text-sm text-text-secondary">
                 {t("home.recent_empty_body")}
               </p>
+              <a
+                href={`/${locale}/scan`}
+                className="inline-flex min-h-11 items-center gap-2 text-md font-semibold text-brand-primary"
+              >
+                <ScanIcon className="size-5 shrink-0" />
+                {t("home.scan_cta")}
+              </a>
             </div>
           ) : (
-            <ul className="divide-y divide-border-default">
-              {list.slice(0, 5).map((m) => (
-                <li key={m.id} className="py-2">
-                  {m.product_id ? (
-                    <a
-                      href={`/${locale}/product/${m.product_id}`}
-                      className="text-md text-text-primary hover:underline"
-                    >
-                      {m.product_name}
-                    </a>
-                  ) : (
-                    <span className="text-md text-text-primary">
-                      {m.product_name}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <ul className="divide-y divide-border-default">
+                {list.slice(0, 5).map((m) => (
+                  <li key={m.id} className="py-2">
+                    {m.product_id ? (
+                      <a
+                        href={`/${locale}/product/${m.product_id}`}
+                        className="text-md text-text-primary hover:underline"
+                      >
+                        {m.product_name}
+                      </a>
+                    ) : (
+                      <span className="text-md text-text-primary">
+                        {m.product_name}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`/${locale}/diary`}
+                className="inline-flex min-h-11 items-center gap-2 text-md font-semibold text-brand-primary"
+              >
+                {t("nav.diary")}
+                <ArrowRightIcon className="size-4 shrink-0" />
+              </a>
+            </div>
           )
         }
       />
-      <a
-        href={`/${locale}/diary`}
-        className="inline-flex min-h-11 items-center gap-2 text-md font-semibold text-brand-primary"
-      >
-        {t("nav.diary")}
-        <ArrowRightIcon className="size-4 shrink-0" />
-      </a>
     </CardShell>
   );
 }

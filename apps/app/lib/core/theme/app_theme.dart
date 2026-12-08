@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'fonts.dart';
+import 'page_transitions.dart';
 import 'sn_colors.dart';
+import 'sn_text_styles.dart';
 import 'tokens.g.dart';
 
 /// Light Material 3 theme, built only from generated design tokens.
@@ -14,8 +16,9 @@ ThemeData buildDarkAppTheme() => _build(SnColors.dark, Brightness.dark);
 const double _buttonHeight = SnTokens.space7 + SnTokens.space1;
 
 ThemeData _build(SnColors c, Brightness brightness) {
-  // The brand accent seeds the scheme; verdict colours never come from it
-  // (they live in verdict_colors.dart), and nothing in it is green.
+  // The brand accent (Forest green) seeds the scheme; verdict colours never
+  // come from it (they live in verdict_colors.dart). The brand stays far from
+  // the ok verdict, and UI beside a verdict uses neutral tokens, not brand.
   final scheme =
       ColorScheme.fromSeed(seedColor: c.brand, brightness: brightness).copyWith(
         primary: c.brand,
@@ -158,8 +161,15 @@ ThemeData _build(SnColors c, Brightness brightness) {
     scaffoldBackgroundColor: c.canvas,
     canvasColor: c.canvas,
     dividerColor: c.border,
-    extensions: [c],
+    extensions: [c, SnTextStyles.from(textTheme)],
     visualDensity: VisualDensity.standard,
+    // One fade-through for every route, off with "Remove animations".
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: SnPageTransitionsBuilder(),
+        TargetPlatform.iOS: SnPageTransitionsBuilder(),
+      },
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: c.canvas,
       foregroundColor: c.textPrimary,
@@ -169,10 +179,12 @@ ThemeData _build(SnColors c, Brightness brightness) {
       centerTitle: false,
       titleTextStyle: textTheme.titleLarge,
     ),
+    // Cards lift slightly off the canvas with a soft brand-tinted shadow.
     cardTheme: CardThemeData(
       color: c.surface,
       surfaceTintColor: c.surface,
-      elevation: SnTokens.elevationNone,
+      elevation: SnTokens.elevationLow,
+      shadowColor: c.brandStrong.withValues(alpha: 0.12),
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(SnTokens.radiusLg),
@@ -231,16 +243,24 @@ ThemeData _build(SnColors c, Brightness brightness) {
       errorStyle: textTheme.bodySmall?.copyWith(color: c.verdictAvoid),
       errorMaxLines: 3,
     ),
+    // Selected chips are neutral ink, never the green brand: chips pick
+    // allergens, conditions and members, where green could read as "safe".
     chipTheme: ChipThemeData(
       backgroundColor: c.surface,
-      selectedColor: c.brandSoft,
+      selectedColor: c.muted,
       disabledColor: c.muted,
-      checkmarkColor: c.brandStrong,
+      checkmarkColor: c.textPrimary,
       labelStyle: textTheme.labelMedium?.copyWith(color: c.textPrimary),
       secondaryLabelStyle: textTheme.labelMedium?.copyWith(
-        color: c.brandStrong,
+        color: c.textPrimary,
       ),
-      side: BorderSide(color: c.borderStrong),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.selected)
+              ? c.textPrimary
+              : c.borderStrong,
+        ),
+      ),
       shape: const StadiumBorder(),
       padding: const EdgeInsets.symmetric(
         horizontal: SnTokens.space2,
@@ -252,6 +272,12 @@ ThemeData _build(SnColors c, Brightness brightness) {
         borderRadius: BorderRadius.circular(SnTokens.radiusSm),
       ),
       side: BorderSide(color: c.borderStrong, width: 2),
+      // Neutral ink when checked (conditions, consents), not brand green.
+      fillColor: WidgetStateProperty.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? c.textPrimary : null,
+      ),
+      checkColor: WidgetStatePropertyAll(c.textInverse),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,
@@ -284,6 +310,20 @@ ThemeData _build(SnColors c, Brightness brightness) {
       color: c.border,
       thickness: 1,
       space: SnTokens.space4,
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: c.surface,
+      modalBackgroundColor: c.surface,
+      elevation: SnTokens.elevationHigh,
+      modalElevation: SnTokens.elevationHigh,
+      shadowColor: c.brandStrong.withValues(alpha: 0.2),
+      dragHandleColor: c.borderStrong,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(SnTokens.radiusXl),
+        ),
+      ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

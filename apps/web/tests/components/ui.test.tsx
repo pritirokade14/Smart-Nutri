@@ -87,6 +87,21 @@ describe("Card and SectionHeader", () => {
     expect(screen.getByText("D")).toBeTruthy();
     expect(screen.getByRole("link", { name: "A" })).toBeTruthy();
   });
+
+  it("follows the type scale: page title 28px, section title 18px", () => {
+    render(
+      <>
+        <SectionHeader as="h1" title="Page" />
+        <SectionHeader title="Section" />
+      </>,
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Page" }).className,
+    ).toContain("text-2xl");
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Section" }).className,
+    ).toContain("text-title");
+  });
 });
 
 describe("EmptyState", () => {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 // The generated package has no top-level library file, only src/export.dart.
 // ignore: implementation_imports
 import 'package:smartnutri_api/src/export.dart';
@@ -16,14 +17,18 @@ import '../../../shared/widgets/disclaimer_footer.dart';
 import '../../../shared/widgets/states.dart';
 import '../data/label_repository.dart';
 import 'draft_form.dart';
+import 'label_thumbnail.dart';
 
 /// What the confirm screen edits: a label scan's draft, or nothing (manual
 /// entry, an empty form with no scan_id).
 class ConfirmArgs {
-  const ConfirmArgs({this.scan, this.barcode});
+  const ConfirmArgs({this.scan, this.barcode, this.photo});
 
   final ScanDraftOut? scan;
   final String? barcode;
+
+  /// The label photo, for the thumbnail (null for manual entry).
+  final XFile? photo;
 }
 
 /// The editable confirm screen. Saving calls `products_create`, then the
@@ -131,6 +136,8 @@ class _ConfirmScreenState extends ConsumerState<ConfirmScreen> {
         fieldErrors: _fieldErrors(l10n),
         onSave: _save,
         header: [
+          if (widget.args?.photo case final photo?)
+            LabelThumbnail(photo: photo),
           Container(
             padding: const EdgeInsets.all(SnTokens.space3),
             decoration: BoxDecoration(

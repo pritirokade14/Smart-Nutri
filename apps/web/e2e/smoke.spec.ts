@@ -5,16 +5,15 @@ test("en landing renders the hero and the brand", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Know if a packaged food is right for each member of your family",
+      name: "Scan any packaged food. Know if it's right for you.",
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "SmartNutri AI" }).first(),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Get started" })).toHaveAttribute(
-    "href",
-    "/en/sign-in",
-  );
+  await expect(
+    page.getByRole("link", { name: "Get started" }).first(),
+  ).toHaveAttribute("href", "/en/sign-in");
 });
 
 test("hi sets html lang", async ({ page }) => {

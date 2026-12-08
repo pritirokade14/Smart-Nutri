@@ -161,8 +161,11 @@ class _DayBar extends StatelessWidget {
     final total = day.totals[nutrient];
     final band = shownBand(nutrient, day.bands[nutrient], total);
     // Limit-bearing nutrients use the band's verdict token; protein and kcal
-    // are neutral progress; an unknown total is always the unknown token.
-    final color = band != null ? bandTone(c, band).color : c.brand;
+    // are neutral progress (muted ink, as the web; the green brand would sit
+    // beside ok-green bars); an unknown total is always the unknown token.
+    final color = band != null
+        ? bandTone(c, band).color
+        : c.textSecondary.withValues(alpha: 0.6);
     final known = total != null && scale > 0;
     final height = known
         ? math.max(SnTokens.space1, area * (total / scale)).toDouble()

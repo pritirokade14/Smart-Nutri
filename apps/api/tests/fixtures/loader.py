@@ -43,6 +43,11 @@ def load_product(name: str, base: Path | None = None) -> Product:
     for key in ("ingredients", "claims"):
         if key in kwargs:
             kwargs[key] = tuple(kwargs[key])
+    # Optional, default true (own verified catalogue). `false` marks an Open Food Facts-style
+    # list nobody checked against the pack; scripts/export_fixture_responses.py then serves the
+    # product from the OFF cache, as the API does.
+    if "ingredients_verified" in d and not isinstance(d["ingredients_verified"], bool):
+        raise ValueError(f"{path}: ingredients_verified must be true or false")
     return Product(**kwargs)
 
 

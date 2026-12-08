@@ -93,7 +93,7 @@ describe("VerdictCard details", () => {
     return c.verdict;
   };
 
-  it("headline: '<status> for <name>', 'You' for an empty name, 'for you' for the account holder", () => {
+  it("headline: '<status> for <name>', relation for an empty name, 'for you' for the account holder", () => {
     const forMember = (name: string) =>
       MESSAGES.en.verdict.for_member
         .replace("{status}", MESSAGES.en.status.avoid)
@@ -106,18 +106,24 @@ describe("VerdictCard details", () => {
       }),
     ).toBeTruthy();
     cleanup();
-    renderCard({ ...pick("sf_biscuit.diabetic_adult"), member_name: "" });
+    // A blank name on a non-primary member is never "You": relation label.
+    renderCard({
+      ...pick("sf_biscuit.diabetic_adult"),
+      is_primary: false,
+      relation: "parent",
+      member_name: "  ",
+    });
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: forMember(MESSAGES.en.result.you),
+        name: forMember(MESSAGES.en.share.relation.parent),
       }),
     ).toBeTruthy();
     cleanup();
-    // No trimming (parity with Android): a whitespace name is shown as sent.
+    // The name is trimmed.
     renderCard({ ...pick("sf_biscuit.diabetic_adult"), member_name: " A " });
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
-      forMember(" A "),
+      forMember("A"),
     );
     cleanup();
     renderCard({ ...pick("sf_biscuit.diabetic_adult"), is_primary: true });

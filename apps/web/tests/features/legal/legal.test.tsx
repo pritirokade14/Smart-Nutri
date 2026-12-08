@@ -44,7 +44,10 @@ vi.mock("next-intl/server", () => ({
       );
   },
 }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/en/home" }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en/home",
+  useRouter: () => ({ back: () => {}, push: () => {} }),
+}));
 
 afterEach(cleanup);
 

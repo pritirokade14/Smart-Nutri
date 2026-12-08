@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BackLink } from "@/components/BackLink";
 import { pageClass } from "@/components/shell/page";
 import { InfoIcon } from "@/components/ui/icons";
 import * as privacy from "@/content/legal/privacy";
@@ -41,6 +42,7 @@ export async function LegalPage({
   const doc = DOCS[kind];
   return (
     <main className={`${pageClass} max-w-3xl px-4 py-8 md:px-6`}>
+      <BackLink fallback="/" />
       <div className="space-y-2">
         <p className="flex items-start gap-2 rounded-md bg-surface-muted px-3 py-2 text-sm text-text-secondary">
           <InfoIcon className="mt-0.5 size-4 shrink-0" />

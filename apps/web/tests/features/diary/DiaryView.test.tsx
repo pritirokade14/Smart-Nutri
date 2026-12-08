@@ -118,6 +118,29 @@ describe("DiaryView", () => {
     );
   });
 
+  it("a meal with entries has one Add button and a menu with copy and save", async () => {
+    stub("day_complete_under");
+    view();
+    await screen.findAllByTestId("slot-title");
+    const menus = screen.getAllByTestId("slot-menu");
+    expect(menus.length).toBeGreaterThan(0);
+    // Copy and save are hidden until the menu opens.
+    expect(screen.queryByRole("menuitem")).toBeNull();
+    await userEvent.click(
+      within(menus[0]).getByRole("button", {
+        name: MESSAGES.en.diary.meal_menu,
+      }),
+    );
+    expect(
+      screen.getByRole("menuitem", { name: MESSAGES.en.diary.copy_meal }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("menuitem", {
+        name: MESSAGES.en.favourites.save_meal,
+      }),
+    ).toBeTruthy();
+  });
+
   it("always shows the online-only note and the disclaimer", async () => {
     stub("day_complete_under");
     view();

@@ -65,6 +65,9 @@ class _ReasonFormatter {
       'added_sugars' => l10n.reasonAddedSugars(_list('ingredients')),
       'age_unknown' => l10n.reasonAgeUnknown,
       'allergen_contains' => l10n.reasonAllergenContains(_allergen()),
+      // Open Food Facts ingredients nobody checked against the pack.
+      'allergen_ingredients_unverified' =>
+        l10n.reasonAllergenIngredientsUnverified(_allergen()),
       'allergen_may_contain' => l10n.reasonAllergenMayContain(_allergen()),
       'allergen_unknown' => l10n.reasonAllergenUnknown(_allergen()),
       'allergen_unrecognised' => l10n.reasonAllergenUnrecognised(_allergen()),
@@ -97,6 +100,9 @@ class _ReasonFormatter {
       ),
       'custom_alert_unknown' => l10n.reasonCustomAlertUnknown(
         _list('alerts', _alert),
+      ),
+      'diet_ingredients_unverified' => l10n.reasonDietIngredientsUnverified(
+        _diet(_str('diet')),
       ),
       'diet_unknown' => l10n.reasonDietUnknown(_diet(_str('diet'))),
       // Mark-only (no ingredients) is handled above; any other empty or

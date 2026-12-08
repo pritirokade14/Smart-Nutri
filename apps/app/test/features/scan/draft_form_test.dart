@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartnutri_ai/core/l10n/app_localizations.dart';
+import 'package:smartnutri_ai/core/theme/app_theme.dart';
 import 'package:smartnutri_ai/core/theme/tokens.g.dart';
+import 'package:smartnutri_ai/features/scan/domain/draft_warnings.dart';
 import 'package:smartnutri_ai/features/scan/presentation/draft_form.dart';
+import 'package:smartnutri_ai/features/scan/presentation/label_thumbnail.dart';
 import 'package:smartnutri_ai/features/scan/presentation/warning_banner.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:smartnutri_api/src/export.dart';
 
 import '../../support/fixtures.dart';
@@ -205,8 +209,62 @@ void main() {
     expect(find.text(en.warningUnreadableField), findsOneWidget);
     expect(find.byKey(const ValueKey('highlight:fiber_g')), findsOneWidget);
     for (final b in t.widgetList<WarningBanner>(find.byType(WarningBanner))) {
-      expect(b.color, isNot(SnTokens.verdictOk));
+      final box = t.widget<Container>(
+        find
+            .descendant(of: find.byWidget(b), matching: find.byType(Container))
+            .first,
+      );
+      final border = (box.decoration! as BoxDecoration).border! as Border;
+      expect(border.top.color, isNot(SnTokens.verdictOk));
+      expect(border.top.color, isNot(SnTokens.darkVerdictOk));
     }
+  });
+
+  testWidgets('the warning banner uses the dark caution token in dark mode', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildDarkAppTheme(),
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: WarningBanner(warning: DraftWarning('low_confidence', null)),
+        ),
+      ),
+    );
+    final box = t.widget<Container>(
+      find.descendant(
+        of: find.byType(WarningBanner),
+        matching: find.byType(Container),
+      ),
+    );
+    final border = (box.decoration! as BoxDecoration).border! as Border;
+    expect(border.top.color, SnTokens.darkVerdictCaution);
+  });
+
+  testWidgets('nutrients are in two columns when wide, one when narrow', (
+    t,
+  ) async {
+    await _pump(t, lowConfidenceDraft());
+    final a = t.getTopLeft(find.byKey(const ValueKey('field:energy_kcal')));
+    final b = t.getTopLeft(find.byKey(const ValueKey('field:protein_g')));
+    expect(a.dy, b.dy);
+    expect(b.dx, greaterThan(a.dx));
+  });
+
+  testWidgets('the label photo shows as a thumbnail with a caption', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: LabelThumbnail(photo: XFile('/nonexistent.jpg'))),
+      ),
+    );
+    expect(find.byKey(LabelThumbnail.imageKey), findsOneWidget);
+    expect(find.text(en.confirmLabelPhoto), findsOneWidget);
   });
 
   group('withheld protein (confirm_fields)', () {

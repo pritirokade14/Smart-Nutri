@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -10,6 +11,11 @@ abstract class BarcodeSource {
   Stream<String> get codes;
   Future<BarcodeSourceStatus> start();
   Widget buildPreview(BuildContext context);
+
+  /// The torch: null when the device has none (or it is not known yet),
+  /// else whether it is on.
+  ValueListenable<bool?> get torchOn;
+  Future<void> toggleTorch();
   Future<void> dispose();
 }
 
@@ -26,6 +32,29 @@ class MobileBarcodeSource implements BarcodeSource {
       );
 
   final MobileScannerController _controller;
+  final _torchOn = ValueNotifier<bool?>(null);
+  bool _listening = false;
+
+  void _syncTorch() {
+    final t = _controller.value.torchState;
+    _torchOn.value = switch (t) {
+      TorchState.unavailable => null,
+      TorchState.on => true,
+      _ => false,
+    };
+  }
+
+  @override
+  ValueListenable<bool?> get torchOn => _torchOn;
+
+  @override
+  Future<void> toggleTorch() async {
+    try {
+      await _controller.toggleTorch();
+    } catch (_) {
+      // No torch, or the camera is busy: the button simply does nothing.
+    }
+  }
 
   @override
   Stream<String> get codes => _controller.barcodes
@@ -36,6 +65,10 @@ class MobileBarcodeSource implements BarcodeSource {
 
   @override
   Future<BarcodeSourceStatus> start() async {
+    if (!_listening) {
+      _listening = true;
+      _controller.addListener(_syncTorch);
+    }
     try {
       try {
         await _controller.start();
@@ -63,7 +96,11 @@ class MobileBarcodeSource implements BarcodeSource {
       MobileScanner(controller: _controller);
 
   @override
-  Future<void> dispose() => _controller.dispose();
+  Future<void> dispose() async {
+    _controller.removeListener(_syncTorch);
+    _torchOn.dispose();
+    await _controller.dispose();
+  }
 }
 
 /// Creates a fresh source per scan screen; overridden in tests.

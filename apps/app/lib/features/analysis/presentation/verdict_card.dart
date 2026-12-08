@@ -5,8 +5,10 @@ import 'package:smartnutri_api/src/export.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/sn_colors.dart';
+import '../../../core/theme/sn_text_styles.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/theme/verdict_colors.dart';
+import '../../../shared/share/share_text.dart' show memberLabel;
 import '../../../shared/widgets/verdict_badge.dart';
 import '../domain/reasons.dart';
 import 'reason_line.dart';
@@ -19,17 +21,24 @@ String displayStatus(VerdictOutStatus status) =>
 String localizedStatus(AppLocalizations l10n, String status) =>
     verdictStatusLabel(l10n, status);
 
-/// The card's headline: "`status` for you" for the account holder, otherwise
-/// "`status` for `name`". Display only; the status is the API's.
+/// The member a card is about: "You" for the account holder, otherwise the
+/// name, or their relation when the name is blank ([memberLabel]). Never
+/// "You" for someone else. The card's headline.
+String verdictMemberName(AppLocalizations l10n, VerdictOut verdict) =>
+    memberLabel(l10n, verdict);
+
+/// The card's spoken headline: "`status` for you" for the account holder,
+/// otherwise "`status` for `name`". Display only; the status is the API's.
 String verdictHeadline(AppLocalizations l10n, VerdictOut verdict) {
   final label = localizedStatus(l10n, displayStatus(verdict.status));
   if (verdict.isPrimary) return l10n.verdictForYou(label);
-  final name = verdict.memberName.isEmpty ? l10n.resultYou : verdict.memberName;
-  return l10n.verdictForMember(name, label);
+  return l10n.verdictForMember(memberLabel(l10n, verdict), label);
 }
 
-/// One member's verdict, exactly as the API returned it: a "`status` for
-/// `name`" headline, colour from the verdict tokens, and reasons in API
+/// One member's verdict, exactly as the API returned it: the member's name
+/// as the headline with the status pill beside it (below it at large text;
+/// read as "`status` for `name`"), colour from the verdict tokens, and
+/// reasons in API
 /// order. The engine's top reason (`reasons[0]`) is always shown first; of
 /// the rest, avoid, unknown and allergen reasons are always visible and the
 /// others sit behind a toggle (R22).
@@ -61,6 +70,8 @@ class _VerdictCardState extends State<VerdictCard> {
     final theme = Theme.of(context);
     final status = displayStatus(verdict.status);
     final headline = verdictHeadline(l10n, verdict);
+    final name = verdictMemberName(l10n, verdict);
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final groups = topFirstReasons(displayReasons(verdict.reasons));
 
     final c = SnColors.of(context);
@@ -79,44 +90,68 @@ class _VerdictCardState extends State<VerdictCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Header: tinted with the verdict, with the member and the badge.
-          Container(
-            color: tone.surface,
-            padding: const EdgeInsets.symmetric(
-              horizontal: SnTokens.space4,
-              vertical: SnTokens.space3,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: SnTokens.space6 + SnTokens.space2,
-                  height: SnTokens.space6 + SnTokens.space2,
-                  decoration: BoxDecoration(
-                    color: c.surface,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: tone.color, width: 1.5),
-                  ),
-                  child: Icon(
-                    Icons.person_rounded,
-                    color: tone.color,
-                    size: SnTokens.fontSizeXl,
-                  ),
-                ),
-                const SizedBox(width: SnTokens.space3),
-                Expanded(
-                  child: Text(
-                    headline,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: SnTokens.fontSizeLg,
+          // Read as one line: "<status> for <name>".
+          Semantics(
+            container: true,
+            header: true,
+            label: headline,
+            excludeSemantics: true,
+            child: Container(
+              color: tone.surface,
+              padding: const EdgeInsets.symmetric(
+                horizontal: SnTokens.space4,
+                vertical: SnTokens.space3,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: SnTokens.space6 + SnTokens.space2,
+                    height: SnTokens.space6 + SnTokens.space2,
+                    decoration: BoxDecoration(
+                      color: c.surface,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: tone.color, width: 1.5),
+                    ),
+                    child: Icon(
+                      Icons.person_rounded,
+                      color: tone.color,
+                      size: SnTokens.fontSizeXl,
                     ),
                   ),
-                ),
-                const SizedBox(width: SnTokens.space2),
-                VerdictBadge(
-                  status: status,
-                  surfaceKey: VerdictCard.statusBadgeKey,
-                  large: true,
-                ),
-              ],
+                  const SizedBox(width: SnTokens.space3),
+                  Expanded(
+                    child: Flex(
+                      direction: largeText ? Axis.vertical : Axis.horizontal,
+                      crossAxisAlignment: largeText
+                          ? CrossAxisAlignment.start
+                          : CrossAxisAlignment.center,
+                      children: [
+                        if (largeText)
+                          Text(
+                            name,
+                            style: SnTextStyles.of(context).verdictHeadline,
+                          )
+                        else
+                          Expanded(
+                            child: Text(
+                              name,
+                              style: SnTextStyles.of(context).verdictHeadline,
+                            ),
+                          ),
+                        const SizedBox(
+                          width: SnTokens.space2,
+                          height: SnTokens.space1,
+                        ),
+                        VerdictBadge(
+                          status: status,
+                          surfaceKey: VerdictCard.statusBadgeKey,
+                          large: true,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           // Body only when there is something to show (no empty band).
@@ -169,7 +204,10 @@ class _VerdictCardState extends State<VerdictCard> {
                         button: true,
                         child: TextButton.icon(
                           key: VerdictCard.reasonsToggleKey,
+                          // Neutral ink inside a verdict card: the green
+                          // brand link would read as "ok" on any status.
                           style: TextButton.styleFrom(
+                            foregroundColor: c.textPrimary,
                             padding: EdgeInsets.zero,
                             minimumSize: const Size(0, SnTokens.space7),
                           ),

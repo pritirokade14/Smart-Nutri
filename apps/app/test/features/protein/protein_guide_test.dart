@@ -260,6 +260,23 @@ void main() {
     ));
   });
 
+  testWidgets('protein screen refreshes the summary on pull down', (t) async {
+    var calls = 0;
+    final meals = FakeMealsClient()
+      ..summary = (id, _) {
+        calls++;
+        return null;
+      };
+    final h = await _pump(t, meals: meals);
+    h.router.go('/protein');
+    await t.pumpAndSettle();
+    final before = calls;
+    expect(find.byType(RefreshIndicator), findsOneWidget);
+    await t.widget<RefreshIndicator>(find.byType(RefreshIndicator)).onRefresh();
+    await t.pumpAndSettle();
+    expect(calls, greaterThan(before));
+  });
+
   testWidgets('compare shows protein rows and markers', (t) async {
     final products = FakeProductsClient()..compareOut = _compareOut();
     final h = await _pump(t, products: products);

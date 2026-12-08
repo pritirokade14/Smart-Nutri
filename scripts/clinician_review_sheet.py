@@ -281,6 +281,21 @@ def question_of(path: tuple[str, ...]) -> str:
 # `sources` in thresholds.yaml. The longest matching prefix wins; a path with no entry uses
 # its section's sources. Every row of a section citing several sources needs an entry, so a
 # reviewer sees which source backs each number (tests/unit/test_clinician_review_sheet.py).
+# Questions for non-numeric settings that need more than "Is this rule appropriate?".
+OTHER_QUESTIONS: dict[tuple[str, ...], str] = {
+    ("allergen_unverified_status",): (
+        "Open Food Facts ingredients nobody checked against the pack: a member with any "
+        "allergy gets this status (never ok) unless the allergen is found. Keep unknown, or "
+        "use avoid? (It can never be lower than unknown.)"
+    ),
+    ("unverified_ingredients_diets",): (
+        "Diets treated the same way (unknown unless a violation is found) for unchecked Open "
+        "Food Facts ingredients. Should veg or eggetarian be added? Custom alerts (for example "
+        "palm oil) are not covered and can still give ok on unchecked ingredients: should they "
+        "give unknown instead?"
+    ),
+}
+
 # Taken from the comments on `section_sources` in thresholds.yaml.
 _SMARTNUTRI = "smartnutri_working_values"
 KEY_SOURCES: dict[tuple[str, ...], tuple[list[str], list[str]]] = {
@@ -449,9 +464,8 @@ def render() -> str:
     ]
     for path, value in other:
         shown = ", ".join(map(str, value)) if isinstance(value, list) else value
-        out.append(
-            f"| `{cell('.'.join(path))}` | {cell(shown)} | Is this rule appropriate? |  |  |  |"
-        )
+        question = OTHER_QUESTIONS.get(path, "Is this rule appropriate?")
+        out.append(f"| `{cell('.'.join(path))}` | {cell(shown)} | {cell(question)} |  |  |  |")
 
     out += [
         "",

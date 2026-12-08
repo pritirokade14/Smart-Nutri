@@ -90,8 +90,9 @@ test.describe("diary favourites", () => {
     const breakfast = page
       .getByTestId("slot-section")
       .filter({ has: page.getByRole("heading", { name: "Breakfast" }) });
+    await breakfast.getByRole("button", { name: "Meal options" }).click();
     await breakfast
-      .getByRole("button", { name: "Save as favourite meal" })
+      .getByRole("menuitem", { name: "Save as favourite meal" })
       .click();
     const dialog = page.getByTestId("save-meal-dialog");
     await dialog.getByLabel("Meal name").fill("My usual breakfast");

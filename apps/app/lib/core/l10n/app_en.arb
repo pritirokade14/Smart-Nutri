@@ -148,12 +148,15 @@
   "claimVerdictUnverifiable": "Can't be checked from the label",
   "claimWheyOnly": "100% whey",
   "claimWheyProtein": "Whey protein",
+  "commonBack": "Back",
   "commonCancel": "Cancel",
   "commonClose": "Close",
   "commonComingSoon": "Coming soon",
+  "commonDecreaseAmount": "Decrease amount",
   "commonDisclaimer": "Information, not medical advice.",
   "commonErrorTitle": "Something went wrong",
   "commonGoHome": "Go to the home page",
+  "commonIncreaseAmount": "Increase amount",
   "commonLoading": "Loading…",
   "commonNotFoundBody": "The page you're looking for doesn't exist or has moved.",
   "commonOpenSettings": "Open settings",
@@ -164,6 +167,7 @@
   "compareBetterChip": "Better",
   "compareBetterSame": "About the same",
   "compareBetterUnknown": "Cannot compare: missing on a label",
+  "comparePickBoth": "Choose two products to see them side by side.",
   "comparePickSecond": "Choose a product to compare with",
   "compareRowEnergyKcal": "Calories (per 100 g/ml)",
   "compareRowFiberG": "Fibre (per 100 g/ml)",
@@ -172,6 +176,10 @@
   "compareRowSaltG": "Salt (per 100 g/ml)",
   "compareRowSatFatG": "Saturated fat (per 100 g/ml)",
   "compareRowSugarsG": "Sugars (per 100 g/ml)",
+  "compareSlotA": "Product A",
+  "compareSlotB": "Product B",
+  "compareSlotChange": "Change",
+  "compareSlotChoose": "Choose a product",
   "compareTitle": "Compare",
   "conditionBuildMuscle": "Build muscle",
   "conditionDiabetes": "Diabetes",
@@ -217,6 +225,7 @@
   "confirmFieldSugarsG": "Total sugars (g)",
   "confirmFieldTransFatG": "Trans fat (g)",
   "confirmIngredients": "Ingredients",
+  "confirmLabelPhoto": "Your label photo. Tap to enlarge and check the values against it.",
   "confirmLeaveBlankHint": "Leave blank if it isn't printed",
   "confirmMayContainStatement": "May-contain statement",
   "confirmName": "Product name",
@@ -288,6 +297,8 @@
   "customFoodServingSize": "Serving size",
   "customFoodTitle": "My food",
   "diaryAdd": "Add food",
+  "diaryAddRecentFavourites": "Recent and favourites",
+  "diaryAddShort": "+ Add",
   "diaryAddToSlot": "Add to {slot}",
   "@diaryAddToSlot": {
     "placeholders": {
@@ -337,6 +348,7 @@
     }
   },
   "diaryMarkPartial": "Mark as partly logged",
+  "diaryMealMenu": "Meal options",
   "diaryMove": "Move to another meal",
   "diaryNextDay": "Next day",
   "diaryNoGuide": "Set up your daily guide, or just log food.",
@@ -505,6 +517,7 @@
   "errorAuthInvalid": "Your session expired. Please sign in again.",
   "errorAuthRequired": "Please sign in.",
   "errorBarcodeAlreadyUsed": "You already have a food with this barcode.",
+  "errorBetaFull": "SmartNutri's free beta is full right now. Thank you for your interest — please check back soon.",
   "errorBodyFatOutOfRange": "Please enter a body fat percentage between 3 and 70.",
   "errorConsentRequired": "To save allergies, health conditions, a goal, height or weight, please agree to health data processing first.",
   "errorConsentVersionMismatch": "This consent text has been updated. Please reload and review it again.",
@@ -682,6 +695,7 @@
   "historyThisWeek": "This week",
   "historyTitle": "History",
   "historyToday": "Today",
+  "homeAddMemberShort": "Add",
   "homeCardsAllergyCheckAddCta": "Add allergies",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -725,15 +739,36 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "This week",
+  "homeCheckingFor": "Checking for",
+  "homeFocus": "Focus: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "Change",
+  "homeFocusChangeLabel": "Change your focus",
+  "homeHeroBody": "Check a pack for everyone in your family at once.",
+  "homeHeroTitle": "Is this food right for us?",
   "homeLabelBody": "No barcode, or a product we don't know yet? Photograph the label.",
+  "homeLabelPhoto": "Label photo",
   "homeLabelTitle": "Photograph a label",
   "homeManualBody": "Type the nutrition facts from the pack yourself.",
+  "homeQuickAddMember": "Add family member",
+  "homeQuickCompare": "Compare",
+  "homeQuickLogFood": "Log food",
+  "homeQuickLogWeight": "Log weight",
+  "homeQuickTitle": "Quick actions",
   "homeRecentEmptyBody": "Products you check will show up here.",
   "homeRecentEmptyTitle": "No scans yet",
   "homeRecentTitle": "Recent scans",
+  "homeScanBarcode": "Scan barcode",
   "homeScanBody": "Use your camera, or type the number under the barcode.",
   "homeScanCta": "Scan a product",
   "homeSubtitle": "What would you like to check today?",
+  "homeTipsTitle": "Good to know",
   "homeWelcome": "Hello, {name}",
   "@homeWelcome": {
     "placeholders": {
@@ -757,19 +792,216 @@
   "labelTakePhoto": "Take a photo",
   "labelTitle": "Photograph the label",
   "labelUploading": "Uploading the photo…",
-  "landingCtaStart": "Get started",
-  "landingEyebrow": "For Indian families",
-  "landingHeroBody": "Scan a barcode or photograph the label. SmartNutri reads it, checks it against each person's age, allergies and diet, and tells you why.",
-  "landingHeroTitle": "Know if a packaged food is right for each member of your family",
+  "landingClaimsAltOats": "A bowl of oats and almonds beside a plain cereal pack",
+  "landingClaimsAltSfBiscuit": "A stack of round biscuits beside a plain paper pack",
+  "landingClaimsAltWheyPowder": "A woman in sportswear holds a plain pouch in her kitchen",
+  "landingClaimsBody": "We check front-of-pack claims against the nutrition table and FSSAI limits. Three of our example products:",
+  "landingClaimsOnFront": "On the front",
+  "landingClaimsTitle": "The front says “{claim}”. The label shows {value} g of sugar per 100 g.",
+  "@landingClaimsTitle": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingCtaBody": "On Android and the web, in English, हिंदी and मराठी.",
+  "landingCtaPhotoAlt": "Someone checks a pack on their phone in a home kitchen in the evening",
+  "landingCtaTitle": "Check your next snack before you buy it.",
+  "landingDemoBody": "Pick a product, then tap a person to see why they got that answer.",
+  "landingDemoExampleNote": "Example products and example people, checked by SmartNutri's rules. These are not your results.",
+  "landingDemoHideWhy": "Back",
+  "landingDemoHint": "Swipe, or use the arrow keys",
+  "landingDemoLive": "{product}. {summary}",
+  "@landingDemoLive": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoLiveItem": "{person}: {status}",
+  "@landingDemoLiveItem": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoNext": "Next product",
+  "landingDemoNoReasons": "No rule flagged anything for this person.",
+  "landingDemoOnFront": "On the front: {claim}",
+  "@landingDemoOnFront": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPersonAlertChild": "Child, 9",
+  "landingDemoPersonBpParent": "Blood pressure",
+  "landingDemoPersonDetailAlertChild": "Child, 9, avoiding added sugar and sweeteners",
+  "landingDemoPersonDetailBpParent": "Parent, 70, with high blood pressure",
+  "landingDemoPersonDetailDiabeticAdult": "Adult, 52, with diabetes",
+  "landingDemoPersonDetailPeanutAllergic": "Adult with a peanut allergy",
+  "landingDemoPersonDetailVeganAdult": "Adult who eats vegan",
+  "landingDemoPersonDetailWeightLossAdult": "Adult who is losing weight",
+  "landingDemoPersonDiabeticAdult": "Blood sugar",
+  "landingDemoPersonPeanutAllergic": "Peanut allergy",
+  "landingDemoPersonVeganAdult": "Vegan",
+  "landingDemoPersonWeightLossAdult": "Losing weight",
+  "landingDemoPhotoAltCola": "A glass of cola with ice",
+  "landingDemoPhotoAltCurd": "A clay bowl of fresh curd with a spoon",
+  "landingDemoPhotoAltNamkeen": "A bowl of namkeen mixture with peanuts and curry leaves",
+  "landingDemoPhotoAltSfBiscuit": "Round biscuits on a plate beside a cup of tea",
+  "landingDemoPosition": "{current} of {total}",
+  "@landingDemoPosition": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPrev": "Previous product",
+  "landingDemoProductCola": "Cola",
+  "landingDemoProductCurd": "Curd (dahi)",
+  "landingDemoProductNamkeen": "Namkeen",
+  "landingDemoProductSfBiscuit": "Sugar-free biscuits",
+  "landingDemoShowWhy": "Why?",
+  "landingDemoTitle": "Try it yourself",
+  "landingGoalsAltAllergyDiet": "Hands hold a pack in front of a shop shelf",
+  "landingGoalsAltEatBetter": "Packs of snacks on a shop shelf",
+  "landingGoalsAltFamily": "A basket of fruit, vegetables, milk and groceries",
+  "landingGoalsAltGym": "A tub of protein powder and a shaker on a gym bench",
+  "landingGoalsAltHealthCondition": "An older woman reads the label of a pack in her kitchen",
+  "landingGoalsAltWeightLoss": "A thali with roti, dal, curd and salad",
+  "landingGoalsBody": "Pick up to three when you sign up. The rules behind every answer are the same for everyone.",
+  "landingGoalsPanelAllergyDiet": "Flags allergens and checks vegetarian, vegan and Jain. If we can't read the ingredients, we say so, and in that case it's never OK.",
+  "landingGoalsPanelEatBetter": "Compare products and understand the label, line by line.",
+  "landingGoalsPanelFamily": "Add children, parents or grandparents. Each person gets their own answer for the same product.",
+  "landingGoalsPanelGym": "Protein per serving, per 100 g and per 100 kcal, with protein claims checked against the label.",
+  "landingGoalsPanelHealthCondition": "Checks sugar, salt and fat for diabetes, prediabetes, PCOS or high blood pressure.",
+  "landingGoalsPanelWeightLoss": "See calories, sugar and protein, and keep a food diary in katori and roti.",
+  "landingGoalsTitle": "Made for your goal, whatever it is.",
+  "landingHeroAnswerNote": "Example product and example people, checked by the same rules as the app.",
+  "landingHeroAnswerTitle": "One pack. Three answers.",
+  "landingHeroCanvasLabel": "A biscuit pack marked Sugar Free turns over to show its label, and SmartNutri highlights maltodextrin, palm oil and salt.",
+  "landingHeroCtaDemo": "Try an example",
+  "landingHeroCtaStart": "Get started",
+  "landingHeroFoundMaltodextrin": "Maltodextrin",
+  "landingHeroFoundMaltodextrinNote": "A sugar under another name",
+  "landingHeroFoundPalm": "Palm oil",
+  "landingHeroFoundPalmNote": "High in saturated fat: {value} g per 100 g",
+  "@landingHeroFoundPalmNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundSalt": "Salt",
+  "landingHeroFoundSaltNote": "{value} g per 100 g",
+  "@landingHeroFoundSaltNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundTitle": "What SmartNutri found on the label",
+  "landingHeroGoalBpParent": "Blood pressure",
+  "landingHeroGoalBuildMuscleAdult": "Building muscle",
+  "landingHeroGoalDiabeticAdult": "Blood sugar",
+  "landingHeroLabelTitle": "Back of the pack",
+  "landingHeroLead": "SmartNutri reads the label and checks it against your health, diet and allergies, and for the people you buy food for. In English, हिंदी and मराठी.",
+  "landingHeroScrollHint": "Scroll",
+  "landingHeroStageAnswer": "Get your answer",
+  "landingHeroStagePick": "Pick up the pack",
+  "landingHeroStageScan": "Scan the label",
+  "landingHeroStageTurn": "Turn it over",
+  "landingHeroStagesLabel": "What happens as you scroll",
+  "landingHeroTitle": "Scan any packaged food. Know if it's right for you.",
+  "landingHowAltAnswer": "A man reads a pack in a shop aisle",
+  "landingHowAltCheck": "A woman checks label details on her phone at a table",
+  "landingHowAltScan": "A hand holds a phone next to a pack on a shop shelf",
+  "landingHowStep1Body": "Point your phone at the pack, in the shop or at home. If we don't know the product yet, a photo of the label is enough.",
+  "landingHowStep1Title": "Scan the barcode, or photograph the label",
+  "landingHowStep2Body": "You see the numbers we read from the label and confirm them. Nothing is saved until you do.",
+  "landingHowStep2Title": "Check what we read",
+  "landingHowStep3Body": "{ok}, {caution}, {avoid} or {unknown}, for you and each person you add, with the reasons in plain words.",
+  "@landingHowStep3Body": {
+    "placeholders": {
+      "avoid": {
+        "type": "String"
+      },
+      "caution": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      },
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHowStep3Title": "Get an answer for each person",
+  "landingHowStepLabel": "Step {n}",
+  "@landingHowStepLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "landingHowTitle": "How it works",
+  "landingKitchenBackdropAlt": "A wooden kitchen counter in morning light",
+  "landingKitchenBody": "Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.",
+  "landingKitchenCredit": "NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.",
+  "landingKitchenListLabel": "Packs on a kitchen counter",
+  "landingKitchenPackAltBlackPepper": "NessBid Black Pepper Powder pack",
+  "landingKitchenPackAltCardamom": "NessBid Cardamom Powder pack",
+  "landingKitchenPackAltCinnamon": "NessBid Cinnamon Powder pack",
+  "landingKitchenPackAltClove": "NessBid Clove Powder pack",
+  "landingKitchenPackAltCumin": "NessBid Cumin Powder pack",
+  "landingKitchenPackAltDryGinger": "NessBid Dry Ginger Powder pack",
+  "landingKitchenPackAltKashmiriChilli": "NessBid Kashmiri Red Chilli Powder pack",
+  "landingKitchenTitle": "Made for the packs in an Indian kitchen.",
   "landingMetaDescription": "Scan a packaged food and see whether it suits each member of your family, with the reasons. Information, not medical advice.",
   "landingMetaTitle": "SmartNutri AI – is this packaged food right for your family?",
-  "landingStep1Body": "Scan the barcode, or take a photo of the nutrition label on the pack.",
-  "landingStep1Title": "Scan or snap",
-  "landingStep2Body": "You confirm the label details before anything is saved.",
-  "landingStep2Title": "Check what we read",
-  "landingStep3Body": "Get a simple result for each family member, with the reasons in plain words.",
-  "landingStep3Title": "See who it suits",
+  "landingNavDemo": "Try it",
+  "landingNavGoals": "Your goal",
+  "landingNavHow": "How it works",
+  "landingPortalWord": "Open.",
+  "landingTrustAdviceBody": "SmartNutri helps you read labels. It doesn't diagnose or treat anything. Ask your doctor or dietitian about your diet.",
+  "landingTrustAdviceTitle": "Information, not medical advice",
+  "landingTrustBody": "Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.",
+  "landingTrustIndiaBody": "We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.",
+  "landingTrustIndiaTitle": "Your health data is stored in India",
+  "landingTrustRulesLink": "Read how we score",
+  "landingTrustTitle1": "Rules decide.",
+  "landingTrustTitle2": "AI only explains.",
+  "landingTrustUnknownBody": "If an allergy or diet check needs the ingredients and we can't read them clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.",
+  "@landingTrustUnknownBody": {
+    "placeholders": {
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingTrustUnknownTitle": "Unknown is not safe",
   "languageEn": "English",
   "languageHi": "हिन्दी",
   "languageLabel": "Language",
@@ -839,6 +1071,14 @@
   "mealsSyncFailed": "Some items could not be added to the log. Please log them again.",
   "mealsSyncing": "Syncing logged items…",
   "membersAdd": "Add a family member",
+  "membersAllergyChip": "{allergen} allergy",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "Born {year}",
   "@membersBorn": {
     "placeholders": {
@@ -920,6 +1160,9 @@
     }
   },
   "membersFormSave": "Save",
+  "membersFormSectionAbout": "About them",
+  "membersFormSectionGoalBody": "Goal and body",
+  "membersFormSectionHealth": "Health and allergies",
   "membersFormSex": "Sex (optional)",
   "membersFormWeightInvalid": "Enter a weight between 2 and 300 kg, or leave it blank.",
   "membersFormWeightKg": "Weight (kg, optional)",
@@ -928,6 +1171,7 @@
   "membersGoalHealthyEating": "Eat better",
   "membersGoalWeightGain": "Gain weight",
   "membersGoalWeightLoss": "Lose weight",
+  "membersIncompleteBirthYear": "Add a year of birth to complete this profile",
   "membersLimitReached": "You have 10 family members, the most you can add.",
   "membersRelationChild": "Child",
   "membersRelationOther": "Other",
@@ -955,6 +1199,93 @@
   "methodologyIntro": "SmartNutri checks each packaged food against its label and each family member's profile using fixed rules. An AI only explains the result; it never decides it. This is information, not medical advice.",
   "methodologyMetaDescription": "How SmartNutri checks packaged food for each family member: the fixed rules, their thresholds and sources. Information, not medical advice.",
   "methodologyPendingReview": "These thresholds are working values, pending review by a clinician.",
+  "methodologyRuleAddedSugar": "Added sugar",
+  "methodologyRuleAdult": "Adult",
+  "methodologyRuleAgeFrom": "From age {n}",
+  "@methodologyRuleAgeFrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "methodologyRuleAnimalOther": "Other animal products",
+  "methodologyRuleAppliesTo": "Applies to",
+  "methodologyRuleArtificialSweetener": "Artificial sweeteners",
+  "methodologyRuleAverage": "Average",
+  "methodologyRuleAvoidPctOfLimit": "Avoid above, % of daily limit",
+  "methodologyRuleAvoidSaltG": "Avoid above, salt (g)",
+  "methodologyRuleAvoidSugarsG": "Avoid above, sugars (g)",
+  "methodologyRuleBeverage": "Beverages",
+  "methodologyRuleCarbs": "Carbohydrate",
+  "methodologyRuleCardioHighIn": "Also flagged when high in",
+  "methodologyRuleCautionCarbsPerServingG": "Caution above, carbohydrate per serving (g)",
+  "methodologyRuleCautionEnergyKcal": "Caution above, energy (kcal)",
+  "methodologyRuleCautionNutriscore": "Caution at Nutri-Score grades",
+  "methodologyRuleCautionPctOfLimit": "Caution above, % of daily limit",
+  "methodologyRuleCautionSaltG": "Caution above, salt (g)",
+  "methodologyRuleCautionSugarsG": "Caution above, sugars (g)",
+  "methodologyRuleChildMaxAge": "Child, under age",
+  "methodologyRuleChildSaltGByMinAge": "Child salt limit by age (g)",
+  "methodologyRuleChildStatus": "Status for children",
+  "methodologyRuleChildSugarGByMinAge": "Child sugar limit by age (g)",
+  "methodologyRuleContains": "Contains",
+  "methodologyRuleDairy": "Dairy",
+  "methodologyRuleDefault": "Default",
+  "methodologyRuleDrink": "Drink",
+  "methodologyRuleEnergy": "Energy",
+  "methodologyRuleExclude": "Not counted",
+  "methodologyRuleFat": "Fat",
+  "methodologyRuleFatG": "Fat (g)",
+  "methodologyRuleFemale": "Female",
+  "methodologyRuleFood": "Food",
+  "methodologyRuleFreeSugarDailyLimitG": "Daily free-sugar limit by age (g)",
+  "methodologyRuleGoodProteinGPer100kcal": "Good protein, g per 100 kcal",
+  "methodologyRuleGrade": "Grade",
+  "methodologyRuleHighProteinMinEnergyPct": "High protein, at least % of energy",
+  "methodologyRuleInfant": "Infant",
+  "methodologyRuleInfantMaxAge": "Infant, under age",
+  "methodologyRuleInfantStatus": "Status for infants",
+  "methodologyRuleJainExclusions": "Jain exclusions",
+  "methodologyRuleLight": "Light activity",
+  "methodologyRuleLowFatMaxG": "Low fat, up to (g)",
+  "methodologyRuleLowSodiumMaxMg": "Low sodium, up to (mg)",
+  "methodologyRuleLowSugarMaxG": "Low sugar, up to (g)",
+  "methodologyRuleMaida": "Maida (refined flour)",
+  "methodologyRuleMale": "Male",
+  "methodologyRuleMax": "Maximum",
+  "methodologyRuleMaxAge": "Under age",
+  "methodologyRuleMaxPoints": "Maximum points",
+  "methodologyRuleMin": "Minimum",
+  "methodologyRuleMinors": "Under 18",
+  "methodologyRuleModerate": "Moderate activity",
+  "methodologyRuleMsg": "MSG",
+  "methodologyRuleNearPct": "Near the limit, %",
+  "methodologyRuleOtherProteinTerms": "Other protein names",
+  "methodologyRulePalmOil": "Palm oil",
+  "methodologyRulePossible": "May contain",
+  "methodologyRuleProtein": "Protein",
+  "methodologyRuleProteinAmountShortfallPct": "Protein claim shortfall allowed (%)",
+  "methodologyRuleProteinMinAge": "Protein guide from age",
+  "methodologyRuleRefinedSugarTerms": "Refined sugar names",
+  "methodologyRuleRounding": "Rounding",
+  "methodologyRuleSaltG": "Salt (g)",
+  "methodologyRuleSatFatG": "Saturated fat (g)",
+  "methodologyRuleSedentary": "Mostly sitting",
+  "methodologyRuleSourceOfProteinMinEnergyPct": "Source of protein, at least % of energy",
+  "methodologyRuleSugarFreeMaxG": "Sugar free, up to (g)",
+  "methodologyRuleSugarG": "Sugar (g)",
+  "methodologyRuleSugarsG": "Sugars (g)",
+  "methodologyRuleSuspectMinProteinG": "Protein per 100 g that suggests a supplement",
+  "methodologyRuleSuspectProteinWords": "Protein words",
+  "methodologyRuleSuspectTerms": "Supplement words",
+  "methodologyRuleSuspectWholeFoodCategories": "Whole-food categories",
+  "methodologyRuleSuspectWholeFoodTerms": "Whole-food words",
+  "methodologyRuleTerms": "Ingredient names",
+  "methodologyRuleUnrefinedSugarExcludes": "Not counted as refined sugar",
+  "methodologyRuleVery": "Very active",
+  "methodologyRuleWeeks": "Weeks",
+  "methodologyRuleWheyTerms": "Whey names",
   "methodologySectionAllergensDescription": "We look for each allergen's ingredient names and for the pack's allergen statements. If the ingredients can't be read, we say the label is unclear, never OK.",
   "methodologySectionAllergensTitle": "Allergens",
   "methodologySectionBloodSugarDescription": "For members managing blood sugar (diabetes, prediabetes or PCOS), we flag products with a lot of sugar, or a lot of carbohydrate per serving, and high salt or saturated fat.",
@@ -1036,6 +1367,7 @@
   "navProtein": "Protein",
   "navScan": "Scan",
   "navSearch": "Search",
+  "navYouAndMore": "You & more",
   "notfoundGoToLabel": "We don't know this product yet — photograph its label",
   "nutrientCarbsG": "carbohydrate",
   "nutrientEnergyKcal": "energy (calories)",
@@ -1074,6 +1406,16 @@
   "profileComingSoonBody": "Language, privacy and account settings will appear here.",
   "profileComingSoonTitle": "Settings are coming soon",
   "profileGiveConsent": "Agree",
+  "profileGroupAccount": "Account",
+  "profileGroupDanger": "Danger zone",
+  "profileGroupPreferences": "Preferences",
+  "profileGroupPrivacy": "Privacy",
+  "profileHubConsents": "Consents",
+  "profileHubConsentsBody": "What you agreed to, and changing it",
+  "profileHubFeatures": "All features",
+  "profileHubPrivacyTerms": "Privacy and terms",
+  "profileHubQuickAdd": "Quick add",
+  "profileHubSettings": "Settings",
   "profilePrivacyTitle": "Privacy and consent",
   "profileTitle": "Profile",
   "proteinComparePriceScoop": "Price per scoop",
@@ -1144,6 +1486,7 @@
   },
   "proteinSortHigher": "Higher protein",
   "proteinSwapsEmpty": "We did not find a higher-protein option of this kind.",
+  "proteinSwapsNoneLogged": "Log something today and we will suggest higher-protein options for it.",
   "proteinSwapsTitle": "Higher-protein options",
   "proteinTitle": "Protein",
   "reasonAddedSugars": "Contains added sugars: {ingredients}.",
@@ -1157,6 +1500,14 @@
   "reasonAgeUnknown": "Add this member's birth year: this food may not suit young children or babies.",
   "reasonAllergenContains": "Contains {allergen}, which is on your avoid list.",
   "@reasonAllergenContains": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonAllergenIngredientsUnverified": "These ingredients come from a public database and were not checked against the pack. Check the label for {allergen}.",
+  "@reasonAllergenIngredientsUnverified": {
     "placeholders": {
       "allergen": {
         "type": "String"
@@ -1266,6 +1617,14 @@
   "@reasonCustomAlertUnknown": {
     "placeholders": {
       "alerts": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonDietIngredientsUnverified": "These ingredients come from a public database and were not checked against the pack. Check the label to see if it fits the {diet} diet.",
+  "@reasonDietIngredientsUnverified": {
+    "placeholders": {
+      "diet": {
         "type": "String"
       }
     }
@@ -1440,6 +1799,7 @@
   "reportSweeteners": "Contains sweeteners",
   "reportThanks": "Thanks. We'll review this product's data.",
   "reportTitle": "What's wrong with this product's data?",
+  "resultFactsLabel": "Product facts",
   "resultFamilyTitle": "For your family",
   "resultForMember": "For {name}",
   "@resultForMember": {
@@ -1459,15 +1819,38 @@
   },
   "resultHighInTitle": "High in",
   "resultIngredients": "Ingredients",
+  "resultLoadingTitle": "Checking it for your family…",
   "resultMembersTitle": "For your family",
+  "resultMoreActions": "More options",
   "resultNoIngredients": "Ingredients not available",
   "resultNotOnLabel": "Not on the label",
   "resultNutritionTitle": "Nutrition per 100 g/ml",
+  "resultProductPhoto": "Photo of {name}",
+  "@resultProductPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "resultScanAnother": "Scan another product",
+  "resultSuitsJump": "{name}: {status}. Go to the result",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "Result",
+  "resultWhoItSuits": "For each person",
   "resultYou": "You",
   "scanCameraDenied": "Camera access is off. You can type the barcode instead.",
   "scanCameraUnavailable": "No camera found. You can type the barcode instead.",
+  "scanHoldSteady": "Hold steady",
   "scanInvalid": "Enter the 8, 12, 13 or 14 digits under the barcode.",
   "scanLabelHint": "No barcode? Photograph the label instead.",
   "scanManualEntry": "Or type the barcode",
@@ -1479,6 +1862,8 @@
   "scanSubmit": "Check this product",
   "scanSubtitle": "Point your camera at the barcode, or type the number below.",
   "scanTitle": "Scan a barcode",
+  "scanTorchOff": "Turn the torch off",
+  "scanTorchOn": "Turn the torch on",
   "searchHint": "Find a product by name or brand, then open it or compare it.",
   "searchNoResults": "No products found.",
   "searchOffDegraded": "More results will be added later.",
@@ -2215,6 +2600,8 @@
       }
     }
   },
+  "voiceButtonTapStart": "Tap to start asking",
+  "voiceButtonTapStop": "Tap to stop and send",
   "voiceElapsed": "{seconds} s of 30 s",
   "@voiceElapsed": {
     "placeholders": {

@@ -45,8 +45,11 @@ const toggle = <T,>(list: readonly T[], item: T): T[] =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
 const chipButton =
-  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
-const chipOn = "border-brand-primary bg-brand-soft text-brand-primary";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary";
+// Selected allergens are neutral ink, never the green brand: a green chip on
+// an allergy could read as "safe".
+const chipOn =
+  "border-text-primary bg-surface-muted font-semibold text-text-primary";
 const chipOff =
   "border-border-default bg-surface-default text-text-primary hover:bg-surface-muted";
 
@@ -216,7 +219,17 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </p>
       ) : null}
 
-      <Card as="section" className="space-y-4">
+      <Card
+        as="section"
+        className="space-y-4"
+        aria-labelledby={id("section-about")}
+      >
+        <h2
+          id={id("section-about")}
+          className="text-title font-semibold text-text-primary"
+        >
+          {t("members.form.section_about")}
+        </h2>
         <Field
           id={id("name")}
           label={t("members.form.name")}
@@ -315,11 +328,22 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </Field>
       </Card>
 
-      <Card as="section" className="space-y-5">
-        <p className="flex gap-2 text-sm text-text-secondary">
-          <InfoIcon className="mt-0.5 size-4 shrink-0" />
-          {t("members.form.health_fields_note")}
-        </p>
+      <Card
+        as="section"
+        className="space-y-5"
+        aria-labelledby={id("section-health")}
+      >
+        <div className="space-y-1">
+          <h2
+            id={id("section-health")}
+            className="text-title font-semibold text-text-primary"
+          >
+            {t("members.form.section_health")}
+          </h2>
+          <p className="text-sm text-text-secondary">
+            {t("members.form.health_fields_note")}
+          </p>
+        </div>
 
         <fieldset
           className="space-y-3"
@@ -406,7 +430,7 @@ export function MemberForm({ member }: { member?: MemberOut }) {
             <label key={c} className="flex min-h-11 items-center gap-3 text-md">
               <input
                 type="checkbox"
-                className="size-5"
+                className="size-5 accent-text-primary"
                 checked={values.conditions.includes(c)}
                 onChange={() => set("conditions", toggle(values.conditions, c))}
               />
@@ -478,7 +502,7 @@ export function MemberForm({ member }: { member?: MemberOut }) {
 
       <Card as="section" className="space-y-3">
         <fieldset className="space-y-2">
-          <legend className={labelClass}>
+          <legend className="text-title font-semibold text-text-primary">
             {t("members.form.custom_alerts")}
           </legend>
           <p className={hintClass}>{t("members.form.custom_alerts_help")}</p>
@@ -517,8 +541,18 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="lg" disabled={save.isPending}>
+      {/* Save stays in reach on small screens: a bar pinned just above the
+          tab bar while the long form scrolls. */}
+      <div
+        data-testid="member-save-bar"
+        className="z-20 flex flex-wrap gap-2 max-md:sticky max-md:bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] max-md:-mx-4 max-md:border-t max-md:border-border-default max-md:bg-surface-canvas max-md:px-4 max-md:py-3"
+      >
+        <Button
+          type="submit"
+          size="lg"
+          disabled={save.isPending}
+          className="max-md:flex-1"
+        >
           {t("members.form.save")}
         </Button>
         <Button
@@ -528,17 +562,16 @@ export function MemberForm({ member }: { member?: MemberOut }) {
         >
           {t("members.form.cancel")}
         </Button>
-        {member && !isPrimary ? (
-          <Button
-            variant="ghost"
-            size="lg"
-            className="ms-auto"
-            onClick={() => setConfirmRemoveMember(true)}
-          >
-            {t("members.remove")}
-          </Button>
-        ) : null}
       </div>
+      {member && !isPrimary ? (
+        <Button
+          variant="ghost"
+          size="lg"
+          onClick={() => setConfirmRemoveMember(true)}
+        >
+          {t("members.remove")}
+        </Button>
+      ) : null}
 
       {confirmAllergen !== null ? (
         <ConfirmDialog

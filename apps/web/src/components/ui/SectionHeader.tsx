@@ -19,9 +19,9 @@ export function SectionHeader({
 }) {
   const size =
     Heading === "h1"
-      ? "text-xl sm:text-2xl font-bold"
+      ? "text-2xl leading-tight font-bold"
       : Heading === "h2"
-        ? "text-lg font-semibold"
+        ? "text-title font-semibold"
         : "text-md font-semibold";
   return (
     <div

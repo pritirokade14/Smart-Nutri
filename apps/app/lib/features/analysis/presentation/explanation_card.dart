@@ -69,7 +69,7 @@ class ExplanationCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.auto_awesome_rounded, color: c.brand),
+                Icon(Icons.auto_awesome_rounded, color: c.textSecondary),
                 const SizedBox(width: SnTokens.space2),
                 Expanded(
                   child: Semantics(

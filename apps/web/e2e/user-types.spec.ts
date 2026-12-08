@@ -101,15 +101,21 @@ test("first sign-in: terms, then the picker, follow-ups and a confirmed pre-fill
     "Protein",
     "Profile",
   ]);
-  // Nothing is lost: the rest is under More.
+  // Nothing is lost: the rest is under More. Wide screens list it in the
+  // side rail (no More pill); small screens open it as a sheet from Home.
+  const more = ["Family", "Compare", "Search", "How we score"];
+  await expect(page.getByRole("button", { name: "More" })).toBeHidden();
+  await expect(
+    nav.getByRole("list", { name: "More" }).getByRole("link"),
+  ).toHaveText(more);
+  const wide = page.viewportSize();
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "More" }).click();
-  await expect(page.getByTestId("more-dialog").getByRole("link")).toHaveText([
-    "Family",
-    "Compare",
-    "Search",
-    "How we score",
-  ]);
+  await expect(page.getByTestId("more-dialog").getByRole("link")).toHaveText(
+    more,
+  );
   await page.keyboard.press("Escape");
+  if (wide) await page.setViewportSize(wide);
   await nav.getByRole("link", { name: "Protein" }).click();
   await expect(page).toHaveURL(/\/en\/protein$/);
   await expect(

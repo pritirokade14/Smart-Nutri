@@ -35,6 +35,7 @@ class MemberFormScreen extends ConsumerWidget {
   static const saveKey = Key('member-form-save');
   static const goalErrorKey = Key('member-form-goal-error');
   static const removeKey = Key('member-form-remove');
+  static Key sectionKey(String id) => Key('member-form-section-$id');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -122,6 +123,10 @@ class _MemberFormState extends ConsumerState<_MemberForm> {
   late final List<String> _conditions = [..._initial.conditions];
   late final List<String> _alerts = [..._initial.customAlerts];
 
+  /// Sections the user collapsed (all start open). A failed save opens them
+  /// all so no error stays hidden.
+  final Set<String> _collapsed = {};
+
   bool _submitted = false;
   bool _busy = false;
   String? _error;
@@ -178,7 +183,10 @@ class _MemberFormState extends ConsumerState<_MemberForm> {
       _goalRejected = false;
     });
     final valid = _formKey.currentState?.validate() ?? false;
-    if (!valid || _relation == null) return;
+    if (!valid || _relation == null) {
+      setState(_collapsed.clear);
+      return;
+    }
     final draft = _draft();
     final consents = ref.read(consentStateProvider).value;
     // Ask first when we know consent is missing; if the states are not
@@ -388,285 +396,365 @@ class _MemberFormState extends ConsumerState<_MemberForm> {
       ],
     );
 
+    Widget collapsible(String id, String title, List<Widget> children) {
+      final open = !_collapsed.contains(id);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: open,
+            label: title,
+            excludeSemantics: true,
+            child: InkWell(
+              key: MemberFormScreen.sectionKey(id),
+              borderRadius: BorderRadius.circular(SnTokens.radiusMd),
+              onTap: () => setState(
+                () => open ? _collapsed.add(id) : _collapsed.remove(id),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(title, style: theme.textTheme.titleLarge),
+                    ),
+                    Icon(
+                      open
+                          ? Icons.expand_less_rounded
+                          : Icons.expand_more_rounded,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // Kept in the tree while closed so its fields still validate.
+          Visibility(
+            visible: open,
+            maintainState: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+          const Divider(height: SnTokens.space4),
+        ],
+      );
+    }
+
+    final listChildren = <Widget>[
+      collapsible('about', l10n.membersFormSectionAbout, [
+        TextFormField(
+          key: MemberFormScreen.nameKey,
+          controller: _name,
+          enabled: !_busy,
+          maxLength: 40,
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(labelText: l10n.membersFormName),
+          validator: (v) => (v == null || v.trim().isEmpty)
+              ? l10n.membersFormNameRequired
+              : null,
+        ),
+        section(l10n.membersFormRelation),
+        if (_isPrimary)
+          Text(l10n.membersRelationSelf, style: theme.textTheme.bodyLarge)
+        else ...[
+          choices(
+            newRelationKeys,
+            _relation,
+            (k) => relationLabel(l10n, k),
+            (v) => _relation = v,
+          ),
+          if (_submitted && _relation == null)
+            Padding(
+              padding: const EdgeInsets.only(top: SnTokens.space1),
+              child: Text(
+                l10n.confirmChooseRequired,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+              ),
+            ),
+        ],
+        const SizedBox(height: SnTokens.space4),
+        TextFormField(
+          key: MemberFormScreen.birthYearKey,
+          controller: _birthYear,
+          enabled: !_busy,
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(4),
+          ],
+          decoration: InputDecoration(
+            labelText: l10n.membersFormBirthYear,
+            helperText: l10n.membersFormBirthYearHelp,
+            helperMaxLines: 2,
+          ),
+          // The goals offered depend on the age (build muscle: adults).
+          onChanged: (_) => setState(() {}),
+          validator: (v) {
+            final year = int.tryParse(v?.trim() ?? '');
+            return year == null || year < birthYearMin || year > thisYear
+                ? l10n.membersFormBirthYearInvalid('$thisYear')
+                : null;
+          },
+        ),
+        section(l10n.membersFormSex),
+        choices(
+          sexKeys,
+          _sex,
+          (k) => sexLabel(l10n, k),
+          (v) => _sex = v,
+          optional: true,
+        ),
+        section(l10n.membersFormDiet),
+        choices(
+          dietKeys,
+          _diet,
+          (k) => dietLabel(l10n, k),
+          (v) => _diet = v ?? _diet,
+        ),
+      ]),
+      collapsible('health', l10n.membersFormSectionHealth, [
+        Padding(
+          padding: const EdgeInsets.only(top: SnTokens.space5),
+          child: Container(
+            padding: const EdgeInsets.all(SnTokens.space3),
+            decoration: BoxDecoration(
+              color: c.brandSoft,
+              borderRadius: BorderRadius.circular(SnTokens.radiusMd),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.shield_outlined, color: c.brandStrong),
+                const SizedBox(width: SnTokens.space2),
+                Expanded(
+                  child: Text(
+                    l10n.membersFormHealthFieldsNote,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: c.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        section(l10n.membersFormAllergens, help: l10n.membersFormAllergensHelp),
+        Wrap(
+          spacing: SnTokens.space2,
+          runSpacing: SnTokens.space2,
+          children: [
+            for (final k in canonicalAllergens)
+              FilterChip(
+                label: Text(allergenLabel(l10n, k)),
+                selected: _allergens.contains(k),
+                onSelected: _busy
+                    ? null
+                    : (on) => on ? _addAllergen(k) : _removeAllergen(k),
+              ),
+            for (final a in custom)
+              InputChip(
+                label: Text(a),
+                selected: true,
+                onPressed: null,
+                onDeleted: _busy ? null : () => _removeAllergen(a),
+              ),
+          ],
+        ),
+        const SizedBox(height: SnTokens.space3),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextField(
+                key: MemberFormScreen.otherAllergenKey,
+                controller: _other,
+                enabled: !_busy,
+                maxLength: allergenMaxLength,
+                decoration: InputDecoration(
+                  labelText: l10n.membersFormAllergenOther,
+                  errorText: _otherError,
+                  counterText: '',
+                ),
+                onSubmitted: (_) => _addOther(),
+              ),
+            ),
+            const SizedBox(width: SnTokens.space2),
+            Padding(
+              padding: const EdgeInsets.only(top: SnTokens.space2),
+              child: OutlinedButton(
+                key: MemberFormScreen.addAllergenKey,
+                onPressed: _busy ? null : _addOther,
+                child: Text(l10n.membersFormAllergenAdd),
+              ),
+            ),
+          ],
+        ),
+        section(l10n.membersFormConditions),
+        for (final k in conditionKeys)
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(conditionLabel(l10n, k)),
+            value: _conditions.contains(k),
+            onChanged: _busy
+                ? null
+                : (on) => setState(
+                    () =>
+                        on == true ? _conditions.add(k) : _conditions.remove(k),
+                  ),
+          ),
+      ]),
+      collapsible('goal', l10n.membersFormSectionGoalBody, [
+        section(l10n.membersFormGoal),
+        choices(
+          [
+            ...goalKeys,
+            // Adults only (the API refuses it for a minor); kept visible
+            // when already chosen so it can be cleared.
+            if (_isAdult(thisYear) || _goal == buildMuscleGoal) buildMuscleGoal,
+          ],
+          _goal,
+          (k) => goalLabel(l10n, k),
+          (v) {
+            _goal = v;
+            _goalRejected = false;
+          },
+          optional: true,
+        ),
+        if (_goalRejected)
+          Padding(
+            key: MemberFormScreen.goalErrorKey,
+            padding: const EdgeInsets.only(top: SnTokens.space2),
+            child: Text(
+              l10n.membersGoalBuildMuscleAdultsOnly,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.error,
+              ),
+            ),
+          ),
+        const SizedBox(height: SnTokens.space4),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextFormField(
+                key: MemberFormScreen.heightKey,
+                controller: _height,
+                enabled: !_busy,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: l10n.membersFormHeightCm,
+                  errorMaxLines: 2,
+                ),
+                validator: (v) => _numberError(v ?? '', heightRange),
+              ),
+            ),
+            const SizedBox(width: SnTokens.space3),
+            Expanded(
+              child: TextFormField(
+                key: MemberFormScreen.weightKey,
+                controller: _weight,
+                enabled: !_busy,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: l10n.membersFormWeightKg,
+                  errorMaxLines: 2,
+                ),
+                validator: (v) => _numberError(v ?? '', weightRange),
+              ),
+            ),
+          ],
+        ),
+      ]),
+      collapsible('alerts', l10n.membersFormCustomAlerts, [
+        Padding(
+          padding: const EdgeInsets.only(bottom: SnTokens.space2),
+          child: Text(
+            l10n.membersFormCustomAlertsHelp,
+            style: theme.textTheme.bodySmall?.copyWith(color: c.textSecondary),
+          ),
+        ),
+        for (final k in customAlertKeys)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(alertLabel(l10n, k)),
+            value: _alerts.contains(k),
+            onChanged: _busy
+                ? null
+                : (on) =>
+                      setState(() => on ? _alerts.add(k) : _alerts.remove(k)),
+          ),
+      ]),
+    ];
     return Form(
       key: _formKey,
       autovalidateMode: _submitted
           ? AutovalidateMode.onUserInteraction
           : AutovalidateMode.disabled,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          SnTokens.space4,
-          SnTokens.space3,
-          SnTokens.space4,
-          SnTokens.space6,
-        ),
+      child: Column(
         children: [
-          TextFormField(
-            key: MemberFormScreen.nameKey,
-            controller: _name,
-            enabled: !_busy,
-            maxLength: 40,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(labelText: l10n.membersFormName),
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? l10n.membersFormNameRequired
-                : null,
-          ),
-          section(l10n.membersFormRelation),
-          if (_isPrimary)
-            Text(l10n.membersRelationSelf, style: theme.textTheme.bodyLarge)
-          else ...[
-            choices(
-              newRelationKeys,
-              _relation,
-              (k) => relationLabel(l10n, k),
-              (v) => _relation = v,
-            ),
-            if (_submitted && _relation == null)
-              Padding(
-                padding: const EdgeInsets.only(top: SnTokens.space1),
-                child: Text(
-                  l10n.confirmChooseRequired,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.error,
-                  ),
-                ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                SnTokens.space4,
+                SnTokens.space3,
+                SnTokens.space4,
+                SnTokens.space4,
               ),
-          ],
-          const SizedBox(height: SnTokens.space4),
-          TextFormField(
-            key: MemberFormScreen.birthYearKey,
-            controller: _birthYear,
-            enabled: !_busy,
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(4),
-            ],
-            decoration: InputDecoration(
-              labelText: l10n.membersFormBirthYear,
-              helperText: l10n.membersFormBirthYearHelp,
-              helperMaxLines: 2,
-            ),
-            // The goals offered depend on the age (build muscle: adults).
-            onChanged: (_) => setState(() {}),
-            validator: (v) {
-              final year = int.tryParse(v?.trim() ?? '');
-              return year == null || year < birthYearMin || year > thisYear
-                  ? l10n.membersFormBirthYearInvalid('$thisYear')
-                  : null;
-            },
-          ),
-          section(l10n.membersFormSex),
-          choices(
-            sexKeys,
-            _sex,
-            (k) => sexLabel(l10n, k),
-            (v) => _sex = v,
-            optional: true,
-          ),
-          section(l10n.membersFormDiet),
-          choices(
-            dietKeys,
-            _diet,
-            (k) => dietLabel(l10n, k),
-            (v) => _diet = v ?? _diet,
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: SnTokens.space5),
-            child: Container(
-              padding: const EdgeInsets.all(SnTokens.space3),
-              decoration: BoxDecoration(
-                color: c.brandSoft,
-                borderRadius: BorderRadius.circular(SnTokens.radiusMd),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.shield_outlined, color: c.brandStrong),
-                  const SizedBox(width: SnTokens.space2),
-                  Expanded(
-                    child: Text(
-                      l10n.membersFormHealthFieldsNote,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: c.textPrimary,
-                      ),
+              children: [
+                ...listChildren,
+                if (widget.member != null && !_isPrimary) ...[
+                  const SizedBox(height: SnTokens.space2),
+                  TextButton.icon(
+                    key: MemberFormScreen.removeKey,
+                    style: TextButton.styleFrom(
+                      foregroundColor: c.verdictAvoid,
                     ),
+                    onPressed: _busy ? null : _remove,
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    label: Text(l10n.membersRemove),
                   ),
                 ],
-              ),
+              ],
             ),
           ),
-          section(
-            l10n.membersFormAllergens,
-            help: l10n.membersFormAllergensHelp,
-          ),
-          Wrap(
-            spacing: SnTokens.space2,
-            runSpacing: SnTokens.space2,
-            children: [
-              for (final k in canonicalAllergens)
-                FilterChip(
-                  label: Text(allergenLabel(l10n, k)),
-                  selected: _allergens.contains(k),
-                  onSelected: _busy
-                      ? null
-                      : (on) => on ? _addAllergen(k) : _removeAllergen(k),
-                ),
-              for (final a in custom)
-                InputChip(
-                  label: Text(a),
-                  selected: true,
-                  onPressed: null,
-                  onDeleted: _busy ? null : () => _removeAllergen(a),
-                ),
-            ],
-          ),
-          const SizedBox(height: SnTokens.space3),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: TextField(
-                  key: MemberFormScreen.otherAllergenKey,
-                  controller: _other,
-                  enabled: !_busy,
-                  maxLength: allergenMaxLength,
-                  decoration: InputDecoration(
-                    labelText: l10n.membersFormAllergenOther,
-                    errorText: _otherError,
-                    counterText: '',
-                  ),
-                  onSubmitted: (_) => _addOther(),
-                ),
-              ),
-              const SizedBox(width: SnTokens.space2),
-              Padding(
-                padding: const EdgeInsets.only(top: SnTokens.space2),
-                child: OutlinedButton(
-                  key: MemberFormScreen.addAllergenKey,
-                  onPressed: _busy ? null : _addOther,
-                  child: Text(l10n.membersFormAllergenAdd),
-                ),
-              ),
-            ],
-          ),
-          section(l10n.membersFormConditions),
-          for (final k in conditionKeys)
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              title: Text(conditionLabel(l10n, k)),
-              value: _conditions.contains(k),
-              onChanged: _busy
-                  ? null
-                  : (on) => setState(
-                      () => on == true
-                          ? _conditions.add(k)
-                          : _conditions.remove(k),
+          // The Save button (and a save error) stay visible while scrolling.
+          Material(
+            elevation: 8,
+            color: theme.colorScheme.surface,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(SnTokens.space3),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_error case final message?) ...[
+                      InlineErrorBanner(message: message),
+                      const SizedBox(height: SnTokens.space2),
+                    ],
+                    PrimaryButton(
+                      buttonKey: MemberFormScreen.saveKey,
+                      label: l10n.membersFormSave,
+                      icon: Icons.check_rounded,
+                      busy: _busy,
+                      onPressed: _save,
                     ),
-            ),
-          section(l10n.membersFormGoal),
-          choices(
-            [
-              ...goalKeys,
-              // Adults only (the API refuses it for a minor); kept visible
-              // when already chosen so it can be cleared.
-              if (_isAdult(thisYear) || _goal == buildMuscleGoal)
-                buildMuscleGoal,
-            ],
-            _goal,
-            (k) => goalLabel(l10n, k),
-            (v) {
-              _goal = v;
-              _goalRejected = false;
-            },
-            optional: true,
-          ),
-          if (_goalRejected)
-            Padding(
-              key: MemberFormScreen.goalErrorKey,
-              padding: const EdgeInsets.only(top: SnTokens.space2),
-              child: Text(
-                l10n.membersGoalBuildMuscleAdultsOnly,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
+                  ],
                 ),
               ),
             ),
-          const SizedBox(height: SnTokens.space4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: TextFormField(
-                  key: MemberFormScreen.heightKey,
-                  controller: _height,
-                  enabled: !_busy,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.membersFormHeightCm,
-                    errorMaxLines: 2,
-                  ),
-                  validator: (v) => _numberError(v ?? '', heightRange),
-                ),
-              ),
-              const SizedBox(width: SnTokens.space3),
-              Expanded(
-                child: TextFormField(
-                  key: MemberFormScreen.weightKey,
-                  controller: _weight,
-                  enabled: !_busy,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.membersFormWeightKg,
-                    errorMaxLines: 2,
-                  ),
-                  validator: (v) => _numberError(v ?? '', weightRange),
-                ),
-              ),
-            ],
           ),
-          section(
-            l10n.membersFormCustomAlerts,
-            help: l10n.membersFormCustomAlertsHelp,
-          ),
-          for (final k in customAlertKeys)
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(alertLabel(l10n, k)),
-              value: _alerts.contains(k),
-              onChanged: _busy
-                  ? null
-                  : (on) =>
-                        setState(() => on ? _alerts.add(k) : _alerts.remove(k)),
-            ),
-          if (_error case final message?) ...[
-            const SizedBox(height: SnTokens.space3),
-            InlineErrorBanner(message: message),
-          ],
-          const SizedBox(height: SnTokens.space5),
-          PrimaryButton(
-            buttonKey: MemberFormScreen.saveKey,
-            label: l10n.membersFormSave,
-            icon: Icons.check_rounded,
-            busy: _busy,
-            onPressed: _save,
-          ),
-          if (widget.member != null && !_isPrimary) ...[
-            const SizedBox(height: SnTokens.space2),
-            TextButton.icon(
-              key: MemberFormScreen.removeKey,
-              style: TextButton.styleFrom(foregroundColor: c.verdictAvoid),
-              onPressed: _busy ? null : _remove,
-              icon: const Icon(Icons.delete_outline_rounded),
-              label: Text(l10n.membersRemove),
-            ),
-          ],
         ],
       ),
     );

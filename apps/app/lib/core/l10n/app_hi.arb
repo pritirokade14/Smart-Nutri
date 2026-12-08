@@ -148,12 +148,15 @@
   "claimVerdictUnverifiable": "लेबल से इसकी जाँच नहीं हो सकती",
   "claimWheyOnly": "100% व्हे",
   "claimWheyProtein": "व्हे प्रोटीन",
+  "commonBack": "वापस",
   "commonCancel": "रद्द करें",
   "commonClose": "बंद करें",
   "commonComingSoon": "जल्द आ रहा है",
+  "commonDecreaseAmount": "मात्रा घटाएँ",
   "commonDisclaimer": "यह जानकारी है, चिकित्सकीय सलाह नहीं।",
   "commonErrorTitle": "कुछ गड़बड़ हो गई",
   "commonGoHome": "होम पेज पर जाएँ",
+  "commonIncreaseAmount": "मात्रा बढ़ाएँ",
   "commonLoading": "लोड हो रहा है…",
   "commonNotFoundBody": "आप जो पेज ढूँढ रहे हैं, वह मौजूद नहीं है या कहीं और चला गया है।",
   "commonOpenSettings": "सेटिंग्स खोलें",
@@ -164,6 +167,7 @@
   "compareBetterChip": "बेहतर",
   "compareBetterSame": "लगभग बराबर",
   "compareBetterUnknown": "तुलना नहीं हो सकती: किसी लेबल पर यह मान नहीं है",
+  "comparePickBoth": "दोनों उत्पाद साथ-साथ देखने के लिए दो उत्पाद चुनें।",
   "comparePickSecond": "तुलना के लिए एक उत्पाद चुनें",
   "compareRowEnergyKcal": "कैलोरी (प्रति 100 ग्राम/मि.ली.)",
   "compareRowFiberG": "फ़ाइबर (प्रति 100 ग्राम/मि.ली.)",
@@ -172,6 +176,10 @@
   "compareRowSaltG": "नमक (प्रति 100 ग्राम/मि.ली.)",
   "compareRowSatFatG": "संतृप्त वसा (प्रति 100 ग्राम/मि.ली.)",
   "compareRowSugarsG": "शर्करा (प्रति 100 ग्राम/मि.ली.)",
+  "compareSlotA": "उत्पाद A",
+  "compareSlotB": "उत्पाद B",
+  "compareSlotChange": "बदलें",
+  "compareSlotChoose": "उत्पाद चुनें",
   "compareTitle": "तुलना करें",
   "conditionBuildMuscle": "मांसपेशियाँ बनाना",
   "conditionDiabetes": "मधुमेह (डायबिटीज़)",
@@ -217,6 +225,7 @@
   "confirmFieldSugarsG": "कुल शर्करा (g)",
   "confirmFieldTransFatG": "ट्रांस वसा (g)",
   "confirmIngredients": "सामग्री",
+  "confirmLabelPhoto": "आपके लेबल की फ़ोटो। बड़ा करने के लिए छुएँ और मानों को उससे मिलाएँ।",
   "confirmLeaveBlankHint": "अगर छपा न हो तो खाली छोड़ें",
   "confirmMayContainStatement": "\"हो सकता है\" वाला कथन",
   "confirmName": "उत्पाद का नाम",
@@ -288,6 +297,8 @@
   "customFoodServingSize": "सर्विंग का आकार",
   "customFoodTitle": "मेरा खाना",
   "diaryAdd": "खाना जोड़ें",
+  "diaryAddRecentFavourites": "हाल के और पसंदीदा",
+  "diaryAddShort": "+ जोड़ें",
   "diaryAddToSlot": "{slot} में जोड़ें",
   "@diaryAddToSlot": {
     "placeholders": {
@@ -337,6 +348,7 @@
     }
   },
   "diaryMarkPartial": "आंशिक रूप से दर्ज किया हुआ चिह्नित करें",
+  "diaryMealMenu": "भोजन के विकल्प",
   "diaryMove": "दूसरे भोजन में ले जाएँ",
   "diaryNextDay": "अगला दिन",
   "diaryNoGuide": "अपनी दैनिक गाइड सेट करें, या बस खाना दर्ज करें।",
@@ -505,6 +517,7 @@
   "errorAuthInvalid": "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।",
   "errorAuthRequired": "कृपया साइन इन करें।",
   "errorBarcodeAlreadyUsed": "इस बारकोड वाला खाना आपके पास पहले से है।",
+  "errorBetaFull": "SmartNutri का मुफ़्त बीटा अभी पूरा भर चुका है। आपकी रुचि के लिए धन्यवाद — कृपया कुछ समय बाद फिर देखें।",
   "errorBodyFatOutOfRange": "कृपया 3 से 70 के बीच शरीर में वसा प्रतिशत दर्ज करें।",
   "errorConsentRequired": "एलर्जी, स्वास्थ्य स्थितियाँ, लक्ष्य, ऊँचाई या वज़न सहेजने के लिए, कृपया पहले स्वास्थ्य डेटा के उपयोग के लिए सहमति दें।",
   "errorConsentVersionMismatch": "सहमति का पाठ अपडेट हो गया है। कृपया पेज फिर से लोड करके उसे दोबारा देखें।",
@@ -682,6 +695,7 @@
   "historyThisWeek": "इस हफ़्ते",
   "historyTitle": "इतिहास",
   "historyToday": "आज",
+  "homeAddMemberShort": "जोड़ें",
   "homeCardsAllergyCheckAddCta": "एलर्जी जोड़ें",
   "homeCardsAllergyCheckMemberLine": "{name}: {allergens}",
   "@homeCardsAllergyCheckMemberLine": {
@@ -725,15 +739,36 @@
     }
   },
   "homeCardsWeeklyFamilyTitle": "इस सप्ताह",
+  "homeCheckingFor": "किसके लिए जाँच",
+  "homeFocus": "फ़ोकस: {mode}",
+  "@homeFocus": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFocusChange": "बदलें",
+  "homeFocusChangeLabel": "अपना फ़ोकस बदलें",
+  "homeHeroBody": "एक ही बार में पूरे परिवार के लिए पैक जाँचें।",
+  "homeHeroTitle": "क्या यह खाना हमारे लिए सही है?",
   "homeLabelBody": "बारकोड नहीं है, या उत्पाद हमें अभी पता नहीं? लेबल की फ़ोटो लें।",
+  "homeLabelPhoto": "लेबल की फ़ोटो",
   "homeLabelTitle": "लेबल की फ़ोटो लें",
   "homeManualBody": "पैक पर लिखी पोषण जानकारी खुद टाइप करें।",
+  "homeQuickAddMember": "परिवार का सदस्य जोड़ें",
+  "homeQuickCompare": "तुलना करें",
+  "homeQuickLogFood": "खाना दर्ज करें",
+  "homeQuickLogWeight": "वज़न दर्ज करें",
+  "homeQuickTitle": "झटपट काम",
   "homeRecentEmptyBody": "आप जो उत्पाद जाँचेंगे, वे यहाँ दिखेंगे।",
   "homeRecentEmptyTitle": "अभी कोई स्कैन नहीं",
   "homeRecentTitle": "हाल के स्कैन",
+  "homeScanBarcode": "बारकोड स्कैन करें",
   "homeScanBody": "कैमरे का इस्तेमाल करें, या बारकोड के नीचे लिखा नंबर टाइप करें।",
   "homeScanCta": "उत्पाद स्कैन करें",
   "homeSubtitle": "आज आप क्या जाँचना चाहेंगे?",
+  "homeTipsTitle": "जानने लायक बातें",
   "homeWelcome": "नमस्ते, {name}",
   "@homeWelcome": {
     "placeholders": {
@@ -757,19 +792,216 @@
   "labelTakePhoto": "फ़ोटो लें",
   "labelTitle": "लेबल की फ़ोटो लें",
   "labelUploading": "फ़ोटो अपलोड हो रही है…",
-  "landingCtaStart": "शुरू करें",
-  "landingEyebrow": "भारतीय परिवारों के लिए",
-  "landingHeroBody": "बारकोड स्कैन करें या लेबल की फ़ोटो लें। SmartNutri उसे पढ़कर हर व्यक्ति की उम्र, एलर्जी और खान-पान के हिसाब से जाँचता है, और कारण भी बताता है।",
-  "landingHeroTitle": "जानिए कि कोई पैकेटबंद खाना आपके परिवार के हर सदस्य के लिए सही है या नहीं",
+  "landingClaimsAltOats": "सादे सीरियल पैकेट के पास ओट्स और बादाम का कटोरा",
+  "landingClaimsAltSfBiscuit": "सादे कागज़ के पैकेट के पास गोल बिस्किट का ढेर",
+  "landingClaimsAltWheyPowder": "स्पोर्ट्स कपड़ों में एक महिला अपनी रसोई में सादा पाउच पकड़े हुए",
+  "landingClaimsBody": "हम पैकेट के सामने लिखे दावों को पोषण तालिका और FSSAI की सीमाओं से जाँचते हैं। हमारे तीन उदाहरण उत्पाद:",
+  "landingClaimsOnFront": "सामने लिखा है",
+  "landingClaimsTitle": "सामने लिखा है “{claim}”। लेबल पर प्रति 100 ग्राम {value} ग्राम चीनी है।",
+  "@landingClaimsTitle": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingCtaBody": "Android और वेब पर, English, हिंदी और मराठी में।",
+  "landingCtaPhotoAlt": "शाम को घर की रसोई में कोई अपने फ़ोन पर पैकेट जाँच रहा है",
+  "landingCtaTitle": "अगला स्नैक खरीदने से पहले उसे जाँच लें।",
+  "landingDemoBody": "कोई उत्पाद चुनें, फिर किसी व्यक्ति पर टैप करके देखें कि उसे यह जवाब क्यों मिला।",
+  "landingDemoExampleNote": "उदाहरण उत्पाद और उदाहरण लोग, SmartNutri के नियमों से जाँचे गए। ये आपके नतीजे नहीं हैं।",
+  "landingDemoHideWhy": "वापस",
+  "landingDemoHint": "स्वाइप करें या ऐरो की दबाएँ",
+  "landingDemoLive": "{product}। {summary}",
+  "@landingDemoLive": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoLiveItem": "{person}: {status}",
+  "@landingDemoLiveItem": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoNext": "अगला उत्पाद",
+  "landingDemoNoReasons": "इस व्यक्ति के लिए किसी नियम ने कुछ भी चिह्नित नहीं किया।",
+  "landingDemoOnFront": "सामने लिखा है: {claim}",
+  "@landingDemoOnFront": {
+    "placeholders": {
+      "claim": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPersonAlertChild": "बच्चा, 9",
+  "landingDemoPersonBpParent": "ब्लड प्रेशर",
+  "landingDemoPersonDetailAlertChild": "9 साल का बच्चा, अतिरिक्त चीनी और कृत्रिम मिठास से परहेज़",
+  "landingDemoPersonDetailBpParent": "70 साल के माता-पिता, हाई ब्लड प्रेशर के साथ",
+  "landingDemoPersonDetailDiabeticAdult": "52 साल के वयस्क, डायबिटीज़ के साथ",
+  "landingDemoPersonDetailPeanutAllergic": "मूँगफली से एलर्जी वाले वयस्क",
+  "landingDemoPersonDetailVeganAdult": "वीगन खाना खाने वाले वयस्क",
+  "landingDemoPersonDetailWeightLossAdult": "वज़न घटा रहे वयस्क",
+  "landingDemoPersonDiabeticAdult": "ब्लड शुगर",
+  "landingDemoPersonPeanutAllergic": "मूँगफली से एलर्जी",
+  "landingDemoPersonVeganAdult": "वीगन",
+  "landingDemoPersonWeightLossAdult": "वज़न घटाना",
+  "landingDemoPhotoAltCola": "बर्फ़ के साथ कोला का गिलास",
+  "landingDemoPhotoAltCurd": "चम्मच के साथ मिट्टी के कटोरे में ताज़ा दही",
+  "landingDemoPhotoAltNamkeen": "मूँगफली और करी पत्ते वाले नमकीन मिक्सचर का कटोरा",
+  "landingDemoPhotoAltSfBiscuit": "चाय के कप के पास प्लेट में गोल बिस्किट",
+  "landingDemoPosition": "{total} में से {current}",
+  "@landingDemoPosition": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "landingDemoPrev": "पिछला उत्पाद",
+  "landingDemoProductCola": "कोला",
+  "landingDemoProductCurd": "दही",
+  "landingDemoProductNamkeen": "नमकीन",
+  "landingDemoProductSfBiscuit": "शुगर-फ़्री बिस्किट",
+  "landingDemoShowWhy": "क्यों?",
+  "landingDemoTitle": "खुद आज़माएँ",
+  "landingGoalsAltAllergyDiet": "दुकान की शेल्फ़ के सामने पैकेट पकड़े हुए हाथ",
+  "landingGoalsAltEatBetter": "दुकान की शेल्फ़ पर स्नैक्स के पैकेट",
+  "landingGoalsAltFamily": "फल, सब्ज़ियों, दूध और राशन से भरी टोकरी",
+  "landingGoalsAltGym": "जिम की बेंच पर प्रोटीन पाउडर का डिब्बा और शेकर",
+  "landingGoalsAltHealthCondition": "एक बुज़ुर्ग महिला अपनी रसोई में पैकेट का लेबल पढ़ रही हैं",
+  "landingGoalsAltWeightLoss": "रोटी, दाल, दही और सलाद वाली थाली",
+  "landingGoalsBody": "साइन अप करते समय अधिकतम तीन चुनें। हर जवाब के पीछे के नियम सबके लिए एक जैसे हैं।",
+  "landingGoalsPanelAllergyDiet": "एलर्जन चिह्नित करता है और शाकाहारी, वीगन और जैन जाँचता है। अगर हम सामग्री नहीं पढ़ पाते, तो साफ़ बताते हैं, और उस स्थिति में कभी ठीक नहीं कहते।",
+  "landingGoalsPanelEatBetter": "उत्पादों की तुलना करें और लेबल की हर पंक्ति समझें।",
+  "landingGoalsPanelFamily": "बच्चों, माता-पिता या दादा-दादी को जोड़ें। एक ही उत्पाद के लिए हर व्यक्ति को अपना जवाब मिलता है।",
+  "landingGoalsPanelGym": "प्रति सर्विंग, प्रति 100 ग्राम और प्रति 100 kcal प्रोटीन, और प्रोटीन के दावे लेबल से जाँचे हुए।",
+  "landingGoalsPanelHealthCondition": "डायबिटीज़, प्री-डायबिटीज़, PCOS या हाई ब्लड प्रेशर के हिसाब से चीनी, नमक और फ़ैट जाँचता है।",
+  "landingGoalsPanelWeightLoss": "कैलोरी, चीनी और प्रोटीन देखें, और कटोरी और रोटी में खाने की डायरी रखें।",
+  "landingGoalsTitle": "आपके लक्ष्य के लिए बना, लक्ष्य जो भी हो।",
+  "landingHeroAnswerNote": "उदाहरण उत्पाद और उदाहरण लोग, ऐप वाले नियमों से ही जाँचे गए।",
+  "landingHeroAnswerTitle": "एक पैकेट। तीन जवाब।",
+  "landingHeroCanvasLabel": "Sugar Free लिखा बिस्किट का पैकेट पलटकर अपना लेबल दिखाता है, और SmartNutri उसमें माल्टोडेक्सट्रिन, पाम ऑयल और नमक को चिह्नित करता है।",
+  "landingHeroCtaDemo": "एक उदाहरण आज़माएँ",
+  "landingHeroCtaStart": "शुरू करें",
+  "landingHeroFoundMaltodextrin": "माल्टोडेक्सट्रिन",
+  "landingHeroFoundMaltodextrinNote": "दूसरे नाम से लिखी चीनी",
+  "landingHeroFoundPalm": "पाम ऑयल",
+  "landingHeroFoundPalmNote": "सैचुरेटेड फ़ैट ज़्यादा: प्रति 100 ग्राम {value} ग्राम",
+  "@landingHeroFoundPalmNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundSalt": "नमक",
+  "landingHeroFoundSaltNote": "प्रति 100 ग्राम {value} ग्राम",
+  "@landingHeroFoundSaltNote": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHeroFoundTitle": "SmartNutri को लेबल पर क्या मिला",
+  "landingHeroGoalBpParent": "ब्लड प्रेशर",
+  "landingHeroGoalBuildMuscleAdult": "मांसपेशियाँ बनाना",
+  "landingHeroGoalDiabeticAdult": "ब्लड शुगर",
+  "landingHeroLabelTitle": "पैकेट का पिछला हिस्सा",
+  "landingHeroLead": "SmartNutri लेबल पढ़ता है और उसे आपकी सेहत, डाइट और एलर्जी से मिलाकर देखता है, उनके लिए भी जिनके लिए आप खाना खरीदते हैं। English, हिंदी और मराठी में।",
+  "landingHeroScrollHint": "स्क्रॉल करें",
+  "landingHeroStageAnswer": "अपना जवाब पाएँ",
+  "landingHeroStagePick": "पैकेट उठाएँ",
+  "landingHeroStageScan": "लेबल स्कैन करें",
+  "landingHeroStageTurn": "उसे पलटें",
+  "landingHeroStagesLabel": "स्क्रॉल करने पर क्या होता है",
+  "landingHeroTitle": "कोई भी पैकेटबंद खाना स्कैन करें। जानें कि यह आपके लिए सही है या नहीं।",
+  "landingHowAltAnswer": "दुकान के गलियारे में एक आदमी पैकेट पढ़ रहा है",
+  "landingHowAltCheck": "मेज़ पर बैठी एक महिला फ़ोन पर लेबल की जानकारी जाँच रही है",
+  "landingHowAltScan": "दुकान की शेल्फ़ पर एक पैकेट के पास फ़ोन पकड़ा हुआ हाथ",
+  "landingHowStep1Body": "दुकान में या घर पर, फ़ोन को पैकेट की ओर करें। अगर हम उत्पाद को अभी नहीं जानते, तो लेबल की एक फ़ोटो काफ़ी है।",
+  "landingHowStep1Title": "बारकोड स्कैन करें, या लेबल की फ़ोटो लें",
+  "landingHowStep2Body": "हमने लेबल से जो आँकड़े पढ़े, वे आप देखते हैं और उनकी पुष्टि करते हैं। आपकी पुष्टि के बिना कुछ भी सहेजा नहीं जाता।",
+  "landingHowStep2Title": "हमने जो पढ़ा, उसे जाँचें",
+  "landingHowStep3Body": "{ok}, {caution}, {avoid} या {unknown}, आपके और आपके जोड़े हर व्यक्ति के लिए, सरल शब्दों में कारणों के साथ।",
+  "@landingHowStep3Body": {
+    "placeholders": {
+      "avoid": {
+        "type": "String"
+      },
+      "caution": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      },
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingHowStep3Title": "हर व्यक्ति के लिए जवाब पाएँ",
+  "landingHowStepLabel": "चरण {n}",
+  "@landingHowStepLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "landingHowTitle": "यह कैसे काम करता है",
+  "landingKitchenBackdropAlt": "सुबह की रोशनी में रसोई का लकड़ी का काउंटर",
+  "landingKitchenBody": "मसालों के पाउच, आटा, शाम की चाय के साथ के स्नैक्स। SmartNutri भारतीय रसोई के रोज़मर्रा के पैक पढ़ता है।",
+  "landingKitchenCredit": "NessBid के पैक Shree Babaji Foods की अनुमति से दिखाए गए हैं। पैक का डिज़ाइन वैसा ही है जैसा ब्रांड ने प्रकाशित किया है; SmartNutri ने इनका विश्लेषण नहीं किया है।",
+  "landingKitchenListLabel": "रसोई के काउंटर पर रखे पैक",
+  "landingKitchenPackAltBlackPepper": "NessBid काली मिर्च पाउडर का पैक",
+  "landingKitchenPackAltCardamom": "NessBid इलायची पाउडर का पैक",
+  "landingKitchenPackAltCinnamon": "NessBid दालचीनी पाउडर का पैक",
+  "landingKitchenPackAltClove": "NessBid लौंग पाउडर का पैक",
+  "landingKitchenPackAltCumin": "NessBid जीरा पाउडर का पैक",
+  "landingKitchenPackAltDryGinger": "NessBid सोंठ पाउडर का पैक",
+  "landingKitchenPackAltKashmiriChilli": "NessBid कश्मीरी लाल मिर्च पाउडर का पैक",
+  "landingKitchenTitle": "भारतीय रसोई के पैक के लिए बना।",
   "landingMetaDescription": "पैकेटबंद खाना स्कैन करें और देखें कि यह आपके परिवार के हर सदस्य के लिए ठीक है या नहीं, कारणों के साथ। यह जानकारी है, चिकित्सकीय सलाह नहीं।",
   "landingMetaTitle": "SmartNutri AI – क्या यह पैकेटबंद खाना आपके परिवार के लिए सही है?",
-  "landingStep1Body": "बारकोड स्कैन करें, या पैक पर छपे पोषण लेबल की फ़ोटो लें।",
-  "landingStep1Title": "स्कैन करें या फ़ोटो लें",
-  "landingStep2Body": "कुछ भी सहेजने से पहले आप लेबल की जानकारी की पुष्टि करते हैं।",
-  "landingStep2Title": "हमने जो पढ़ा, उसे जाँचें",
-  "landingStep3Body": "परिवार के हर सदस्य के लिए आसान नतीजा पाएँ, साथ में सरल शब्दों में कारण।",
-  "landingStep3Title": "देखें कि यह किसके लिए ठीक है",
+  "landingNavDemo": "आज़माएँ",
+  "landingNavGoals": "आपका लक्ष्य",
+  "landingNavHow": "यह कैसे काम करता है",
+  "landingPortalWord": "पारदर्शी",
+  "landingTrustAdviceBody": "SmartNutri लेबल पढ़ने में आपकी मदद करता है। यह किसी बीमारी की पहचान या इलाज नहीं करता। अपनी डाइट के बारे में अपने डॉक्टर या डाइटिशियन से पूछें।",
+  "landingTrustAdviceTitle": "यह जानकारी है, चिकित्सकीय सलाह नहीं",
+  "landingTrustBody": "हर जवाब उन पोषण नियमों से आता है जिन्हें हम प्रकाशित करते हैं (देखें: हम स्कोर कैसे देते हैं)। AI सिर्फ़ कारण को सरल शब्दों में बताता है। वह जवाब कभी नहीं बदल सकता।",
+  "landingTrustIndiaBody": "हम आपकी प्रोफ़ाइल और स्वास्थ्य डेटा मुंबई, भारत में रखते हैं। जो AI मॉडल स्वास्थ्य जानकारी देखते हैं, वे भारत में प्रोसेस होते हैं, और भेजने से पहले हम नाम हटा देते हैं। क्रैश रिपोर्ट और एनालिटिक्स को कभी स्वास्थ्य डेटा नहीं मिलता।",
+  "landingTrustIndiaTitle": "आपका स्वास्थ्य डेटा भारत में रखा जाता है",
+  "landingTrustRulesLink": "पढ़ें कि हम स्कोर कैसे देते हैं",
+  "landingTrustTitle1": "नियम तय करते हैं।",
+  "landingTrustTitle2": "AI सिर्फ़ समझाता है।",
+  "landingTrustUnknownBody": "अगर किसी एलर्जी या डाइट जाँच के लिए सामग्री चाहिए और हम उसे साफ़ नहीं पढ़ पाते, तो जवाब “{unknown}” होता है, कभी ठीक नहीं। अंदाज़े पर किसी एलर्जी को कभी ठीक नहीं कहा जाता।",
+  "@landingTrustUnknownBody": {
+    "placeholders": {
+      "unknown": {
+        "type": "String"
+      }
+    }
+  },
+  "landingTrustUnknownTitle": "अज्ञात का मतलब सुरक्षित नहीं",
   "languageEn": "English",
   "languageHi": "हिन्दी",
   "languageLabel": "भाषा",
@@ -839,6 +1071,14 @@
   "mealsSyncFailed": "कुछ चीज़ें लॉग में नहीं जुड़ पाईं। कृपया उन्हें फिर से दर्ज करें।",
   "mealsSyncing": "दर्ज की गई चीज़ें सिंक हो रही हैं…",
   "membersAdd": "परिवार का सदस्य जोड़ें",
+  "membersAllergyChip": "{allergen} से एलर्जी",
+  "@membersAllergyChip": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
   "membersBorn": "जन्म वर्ष {year}",
   "@membersBorn": {
     "placeholders": {
@@ -920,6 +1160,9 @@
     }
   },
   "membersFormSave": "सहेजें",
+  "membersFormSectionAbout": "उनके बारे में",
+  "membersFormSectionGoalBody": "लक्ष्य और शरीर",
+  "membersFormSectionHealth": "सेहत और एलर्जी",
   "membersFormSex": "लिंग (वैकल्पिक)",
   "membersFormWeightInvalid": "2 से 300 किग्रा के बीच वज़न लिखें, या खाली छोड़ें।",
   "membersFormWeightKg": "वज़न (किग्रा, वैकल्पिक)",
@@ -928,6 +1171,7 @@
   "membersGoalHealthyEating": "बेहतर खाना",
   "membersGoalWeightGain": "वज़न बढ़ाना",
   "membersGoalWeightLoss": "वज़न घटाना",
+  "membersIncompleteBirthYear": "प्रोफ़ाइल पूरी करने के लिए जन्म का वर्ष जोड़ें",
   "membersLimitReached": "आपके परिवार में 10 सदस्य हैं, इससे ज़्यादा नहीं जोड़ सकते।",
   "membersRelationChild": "बच्चा",
   "membersRelationOther": "अन्य",
@@ -955,6 +1199,93 @@
   "methodologyIntro": "SmartNutri हर पैक्ड खाने को उसके लेबल और परिवार के हर सदस्य की प्रोफ़ाइल से तय नियमों के अनुसार जाँचता है। AI सिर्फ़ नतीजा समझाता है, कभी तय नहीं करता। यह जानकारी है, चिकित्सकीय सलाह नहीं।",
   "methodologyMetaDescription": "SmartNutri परिवार के हर सदस्य के लिए पैकेटबंद खाने की जाँच कैसे करता है: तय नियम, उनकी सीमाएँ और स्रोत। यह जानकारी है, चिकित्सकीय सलाह नहीं।",
   "methodologyPendingReview": "ये सीमाएँ अभी काम चलाने के मान हैं और किसी चिकित्सक की समीक्षा बाकी है।",
+  "methodologyRuleAddedSugar": "अतिरिक्त शर्करा",
+  "methodologyRuleAdult": "वयस्क",
+  "methodologyRuleAgeFrom": "{n} साल की उम्र से",
+  "@methodologyRuleAgeFrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "methodologyRuleAnimalOther": "अन्य पशु उत्पाद",
+  "methodologyRuleAppliesTo": "इन पर लागू",
+  "methodologyRuleArtificialSweetener": "कृत्रिम मिठास",
+  "methodologyRuleAverage": "औसत",
+  "methodologyRuleAvoidPctOfLimit": "इससे ऊपर बचें, दैनिक सीमा का %",
+  "methodologyRuleAvoidSaltG": "इससे ऊपर बचें, नमक (ग्राम)",
+  "methodologyRuleAvoidSugarsG": "इससे ऊपर बचें, शर्करा (ग्राम)",
+  "methodologyRuleBeverage": "पेय पदार्थ",
+  "methodologyRuleCarbs": "कार्बोहाइड्रेट",
+  "methodologyRuleCardioHighIn": "इनकी अधिकता पर भी संकेत",
+  "methodologyRuleCautionCarbsPerServingG": "इससे ऊपर सावधानी, प्रति सर्विंग कार्ब (ग्राम)",
+  "methodologyRuleCautionEnergyKcal": "इससे ऊपर सावधानी, ऊर्जा (किलो कैलोरी)",
+  "methodologyRuleCautionNutriscore": "इन Nutri-Score ग्रेड पर सावधानी",
+  "methodologyRuleCautionPctOfLimit": "इससे ऊपर सावधानी, दैनिक सीमा का %",
+  "methodologyRuleCautionSaltG": "इससे ऊपर सावधानी, नमक (ग्राम)",
+  "methodologyRuleCautionSugarsG": "इससे ऊपर सावधानी, शर्करा (ग्राम)",
+  "methodologyRuleChildMaxAge": "बच्चा, इस उम्र से कम",
+  "methodologyRuleChildSaltGByMinAge": "उम्र के अनुसार बच्चों की नमक सीमा (ग्राम)",
+  "methodologyRuleChildStatus": "बच्चों के लिए स्थिति",
+  "methodologyRuleChildSugarGByMinAge": "उम्र के अनुसार बच्चों की शर्करा सीमा (ग्राम)",
+  "methodologyRuleContains": "इसमें है",
+  "methodologyRuleDairy": "डेयरी",
+  "methodologyRuleDefault": "डिफ़ॉल्ट",
+  "methodologyRuleDrink": "पेय",
+  "methodologyRuleEnergy": "ऊर्जा",
+  "methodologyRuleExclude": "गिना नहीं जाता",
+  "methodologyRuleFat": "वसा",
+  "methodologyRuleFatG": "वसा (ग्राम)",
+  "methodologyRuleFemale": "महिला",
+  "methodologyRuleFood": "खाना",
+  "methodologyRuleFreeSugarDailyLimitG": "उम्र के अनुसार दैनिक अतिरिक्त शर्करा सीमा (ग्राम)",
+  "methodologyRuleGoodProteinGPer100kcal": "अच्छा प्रोटीन, ग्राम प्रति 100 किलो कैलोरी",
+  "methodologyRuleGrade": "ग्रेड",
+  "methodologyRuleHighProteinMinEnergyPct": "अधिक प्रोटीन, ऊर्जा का कम से कम %",
+  "methodologyRuleInfant": "शिशु",
+  "methodologyRuleInfantMaxAge": "शिशु, इस उम्र से कम",
+  "methodologyRuleInfantStatus": "शिशुओं के लिए स्थिति",
+  "methodologyRuleJainExclusions": "जैन आहार में वर्जित",
+  "methodologyRuleLight": "हल्की गतिविधि",
+  "methodologyRuleLowFatMaxG": "कम वसा, अधिकतम (ग्राम)",
+  "methodologyRuleLowSodiumMaxMg": "कम सोडियम, अधिकतम (मि.ग्रा.)",
+  "methodologyRuleLowSugarMaxG": "कम शर्करा, अधिकतम (ग्राम)",
+  "methodologyRuleMaida": "मैदा",
+  "methodologyRuleMale": "पुरुष",
+  "methodologyRuleMax": "अधिकतम",
+  "methodologyRuleMaxAge": "इस उम्र से कम",
+  "methodologyRuleMaxPoints": "अधिकतम अंक",
+  "methodologyRuleMin": "न्यूनतम",
+  "methodologyRuleMinors": "18 से कम उम्र",
+  "methodologyRuleModerate": "मध्यम गतिविधि",
+  "methodologyRuleMsg": "एमएसजी",
+  "methodologyRuleNearPct": "सीमा के करीब, %",
+  "methodologyRuleOtherProteinTerms": "अन्य प्रोटीन के नाम",
+  "methodologyRulePalmOil": "पाम तेल",
+  "methodologyRulePossible": "इसमें हो सकता है",
+  "methodologyRuleProtein": "प्रोटीन",
+  "methodologyRuleProteinAmountShortfallPct": "प्रोटीन दावे में अनुमत कमी (%)",
+  "methodologyRuleProteinMinAge": "प्रोटीन गाइड इस उम्र से",
+  "methodologyRuleRefinedSugarTerms": "रिफाइंड चीनी के नाम",
+  "methodologyRuleRounding": "पूर्णांक",
+  "methodologyRuleSaltG": "नमक (ग्राम)",
+  "methodologyRuleSatFatG": "संतृप्त वसा (ग्राम)",
+  "methodologyRuleSedentary": "ज़्यादातर बैठना",
+  "methodologyRuleSourceOfProteinMinEnergyPct": "प्रोटीन का स्रोत, ऊर्जा का कम से कम %",
+  "methodologyRuleSugarFreeMaxG": "शुगर फ्री, अधिकतम (ग्राम)",
+  "methodologyRuleSugarG": "शर्करा (ग्राम)",
+  "methodologyRuleSugarsG": "शर्करा (ग्राम)",
+  "methodologyRuleSuspectMinProteinG": "सप्लीमेंट का संकेत देने वाला प्रोटीन प्रति 100 ग्राम",
+  "methodologyRuleSuspectProteinWords": "प्रोटीन के शब्द",
+  "methodologyRuleSuspectTerms": "सप्लीमेंट के शब्द",
+  "methodologyRuleSuspectWholeFoodCategories": "प्राकृतिक भोजन की श्रेणियाँ",
+  "methodologyRuleSuspectWholeFoodTerms": "प्राकृतिक भोजन के शब्द",
+  "methodologyRuleTerms": "सामग्री के नाम",
+  "methodologyRuleUnrefinedSugarExcludes": "रिफाइंड चीनी नहीं गिने जाते",
+  "methodologyRuleVery": "बहुत सक्रिय",
+  "methodologyRuleWeeks": "सप्ताह",
+  "methodologyRuleWheyTerms": "व्हे के नाम",
   "methodologySectionAllergensDescription": "हम हर एलर्जी वाले तत्व के सामग्री-नाम और पैक पर लिखी एलर्जी की जानकारी देखते हैं। अगर सामग्री पढ़ी न जा सके, तो हम कहते हैं कि लेबल स्पष्ट नहीं है, कभी ठीक नहीं कहते।",
   "methodologySectionAllergensTitle": "एलर्जी वाले तत्व",
   "methodologySectionBloodSugarDescription": "ब्लड शुगर पर ध्यान रखने वाले सदस्यों (डायबिटीज़, प्रीडायबिटीज़ या PCOS) के लिए हम ज़्यादा चीनी, प्रति सर्विंग ज़्यादा कार्बोहाइड्रेट, और ज़्यादा नमक या संतृप्त वसा वाले उत्पाद बताते हैं।",
@@ -1036,6 +1367,7 @@
   "navProtein": "प्रोटीन",
   "navScan": "स्कैन",
   "navSearch": "खोजें",
+  "navYouAndMore": "आप और बाकी",
   "notfoundGoToLabel": "हम इस उत्पाद को अभी नहीं जानते — इसके लेबल की फ़ोटो लें",
   "nutrientCarbsG": "कार्बोहाइड्रेट",
   "nutrientEnergyKcal": "ऊर्जा (कैलोरी)",
@@ -1074,6 +1406,16 @@
   "profileComingSoonBody": "भाषा, गोपनीयता और खाते की सेटिंग्स यहाँ दिखेंगी।",
   "profileComingSoonTitle": "सेटिंग्स जल्द आ रही हैं",
   "profileGiveConsent": "सहमति दें",
+  "profileGroupAccount": "खाता",
+  "profileGroupDanger": "जोखिम वाला हिस्सा",
+  "profileGroupPreferences": "पसंद",
+  "profileGroupPrivacy": "गोपनीयता",
+  "profileHubConsents": "सहमतियाँ",
+  "profileHubConsentsBody": "आपने किस बात की सहमति दी है, और उसे बदलना",
+  "profileHubFeatures": "सभी सुविधाएँ",
+  "profileHubPrivacyTerms": "गोपनीयता और शर्तें",
+  "profileHubQuickAdd": "झटपट जोड़ें",
+  "profileHubSettings": "सेटिंग्स",
   "profilePrivacyTitle": "गोपनीयता और सहमति",
   "profileTitle": "प्रोफ़ाइल",
   "proteinComparePriceScoop": "प्रति स्कूप कीमत",
@@ -1144,6 +1486,7 @@
   },
   "proteinSortHigher": "ज़्यादा प्रोटीन",
   "proteinSwapsEmpty": "इस तरह का ज़्यादा प्रोटीन वाला विकल्प नहीं मिला।",
+  "proteinSwapsNoneLogged": "आज कुछ खाना दर्ज करें, हम उसके लिए ज़्यादा प्रोटीन वाले विकल्प सुझाएँगे।",
   "proteinSwapsTitle": "ज़्यादा प्रोटीन वाले विकल्प",
   "proteinTitle": "प्रोटीन",
   "reasonAddedSugars": "इसमें अतिरिक्त शर्करा मिलाई गई है: {ingredients}।",
@@ -1157,6 +1500,14 @@
   "reasonAgeUnknown": "इस सदस्य का जन्म वर्ष जोड़ें: यह भोजन शायद छोटे बच्चों या शिशुओं के लिए उपयुक्त न हो।",
   "reasonAllergenContains": "इसमें {allergen} है, जो आपकी बचने वाली सूची में है।",
   "@reasonAllergenContains": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonAllergenIngredientsUnverified": "ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल पर {allergen} की जाँच कर लें।",
+  "@reasonAllergenIngredientsUnverified": {
     "placeholders": {
       "allergen": {
         "type": "String"
@@ -1266,6 +1617,14 @@
   "@reasonCustomAlertUnknown": {
     "placeholders": {
       "alerts": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonDietIngredientsUnverified": "ये सामग्री एक सार्वजनिक डेटाबेस से ली गई है और पैक से मिलाई नहीं गई है। लेबल देखकर जाँच लें कि यह {diet} आहार के अनुकूल है या नहीं।",
+  "@reasonDietIngredientsUnverified": {
+    "placeholders": {
+      "diet": {
         "type": "String"
       }
     }
@@ -1440,6 +1799,7 @@
   "reportSweeteners": "इसमें मिठास देने वाले पदार्थ हैं",
   "reportThanks": "धन्यवाद। हम इस उत्पाद की जानकारी की समीक्षा करेंगे।",
   "reportTitle": "इस उत्पाद की जानकारी में क्या गलत है?",
+  "resultFactsLabel": "उत्पाद की जानकारी",
   "resultFamilyTitle": "आपके परिवार के लिए",
   "resultForMember": "{name} के लिए",
   "@resultForMember": {
@@ -1459,15 +1819,38 @@
   },
   "resultHighInTitle": "इनमें अधिक",
   "resultIngredients": "सामग्री",
+  "resultLoadingTitle": "आपके परिवार के लिए जाँच रहे हैं…",
   "resultMembersTitle": "आपके परिवार के लिए",
+  "resultMoreActions": "और विकल्प",
   "resultNoIngredients": "सामग्री उपलब्ध नहीं",
   "resultNotOnLabel": "लेबल पर नहीं",
   "resultNutritionTitle": "प्रति 100 ग्राम/मि.ली. पोषण",
+  "resultProductPhoto": "{name} की फ़ोटो",
+  "@resultProductPhoto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "resultScanAnother": "दूसरा उत्पाद स्कैन करें",
+  "resultSuitsJump": "{name}: {status}। नतीजे पर जाएँ",
+  "@resultSuitsJump": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "परिणाम",
+  "resultWhoItSuits": "किसके लिए कैसा है",
   "resultYou": "आप",
   "scanCameraDenied": "कैमरा की अनुमति बंद है। आप बारकोड टाइप कर सकते हैं।",
   "scanCameraUnavailable": "कैमरा नहीं मिला। आप बारकोड टाइप कर सकते हैं।",
+  "scanHoldSteady": "फ़ोन स्थिर रखें",
   "scanInvalid": "बारकोड के नीचे लिखे 8, 12, 13 या 14 अंक दर्ज करें।",
   "scanLabelHint": "बारकोड नहीं है? इसके बजाय लेबल की फ़ोटो लें।",
   "scanManualEntry": "या बारकोड टाइप करें",
@@ -1479,6 +1862,8 @@
   "scanSubmit": "यह उत्पाद जाँचें",
   "scanSubtitle": "कैमरे को बारकोड की ओर रखें, या नीचे नंबर टाइप करें।",
   "scanTitle": "बारकोड स्कैन करें",
+  "scanTorchOff": "टॉर्च बंद करें",
+  "scanTorchOn": "टॉर्च चालू करें",
   "searchHint": "नाम या ब्रांड से उत्पाद ढूँढें, फिर उसे खोलें या तुलना करें।",
   "searchNoResults": "कोई उत्पाद नहीं मिला।",
   "searchOffDegraded": "और परिणाम बाद में जोड़े जाएँगे।",
@@ -2215,6 +2600,8 @@
       }
     }
   },
+  "voiceButtonTapStart": "पूछना शुरू करने के लिए छुएँ",
+  "voiceButtonTapStop": "रोकने और भेजने के लिए छुएँ",
   "voiceElapsed": "30 में से {seconds} सेकंड",
   "@voiceElapsed": {
     "placeholders": {

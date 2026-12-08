@@ -134,7 +134,8 @@ test.describe("with the terms agreed", () => {
     const breakfast = page
       .getByTestId("slot-section")
       .filter({ has: page.getByRole("heading", { name: "Breakfast" }) });
-    await breakfast.getByRole("button", { name: "Copy this meal" }).click();
+    await breakfast.getByRole("button", { name: "Meal options" }).click();
+    await breakfast.getByRole("menuitem", { name: "Copy this meal" }).click();
     const dialog = page.getByTestId("copy-dialog");
     await dialog.getByRole("button", { name: "Copy this meal" }).click();
     await expect(page.getByTestId("diary-notice")).toHaveText("1 item copied");

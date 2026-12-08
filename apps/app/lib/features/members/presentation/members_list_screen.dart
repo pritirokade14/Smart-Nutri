@@ -100,22 +100,38 @@ class _MemberTile extends StatelessWidget {
 
   final MemberOut member;
 
+  static Key incompleteKey(String id) => Key('member-incomplete-$id');
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final c = SnColors.of(context);
     final m = member;
+    final name = m.name.trim();
     final details = [
       relationLabel(l10n, m.relation.json),
       if (m.birthYear case final year?) l10n.membersBorn('$year'),
-      dietLabel(l10n, m.diet.json ?? ''),
     ].where((s) => s.isNotEmpty).join(' · ');
-    final health = [
-      for (final a in m.allergens) allergenLabel(l10n, a),
+    final diet = dietLabel(l10n, m.diet.json ?? '');
+    final chips = <_Tag>[
+      // "<allergen> allergy" as the web, so the chip (and a screen reader,
+      // which skips the icon) never reads as a bare food name.
+      for (final a in m.allergens)
+        (
+          Icons.no_food_outlined,
+          l10n.membersAllergyChip(allergenLabel(l10n, a)),
+          c.muted,
+        ),
       for (final cond in m.conditions)
-        if (cond.json case final String code) conditionLabel(l10n, code),
+        if (cond.json case final String code)
+          (Icons.monitor_heart_outlined, conditionLabel(l10n, code), c.muted),
+      if (diet.isNotEmpty) (Icons.eco_outlined, diet, c.muted),
     ];
+    // A neutral tint (as the web), never a verdict or brand colour; stable
+    // per member.
+    final tints = [(c.muted, c.textPrimary), (c.textPrimary, c.textInverse)];
+    final (tint, onTint) = tints[m.id.hashCode.abs() % tints.length];
     return Card(
       margin: const EdgeInsets.symmetric(vertical: SnTokens.space1),
       child: InkWell(
@@ -126,11 +142,19 @@ class _MemberTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                backgroundColor: c.brandSoft,
-                foregroundColor: c.brandStrong,
-                child: Icon(
-                  m.isPrimary ? Icons.person_rounded : Icons.face_rounded,
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: SnTokens.space5,
+                  backgroundColor: tint,
+                  foregroundColor: onTint,
+                  child: name.isEmpty
+                      ? const Icon(Icons.person_rounded)
+                      : Text(
+                          name.characters.first.toUpperCase(),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            color: onTint,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(width: SnTokens.space3),
@@ -142,25 +166,53 @@ class _MemberTile extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            m.name.isEmpty ? l10n.membersYouBadge : m.name,
+                            name.isEmpty ? l10n.membersYouBadge : m.name,
                             style: theme.textTheme.titleMedium,
                           ),
                         ),
-                        if (m.isPrimary && m.name.isNotEmpty) ...[
+                        if (m.isPrimary && name.isNotEmpty) ...[
                           const SizedBox(width: SnTokens.space2),
                           _YouBadge(label: l10n.membersYouBadge),
                         ],
                       ],
                     ),
-                    Text(
-                      details,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: c.textSecondary,
+                    if (details.isNotEmpty)
+                      Text(
+                        details,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: c.textSecondary,
+                        ),
                       ),
-                    ),
-                    if (health.isNotEmpty) ...[
-                      const SizedBox(height: SnTokens.space1),
-                      Text(health.join(', '), style: theme.textTheme.bodySmall),
+                    if (chips.isNotEmpty) ...[
+                      const SizedBox(height: SnTokens.space2),
+                      Wrap(
+                        spacing: SnTokens.space1,
+                        runSpacing: SnTokens.space1,
+                        children: [for (final tag in chips) _TagChip(tag)],
+                      ),
+                    ],
+                    if (m.birthYear == null) ...[
+                      const SizedBox(height: SnTokens.space2),
+                      Row(
+                        key: incompleteKey(m.id),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: SnTokens.fontSizeMd,
+                            color: c.textSecondary,
+                          ),
+                          const SizedBox(width: SnTokens.space1),
+                          Expanded(
+                            child: Text(
+                              l10n.membersIncompleteBirthYear,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: c.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ],
                 ),
@@ -169,6 +221,48 @@ class _MemberTile extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// An allergy, condition or diet on a member row: icon, label and a neutral
+/// tint (never a verdict or brand colour: a green tag on an allergy could
+/// read as "safe").
+typedef _Tag = (IconData icon, String label, Color tint);
+
+class _TagChip extends StatelessWidget {
+  const _TagChip(this.tag);
+
+  final _Tag tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = SnColors.of(context);
+    final (icon, label, tint) = tag;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: SnTokens.space2,
+        vertical: SnTokens.space1 / 2,
+      ),
+      decoration: BoxDecoration(
+        color: tint,
+        borderRadius: BorderRadius.circular(SnTokens.radiusFull),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: SnTokens.fontSizeSm, color: c.textSecondary),
+          const SizedBox(width: SnTokens.space1),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: c.textPrimary),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -188,14 +282,14 @@ class _YouBadge extends StatelessWidget {
         vertical: SnTokens.space1 / 2,
       ),
       decoration: BoxDecoration(
-        color: c.brandSoft,
+        color: c.muted,
         borderRadius: BorderRadius.circular(SnTokens.radiusFull),
       ),
       child: Text(
         label,
         style: Theme.of(
           context,
-        ).textTheme.labelSmall?.copyWith(color: c.brandStrong),
+        ).textTheme.labelSmall?.copyWith(color: c.textSecondary),
       ),
     );
   }

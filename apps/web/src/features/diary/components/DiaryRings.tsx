@@ -97,9 +97,30 @@ function Value({ shown, k }: { shown: Shown; k: Key }) {
 const R = 42;
 const C = 2 * Math.PI * R;
 
-function Ring({ fraction, over }: { fraction: number; over: boolean }) {
+function Ring({
+  fraction,
+  over,
+  children,
+}: {
+  fraction: number;
+  over: boolean;
+  children?: React.ReactNode;
+}) {
   return (
-    <svg viewBox="0 0 100 100" className="size-28 shrink-0" aria-hidden="true">
+    <div className="relative size-28 shrink-0 max-lg:size-24">
+      <RingSvg fraction={fraction} over={over} />
+      {children ? (
+        <div className="absolute inset-0 flex items-center justify-center px-3 text-center text-sm font-semibold leading-tight text-text-primary">
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function RingSvg({ fraction, over }: { fraction: number; over: boolean }) {
+  return (
+    <svg viewBox="0 0 100 100" className="size-full" aria-hidden="true">
       <circle
         cx="50"
         cy="50"
@@ -157,25 +178,37 @@ export function DiaryRings({
 }) {
   const t = useTranslations();
   return (
-    <div className="space-y-4" data-testid="diary-rings">
+    <div
+      className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3 lg:block lg:space-y-4"
+      data-testid="diary-rings"
+    >
       {KEYS.map((k) => {
         const shown = pick(day, k, view);
         const over = shown.kind === "over";
         if (k === "energy_kcal") {
+          // The number sits inside the ring; an incomplete value (a chip) stays beside it.
+          const inside =
+            shown.kind === "left" ||
+            shown.kind === "over" ||
+            shown.kind === "eaten";
           return (
             <div
               key={k}
               data-testid={`ring-${k}`}
-              className="flex items-center gap-4"
+              className="row-span-3 flex flex-col items-center gap-2 lg:row-auto lg:flex-row lg:gap-4"
             >
-              <Ring fraction={fill(day, k)} over={over} />
-              <div className="min-w-0 space-y-1">
+              <Ring fraction={fill(day, k)} over={over}>
+                {inside ? <Value shown={shown} k={k} /> : null}
+              </Ring>
+              <div className="min-w-0 space-y-1 max-lg:text-center">
                 <p className="text-sm font-semibold text-text-secondary">
                   {t(LABEL[k])}
                 </p>
-                <p className="text-lg font-semibold text-text-primary">
-                  <Value shown={shown} k={k} />
-                </p>
+                {inside ? null : (
+                  <p className="text-lg font-semibold text-text-primary">
+                    <Value shown={shown} k={k} />
+                  </p>
+                )}
               </div>
             </div>
           );

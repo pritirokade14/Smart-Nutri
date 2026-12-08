@@ -1,5 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -389,5 +395,91 @@ describe("ResultView loading", () => {
     view();
     expect(await screen.findByText(en.common.loading)).toBeTruthy();
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+  });
+
+  it("keeps a page title and content-shaped placeholders, never a status", async () => {
+    fetchMock.mockReturnValue(new Promise(() => {}));
+    view();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: en.result.loading_title,
+      }),
+    ).toBeTruthy();
+    const loading = screen.getByTestId("result-loading");
+    expect(loading.querySelectorAll('[data-testid="skeleton"]').length).toBe(
+      15,
+    );
+    expect(loading.querySelector("[data-verdict]")).toBeNull();
+  });
+});
+
+describe("ResultView layout", () => {
+  it("shows the Who it suits strip under the product name, in API order", async () => {
+    const body = analyzeResponse("sf_biscuit");
+    fetchMock.mockResolvedValue(json(200, body));
+    view();
+    await screen.findAllByTestId("verdict-card");
+    const hero = screen.getByTestId("result-hero");
+    const chips = within(hero).getAllByTestId("suits-chip");
+    expect(chips.map((c) => c.getAttribute("data-verdict"))).toEqual(
+      body.verdicts.map((v) => v.status),
+    );
+    // Each chip jumps to its member's card.
+    const cards = screen.getAllByTestId("verdict-card");
+    chips.forEach((chip, i) => {
+      expect(chip.getAttribute("href")).toBe(`#${cards[i]?.id}`);
+    });
+  });
+
+  it("shows the initial-letter tile when the product has no photo", async () => {
+    const body = structuredClone(analyzeResponse("sf_biscuit"));
+    body.product.image_url = null;
+    fetchMock.mockResolvedValue(json(200, body));
+    view();
+    await screen.findAllByTestId("verdict-card");
+    expect(screen.getByTestId("product-initial").textContent).toBe("S");
+  });
+
+  it("puts I ate this inside each member card's footer", async () => {
+    const body = analyzeResponse("sf_biscuit");
+    fetchMock.mockResolvedValue(json(200, body));
+    view();
+    const cards = await screen.findAllByTestId("verdict-card");
+    for (const card of cards) {
+      const footer = card.querySelector("footer");
+      expect(footer).toBeTruthy();
+      expect(
+        within(footer as HTMLElement).getByTestId("log-meal-cta"),
+      ).toBeTruthy();
+    }
+  });
+
+  it("cards rise in sequence and the badge settles; motion never changes the status", async () => {
+    const body = analyzeResponse("sf_biscuit");
+    fetchMock.mockResolvedValue(json(200, body));
+    view();
+    const cards = await screen.findAllByTestId("verdict-card");
+    cards.forEach((card, i) => {
+      expect(card.className).toContain("motion-rise");
+      expect(card.className).toContain(`[--motion-index:${Math.min(i, 3)}]`);
+      const badge = within(card).getByTestId("verdict-badge");
+      expect(badge.className).toContain("motion-settle");
+      expect(badge.getAttribute("data-verdict")).toBe(body.verdicts[i]?.status);
+    });
+  });
+
+  it("puts the product facts in one panel (sticky on wide screens)", async () => {
+    fetchMock.mockResolvedValue(json(200, analyzeResponse("sf_biscuit")));
+    view();
+    await screen.findAllByTestId("verdict-card");
+    const panel = screen.getByRole("complementary", {
+      name: en.result.facts_label,
+    });
+    expect(panel.className).toContain("lg:sticky");
+    expect(within(panel).getByTestId("grade-tile")).toBeTruthy();
+    expect(within(panel).getByTestId("nutrition-table")).toBeTruthy();
+    expect(within(panel).getByTestId("claims-section")).toBeTruthy();
+    expect(within(panel).queryByTestId("verdict-card")).toBeNull();
   });
 });

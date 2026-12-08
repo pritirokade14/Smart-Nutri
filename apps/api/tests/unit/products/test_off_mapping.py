@@ -229,6 +229,21 @@ def test_low_confidence_allergic_member_is_not_ok():
     ]
 
 
+def test_off_ingredients_are_unverified():
+    """Crowd-sourced lists may be incomplete: never trusted to clear an allergy (rule 3)."""
+    assert prod("biscuit").ingredients_verified is False
+    assert off_to_product({}, confidence=0.9).ingredients_verified is False
+
+
+def test_off_product_never_ok_for_allergic_member_when_nothing_found():
+    v = analyze(prod("biscuit"), [Member(id="m", name="m", age=30, allergens=("sesame",))])
+    verdict = v.verdicts[0]
+    assert verdict.status == Status.UNKNOWN
+    assert ("allergen_ingredients_unverified", Status.UNKNOWN, {"allergen": "sesame"}) in [
+        (r.code, r.severity, dict(r.params)) for r in verdict.reasons
+    ]
+
+
 def test_off_to_info():
     assert off_to_info(load("biscuit")) == ProductInfo(
         barcode="8901000000011",

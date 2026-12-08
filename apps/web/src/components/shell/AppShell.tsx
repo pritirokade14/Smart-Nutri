@@ -6,7 +6,9 @@ import { SiteHeader, SkipLink } from "./SiteHeader";
 
 /**
  * Logged-in frame: top header (logo, language), a sidebar rail on wide
- * screens and a bottom tab bar on small ones. Pages render their own <main>.
+ * screens and a bottom tab bar on small ones. Pages render their own <main>;
+ * every page starts at the left edge of the content column (the same edge
+ * as the footer), so wide screens read as one aligned column.
  */
 export function AppShell({
   locale,
@@ -28,10 +30,10 @@ export function AppShell({
         <div
           id="content"
           tabIndex={-1}
-          className="min-w-0 flex-1 pt-5 pb-32 outline-none md:pt-8 md:pb-16"
+          className="min-w-0 flex-1 pt-5 pb-32 outline-none md:pt-8 md:pb-16 [&>main]:mx-0"
         >
           {children}
-          <footer className="mx-auto mt-12 w-full max-w-2xl border-t border-border-default pt-4">
+          <footer className="mt-12 w-full border-t border-border-default pt-4">
             <nav aria-label={tf("links_label")}>
               <LegalLinks locale={locale} />
             </nav>

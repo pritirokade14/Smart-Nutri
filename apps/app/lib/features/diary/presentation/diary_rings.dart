@@ -196,6 +196,7 @@ Widget _valueWidget(
   RingNutrient n,
   RingValue v, {
   TextStyle? style,
+  bool center = false,
 }) {
   final l10n = AppLocalizations.of(context);
   final c = SnColors.of(context);
@@ -220,10 +221,15 @@ Widget _valueWidget(
     RingRemaining(:final value) => Text(
       _valueText(l10n, n, v),
       key: value < 0 ? DiaryRings.overKey(n) : null,
+      textAlign: center ? TextAlign.center : null,
       // Over is neutral: the same text colour, never a verdict colour.
       style: style?.copyWith(color: c.textPrimary),
     ),
-    RingEaten() => Text(_valueText(l10n, n, v), style: style),
+    RingEaten() => Text(
+      _valueText(l10n, n, v),
+      style: style,
+      textAlign: center ? TextAlign.center : null,
+    ),
     _ => const SizedBox.shrink(),
   };
 }
@@ -243,35 +249,51 @@ class _EnergyRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = SnColors.of(context);
     final theme = Theme.of(context);
+    final noMotion = MediaQuery.disableAnimationsOf(context);
     return Row(
       key: DiaryRings.ringKey(RingNutrient.energy),
       children: [
         SizedBox(
-          width: 96,
-          height: 96,
-          child: CircularProgressIndicator(
-            value: fill ?? 0,
-            strokeWidth: 10,
-            color: c.brand,
-            backgroundColor: c.muted,
-          ),
-        ),
-        const SizedBox(width: SnTokens.space4),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          width: 120,
+          height: 120,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              Text(label, style: theme.textTheme.titleSmall),
-              const SizedBox(height: SnTokens.space1),
-              _valueWidget(
-                context,
-                RingNutrient.energy,
-                value,
-                style: theme.textTheme.titleLarge,
+              Positioned.fill(
+                // The fill animates from empty to the API's progress; with
+                // animations off it is drawn at once.
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: fill ?? 0),
+                  duration: noMotion
+                      ? Duration.zero
+                      : const Duration(milliseconds: 700),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, v, _) => CircularProgressIndicator(
+                    value: v,
+                    strokeWidth: 10,
+                    color: c.brand,
+                    backgroundColor: c.muted,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(SnTokens.space4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _valueWidget(
+                    context,
+                    RingNutrient.energy,
+                    value,
+                    style: theme.textTheme.titleMedium,
+                    center: true,
+                  ),
+                ),
               ),
             ],
           ),
         ),
+        const SizedBox(width: SnTokens.space4),
+        Expanded(child: Text(label, style: theme.textTheme.titleSmall)),
       ],
     );
   }

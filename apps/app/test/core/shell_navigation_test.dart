@@ -102,7 +102,7 @@ void main() {
       en.navScan,
       en.navDiary,
       en.navFamily,
-      en.navProfile,
+      en.navYouAndMore,
     ]) {
       expect(_nav(label), findsOneWidget, reason: label);
     }
@@ -131,12 +131,17 @@ void main() {
     expect(find.text(en.membersAdd), findsOneWidget);
     expect(_selected(t), 3);
 
-    await t.tap(_nav(en.navProfile));
+    await t.tap(_nav(en.navYouAndMore));
     await t.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
-    expect(find.text(en.profilePrivacyTitle), findsOneWidget);
+    expect(find.byKey(ProfileScreen.consentsKey), findsOneWidget);
+    expect(_selected(t), 4);
+    await t.tap(find.byKey(ProfileScreen.consentsKey));
+    await t.pumpAndSettle();
     expect(find.text(en.consentHealthDataTitle), findsOneWidget);
     expect(_selected(t), 4);
+    await t.pageBack();
+    await t.pumpAndSettle();
 
     await t.tap(_nav(en.navHome));
     await t.pumpAndSettle();
@@ -161,29 +166,60 @@ void main() {
     expect(_selected(t), 2);
   });
 
+  testWidgets('Android back on another tab goes to Home; Home lets it exit', (
+    t,
+  ) async {
+    await _pump(t);
+    await t.tap(_nav(en.navFamily));
+    await t.pumpAndSettle();
+    expect(find.byType(MembersListScreen), findsOneWidget);
+
+    // The system back button: handled (not exiting) and back on Home.
+    final handled = await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(handled, isTrue);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(_selected(t), 0);
+
+    // On Home the shell no longer blocks the pop: the app may close.
+    final route = ModalRoute.of(t.element(find.byType(AppShell)))!;
+    expect(route.popDisposition, isNot(RoutePopDisposition.doNotPop));
+  });
+
+  testWidgets('large text shows only the selected tab label', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pump(t);
+    expect(
+      t.widget<NavigationBar>(find.byType(NavigationBar)).labelBehavior,
+      NavigationDestinationLabelBehavior.onlyShowSelected,
+    );
+  });
+
   testWidgets('home action cards open the scanner and label capture', (
     t,
   ) async {
     await _pump(t);
-    expect(find.text(en.homeLabelTitle), findsOneWidget);
-    await t.tap(find.text(en.homeLabelTitle));
+    expect(find.text(en.homeHeroTitle), findsOneWidget);
+    expect(t.getSize(find.byKey(HomeScreen.scanKey)).height, 48);
+    expect(t.getSize(find.byKey(HomeScreen.labelKey)).height, 48);
+    await t.tap(find.byKey(HomeScreen.labelKey));
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.byType(LabelCaptureScreen), findsOneWidget);
   });
 
-  testWidgets('home shows the recent-scans empty state and the disclaimer', (
-    t,
-  ) async {
+  testWidgets('home hides recent scans (no API list) and shows the '
+      'disclaimer', (t) async {
     await _pump(t);
-    expect(find.text(en.homeRecentTitle), findsOneWidget);
-    expect(find.text(en.homeRecentEmptyTitle), findsOneWidget);
+    expect(find.text(en.homeRecentTitle), findsNothing);
+    expect(find.text(en.homeRecentEmptyTitle), findsNothing);
     expect(find.text(en.commonDisclaimer), findsOneWidget);
   });
 
   testWidgets('sign out from Profile returns to sign-in', (t) async {
     await _pump(t);
-    await t.tap(_nav(en.navProfile));
+    await t.tap(_nav(en.navYouAndMore));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(
       find.text(en.authSignOut),

@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../shared/widgets/section_header.dart';
-import '../../../../shared/widgets/states.dart';
 import '../../../members/presentation/members_providers.dart';
 import '../../../modes/mode_layouts.dart';
 import '../../../modes/mode_providers.dart';
@@ -78,35 +76,11 @@ class HomeCards extends ConsumerWidget {
       'family_strip' => const FamilyStripCard(),
       'weekly_family' => const WeeklyFamilyCard(),
       'custom_alerts_setup' => const CustomAlertsSetupCard(),
-      'recent_scans' => const RecentScansSection(),
+      // The API keeps no list of past scans (and a stored verdict could be
+      // stale once a member changes), so the card stays hidden until it
+      // does.
+      'recent_scans' => const SizedBox.shrink(),
       _ => const SizedBox.shrink(),
     };
-  }
-}
-
-/// The recent-scans list (always last). There is no stored recent list yet,
-/// so it shows its empty state, as before.
-class RecentScansSection extends StatelessWidget {
-  const RecentScansSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionHeader(
-          title: l10n.homeRecentTitle,
-          icon: Icons.receipt_long_rounded,
-        ),
-        Card(
-          child: EmptyState(
-            icon: Icons.shopping_basket_outlined,
-            title: l10n.homeRecentEmptyTitle,
-            body: l10n.homeRecentEmptyBody,
-          ),
-        ),
-      ],
-    );
   }
 }

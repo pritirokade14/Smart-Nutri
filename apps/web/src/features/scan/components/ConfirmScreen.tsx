@@ -175,7 +175,7 @@ function DraftStep({
 
   return (
     <main className={pageClass}>
-      <ScanExits barcode={code} />
+      {scanId !== null ? <ScanExits barcode={code} /> : null}
       {body}
     </main>
   );
