@@ -2157,6 +2157,47 @@ class AppLocalizationsHi extends AppLocalizations {
   String get landingHowTitle => 'यह कैसे काम करता है';
 
   @override
+  String get landingKitchenBackdropAlt =>
+      'सुबह की रोशनी में रसोई का लकड़ी का काउंटर';
+
+  @override
+  String get landingKitchenBody =>
+      'मसालों के पाउच, आटा, शाम की चाय के साथ के स्नैक्स। SmartNutri भारतीय रसोई के रोज़मर्रा के पैक पढ़ता है।';
+
+  @override
+  String get landingKitchenCredit =>
+      'NessBid के पैक Shree Babaji Foods की अनुमति से दिखाए गए हैं। पैक का डिज़ाइन वैसा ही है जैसा ब्रांड ने प्रकाशित किया है; SmartNutri ने इनका विश्लेषण नहीं किया है।';
+
+  @override
+  String get landingKitchenListLabel => 'रसोई के काउंटर पर रखे पैक';
+
+  @override
+  String get landingKitchenPackAltBlackPepper =>
+      'NessBid काली मिर्च पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltCardamom => 'NessBid इलायची पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltCinnamon => 'NessBid दालचीनी पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltClove => 'NessBid लौंग पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltCumin => 'NessBid जीरा पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltDryGinger => 'NessBid सोंठ पाउडर का पैक';
+
+  @override
+  String get landingKitchenPackAltKashmiriChilli =>
+      'NessBid कश्मीरी लाल मिर्च पाउडर का पैक';
+
+  @override
+  String get landingKitchenTitle => 'भारतीय रसोई के पैक के लिए बना।';
+
+  @override
   String get landingMetaDescription =>
       'पैकेटबंद खाना स्कैन करें और देखें कि यह आपके परिवार के हर सदस्य के लिए ठीक है या नहीं, कारणों के साथ। यह जानकारी है, चिकित्सकीय सलाह नहीं।';
 

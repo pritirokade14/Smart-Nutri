@@ -2159,6 +2159,47 @@ class AppLocalizationsMr extends AppLocalizations {
   String get landingHowTitle => 'हे कसे काम करते';
 
   @override
+  String get landingKitchenBackdropAlt =>
+      'सकाळच्या उजेडातील स्वयंपाकघरातील लाकडी काउंटर';
+
+  @override
+  String get landingKitchenBody =>
+      'मसाल्यांची पाकिटे, पीठ, संध्याकाळच्या चहासोबतचा खाऊ. SmartNutri भारतीय स्वयंपाकघरातील रोजचे पॅक वाचते.';
+
+  @override
+  String get landingKitchenCredit =>
+      'NessBid चे पॅक Shree Babaji Foods यांच्या परवानगीने दाखवले आहेत. पॅकचे डिझाइन ब्रँडने प्रकाशित केल्याप्रमाणेच आहे; SmartNutri ने त्यांचे विश्लेषण केलेले नाही.';
+
+  @override
+  String get landingKitchenListLabel => 'स्वयंपाकघरातील काउंटरवर ठेवलेले पॅक';
+
+  @override
+  String get landingKitchenPackAltBlackPepper =>
+      'NessBid काळी मिरी पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltCardamom => 'NessBid वेलची पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltCinnamon => 'NessBid दालचिनी पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltClove => 'NessBid लवंग पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltCumin => 'NessBid जिरे पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltDryGinger => 'NessBid सुंठ पावडरचे पॅक';
+
+  @override
+  String get landingKitchenPackAltKashmiriChilli =>
+      'NessBid काश्मिरी लाल मिरची पावडरचे पॅक';
+
+  @override
+  String get landingKitchenTitle => 'भारतीय स्वयंपाकघरातील पॅकसाठी बनवलेले.';
+
+  @override
   String get landingMetaDescription =>
       'पॅकबंद अन्न स्कॅन करा आणि ते तुमच्या कुटुंबातील प्रत्येक सदस्यासाठी योग्य आहे का ते कारणांसह पाहा. ही माहिती आहे, वैद्यकीय सल्ला नाही.';
 

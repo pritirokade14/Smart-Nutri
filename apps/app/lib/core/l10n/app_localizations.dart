@@ -3843,6 +3843,78 @@ abstract class AppLocalizations {
   /// **'How it works'**
   String get landingHowTitle;
 
+  /// No description provided for @landingKitchenBackdropAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'A wooden kitchen counter in morning light'**
+  String get landingKitchenBackdropAlt;
+
+  /// No description provided for @landingKitchenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.'**
+  String get landingKitchenBody;
+
+  /// No description provided for @landingKitchenCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.'**
+  String get landingKitchenCredit;
+
+  /// No description provided for @landingKitchenListLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs on a kitchen counter'**
+  String get landingKitchenListLabel;
+
+  /// No description provided for @landingKitchenPackAltBlackPepper.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Black Pepper Powder pack'**
+  String get landingKitchenPackAltBlackPepper;
+
+  /// No description provided for @landingKitchenPackAltCardamom.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cardamom Powder pack'**
+  String get landingKitchenPackAltCardamom;
+
+  /// No description provided for @landingKitchenPackAltCinnamon.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cinnamon Powder pack'**
+  String get landingKitchenPackAltCinnamon;
+
+  /// No description provided for @landingKitchenPackAltClove.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Clove Powder pack'**
+  String get landingKitchenPackAltClove;
+
+  /// No description provided for @landingKitchenPackAltCumin.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Cumin Powder pack'**
+  String get landingKitchenPackAltCumin;
+
+  /// No description provided for @landingKitchenPackAltDryGinger.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Dry Ginger Powder pack'**
+  String get landingKitchenPackAltDryGinger;
+
+  /// No description provided for @landingKitchenPackAltKashmiriChilli.
+  ///
+  /// In en, this message translates to:
+  /// **'NessBid Kashmiri Red Chilli Powder pack'**
+  String get landingKitchenPackAltKashmiriChilli;
+
+  /// No description provided for @landingKitchenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for the packs in an Indian kitchen.'**
+  String get landingKitchenTitle;
+
   /// No description provided for @landingMetaDescription.
   ///
   /// In en, this message translates to:

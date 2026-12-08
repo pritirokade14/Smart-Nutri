@@ -2153,6 +2153,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingHowTitle => 'How it works';
 
   @override
+  String get landingKitchenBackdropAlt =>
+      'A wooden kitchen counter in morning light';
+
+  @override
+  String get landingKitchenBody =>
+      'Masala pouches, flour, snacks for the evening chai. SmartNutri reads the everyday packs in an Indian kitchen.';
+
+  @override
+  String get landingKitchenCredit =>
+      'NessBid packs shown with permission of Shree Babaji Foods. Pack artwork as published by the brand; not analysed by SmartNutri.';
+
+  @override
+  String get landingKitchenListLabel => 'Packs on a kitchen counter';
+
+  @override
+  String get landingKitchenPackAltBlackPepper =>
+      'NessBid Black Pepper Powder pack';
+
+  @override
+  String get landingKitchenPackAltCardamom => 'NessBid Cardamom Powder pack';
+
+  @override
+  String get landingKitchenPackAltCinnamon => 'NessBid Cinnamon Powder pack';
+
+  @override
+  String get landingKitchenPackAltClove => 'NessBid Clove Powder pack';
+
+  @override
+  String get landingKitchenPackAltCumin => 'NessBid Cumin Powder pack';
+
+  @override
+  String get landingKitchenPackAltDryGinger => 'NessBid Dry Ginger Powder pack';
+
+  @override
+  String get landingKitchenPackAltKashmiriChilli =>
+      'NessBid Kashmiri Red Chilli Powder pack';
+
+  @override
+  String get landingKitchenTitle => 'Made for the packs in an Indian kitchen.';
+
+  @override
   String get landingMetaDescription =>
       'Scan a packaged food and see whether it suits each member of your family, with the reasons. Information, not medical advice.';
 
