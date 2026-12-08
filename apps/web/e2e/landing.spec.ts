@@ -157,8 +157,13 @@ test("the NessBid packs load in the kitchen section, credited, with no verdict n
   ).toHaveCount(0);
   // Nor in the sections just before and after it.
   const neighbours = await section.evaluate((el) => {
-    const count = (n: Element | null) =>
-      n
+    // A pinned section (GSAP ScrollTrigger) is wrapped in a div.pin-spacer once the
+    // motion script runs, so look through that wrapper to the section itself.
+    const unwrap = (n: Element | null) =>
+      n?.classList.contains("pin-spacer") ? n.firstElementChild : n;
+    const count = (raw: Element | null) => {
+      const n = unwrap(raw);
+      return n
         ? {
             tag: n.tagName,
             judged: n.matches("[data-verdict], [data-claim-verdict]")
@@ -167,6 +172,7 @@ test("the NessBid packs load in the kitchen section, credited, with no verdict n
                   .length,
           }
         : null;
+    };
     return [count(el.previousElementSibling), count(el.nextElementSibling)];
   });
   expect(neighbours.map((n) => n?.tag)).toEqual(["SECTION", "SECTION"]);
