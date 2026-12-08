@@ -72,3 +72,31 @@ describe("accent tokens are decorative only", () => {
     });
   }
 });
+
+// The landing page has its own Forest variables (--lp-acc, --lp-soft are green).
+// Its example verdicts sit in the demo person cards, the claim cards and the
+// hero answer card, so those parts must stay neutral too.
+describe("landing verdict parts never use the green accent", () => {
+  const LP_GREEN =
+    /lp-acc|lp-soft|brand-(?:primary|strong|soft|on)\b|--color-brand/;
+  for (const f of [
+    "features/landing/components/Demo.tsx",
+    "features/landing/components/Hero.tsx",
+    "features/landing/components/StatusPill.tsx",
+  ]) {
+    it(f, () => expect(read(f)).not.toMatch(LP_GREEN));
+  }
+
+  it("landing.css keeps verdict cards and focus rings neutral", () => {
+    const css = read("features/landing/landing.css");
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const guarded = /\.lp-flip|\.lp-ccard|\.lp-claim-line|:focus-visible/;
+    const hits = rules
+      .filter(([, sel]) => guarded.test(sel))
+      .filter(([, , body]) => /--lp-acc|--lp-soft/.test(body))
+      .map(([, sel]) => sel.trim());
+    expect(hits).toEqual([]);
+    // The check really sees these rules.
+    expect(rules.some(([, sel]) => /\.lp-flip-back/.test(sel))).toBe(true);
+  });
+});

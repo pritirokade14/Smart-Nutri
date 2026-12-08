@@ -37,8 +37,10 @@
   .lp-px {
     padding-inline: var(--lp-px);
   }
+  /* Ink, not the green accent: demo person cards hold verdicts (see
+     tests/components/no-brand-near-verdicts.test.ts). */
   .lp :focus-visible {
-    outline: 3px solid var(--lp-acc);
+    outline: 3px solid var(--lp-ink);
     outline-offset: 3px;
   }
   .lp-h2 {
