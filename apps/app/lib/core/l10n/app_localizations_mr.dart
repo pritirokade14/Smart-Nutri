@@ -1902,7 +1902,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get landingDemoPersonDetailAlertChild =>
-      '9 वर्षांचे मूल, जास्तीची साखर आणि कृत्रिम गोडवा टाळणारे';
+      '9 वर्षांचे मूल, वरून घातलेली साखर आणि कृत्रिम गोडवा टाळणारे';
 
   @override
   String get landingDemoPersonDetailBpParent =>
@@ -2006,7 +2006,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get landingGoalsPanelAllergyDiet =>
-      'ॲलर्जन दाखवते आणि शाकाहारी, वीगन आणि जैन तपासते. घटक वाचता आले नाहीत, तर आम्ही तसे सांगतो. कधीही ठीक म्हणत नाही.';
+      'ॲलर्जन दाखवते आणि शाकाहारी, वीगन आणि जैन तपासते. घटक वाचता आले नाहीत, तर आम्ही तसे सांगतो, आणि अशा वेळी कधीही ठीक म्हणत नाही.';
 
   @override
   String get landingGoalsPanelEatBetter =>
@@ -2034,7 +2034,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get landingHeroAnswerNote =>
-      'उदाहरण उत्पादन, ॲपमधील त्याच नियमांनी तपासलेले.';
+      'उदाहरण उत्पादन आणि उदाहरण व्यक्ती, ॲपमधील त्याच नियमांनी तपासलेले.';
 
   @override
   String get landingHeroAnswerTitle => 'एक पाकीट. तीन उत्तरे.';
@@ -2187,14 +2187,14 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get landingTrustBody =>
-      'प्रत्येक उत्तर प्रकाशित पोषण नियमांतून येते. AI फक्त कारण सोप्या शब्दांत सांगते. ते उत्तर कधीही बदलू शकत नाही.';
+      'प्रत्येक उत्तर आम्ही प्रकाशित करत असलेल्या पोषण नियमांतून येते (पाहा: आम्ही स्कोर कसा देतो). AI फक्त कारण सोप्या शब्दांत सांगते. ते उत्तर कधीही बदलू शकत नाही.';
 
   @override
   String get landingTrustIndiaBody =>
-      'तुमच्या प्रोफाइल मुंबईत ठेवल्या जातात. एखादे AI मॉडेल आरोग्याची माहिती पाहते, तेव्हा ते भारतात चालते आणि नावे काढून टाकली जातात.';
+      'आम्ही तुमच्या प्रोफाइल आणि आरोग्य डेटा मुंबई, भारत येथे ठेवतो. आरोग्याची माहिती पाहणारी AI मॉडेल भारतात प्रोसेस होतात, आणि पाठवण्यापूर्वी आम्ही नावे काढून टाकतो. क्रॅश रिपोर्ट आणि ॲनालिटिक्सना आरोग्य डेटा कधीही मिळत नाही.';
 
   @override
-  String get landingTrustIndiaTitle => 'तुमचा आरोग्य डेटा भारतातच राहतो';
+  String get landingTrustIndiaTitle => 'तुमचा आरोग्य डेटा भारतात ठेवला जातो';
 
   @override
   String get landingTrustRulesLink => 'आम्ही स्कोर कसा देतो ते वाचा';
@@ -2207,7 +2207,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String landingTrustUnknownBody(String unknown) {
-    return 'घटक स्पष्ट वाचता आले नाहीत, तर उत्तर “$unknown” असते, कधीही ठीक नाही. अंदाजावर कोणत्याही ॲलर्जीला ठीक म्हटले जात नाही.';
+    return 'एखाद्या ॲलर्जी किंवा आहार तपासणीसाठी घटक लागत असतील आणि ते स्पष्ट वाचता आले नाहीत, तर उत्तर “$unknown” असते, कधीही ठीक नाही. अंदाजावर कोणत्याही ॲलर्जीला ठीक म्हटले जात नाही.';
   }
 
   @override

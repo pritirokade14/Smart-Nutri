@@ -701,7 +701,7 @@
         "salt_note": "{value} g per 100 g"
       },
       "answer_title": "One pack. Three answers.",
-      "answer_note": "Example product, checked by the same rules as the app.",
+      "answer_note": "Example product and example people, checked by the same rules as the app.",
       "goal": {
         "diabetic_adult": "Blood sugar",
         "bp_parent": "Blood pressure",
@@ -785,7 +785,7 @@
         "family": "Add children, parents or grandparents. Each person gets their own answer for the same product.",
         "weight_loss": "See calories, sugar and protein, and keep a food diary in katori and roti.",
         "gym": "Protein per serving, per 100 g and per 100 kcal, with protein claims checked against the label.",
-        "allergy_diet": "Flags allergens and checks vegetarian, vegan and Jain. If we can't read the ingredients, we say so. Never OK.",
+        "allergy_diet": "Flags allergens and checks vegetarian, vegan and Jain. If we can't read the ingredients, we say so, and in that case it's never OK.",
         "eat_better": "Compare products and understand the label, line by line."
       },
       "alt": {
@@ -803,13 +803,13 @@
     "trust": {
       "title_1": "Rules decide.",
       "title_2": "AI only explains.",
-      "body": "Every answer comes from published nutrition rules. AI only puts the reason into plain words. It can never change the answer.",
+      "body": "Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.",
       "unknown_title": "Unknown is not safe",
-      "unknown_body": "If we can't read the ingredients clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.",
+      "unknown_body": "If an allergy or diet check needs the ingredients and we can't read them clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.",
       "advice_title": "Information, not medical advice",
       "advice_body": "SmartNutri helps you read labels. It doesn't diagnose or treat anything. Ask your doctor or dietitian about your diet.",
-      "india_title": "Your health data stays in India",
-      "india_body": "Your profiles are stored in Mumbai. When an AI model sees health details, it runs in India, with names removed.",
+      "india_title": "Your health data is stored in India",
+      "india_body": "We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.",
       "rules_link": "Read how we score"
     },
     "cta": {

@@ -2000,7 +2000,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingGoalsPanelAllergyDiet =>
-      'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so. Never OK.';
+      'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so, and in that case it\'s never OK.';
 
   @override
   String get landingGoalsPanelEatBetter =>
@@ -2027,7 +2027,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingHeroAnswerNote =>
-      'Example product, checked by the same rules as the app.';
+      'Example product and example people, checked by the same rules as the app.';
 
   @override
   String get landingHeroAnswerTitle => 'One pack. Three answers.';
@@ -2181,14 +2181,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingTrustBody =>
-      'Every answer comes from published nutrition rules. AI only puts the reason into plain words. It can never change the answer.';
+      'Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.';
 
   @override
   String get landingTrustIndiaBody =>
-      'Your profiles are stored in Mumbai. When an AI model sees health details, it runs in India, with names removed.';
+      'We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.';
 
   @override
-  String get landingTrustIndiaTitle => 'Your health data stays in India';
+  String get landingTrustIndiaTitle => 'Your health data is stored in India';
 
   @override
   String get landingTrustRulesLink => 'Read how we score';
@@ -2201,7 +2201,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String landingTrustUnknownBody(String unknown) {
-    return 'If we can\'t read the ingredients clearly, the answer is “$unknown”, never OK. An allergy never gets an OK on a guess.';
+    return 'If an allergy or diet check needs the ingredients and we can\'t read them clearly, the answer is “$unknown”, never OK. An allergy never gets an OK on a guess.';
   }
 
   @override

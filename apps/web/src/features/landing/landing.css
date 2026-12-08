@@ -417,8 +417,9 @@
   .lp-demo[data-product="cola"] {
     --tint: color-mix(in srgb, var(--lp-ink) 8%, var(--lp-page));
   }
+  /* Not green: the tint sits behind the example verdicts. */
   .lp-demo[data-product="curd"] {
-    --tint: var(--lp-soft);
+    --tint: color-mix(in srgb, var(--lp-line) 55%, var(--lp-page));
   }
   .lp-demo-grid {
     display: grid;
@@ -554,8 +555,10 @@
     transform-style: preserve-3d;
     transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  /* Neutral frames only: these cards carry verdicts, so no brand green
+     around or behind them. */
   .lp-flip:hover .lp-flip-front {
-    border-color: var(--lp-acc);
+    border-color: var(--lp-ink);
   }
   .lp-flip.is-flipped .lp-flip-inner {
     transform: rotateY(180deg);
@@ -578,8 +581,8 @@
   .lp-flip-back {
     position: absolute;
     inset: 0;
-    border-color: var(--lp-acc);
-    background: color-mix(in srgb, var(--lp-soft) 70%, var(--lp-card));
+    border-color: var(--lp-ink);
+    background: var(--lp-card);
     transform: rotateY(180deg);
   }
   .lp-why-list {
@@ -633,9 +636,11 @@
   .lp-step-2 {
     background: var(--lp-card);
   }
+  /* Neutral: its text names the four statuses. */
   .lp-step-3 {
-    background: var(--lp-acc);
-    color: var(--lp-on);
+    border: 1px solid var(--lp-line);
+    background: var(--lp-page);
+    color: var(--lp-ink);
   }
   .lp-step-img {
     width: 100%;
@@ -728,9 +733,6 @@
   }
   .lp-ccard-2 {
     margin-top: 3.5rem;
-  }
-  .lp-ccard-3 {
-    background: var(--lp-soft);
   }
   .lp-ccard-img {
     display: block;

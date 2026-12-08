@@ -3589,7 +3589,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingGoalsPanelAllergyDiet.
   ///
   /// In en, this message translates to:
-  /// **'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so. Never OK.'**
+  /// **'Flags allergens and checks vegetarian, vegan and Jain. If we can\'t read the ingredients, we say so, and in that case it\'s never OK.'**
   String get landingGoalsPanelAllergyDiet;
 
   /// No description provided for @landingGoalsPanelEatBetter.
@@ -3631,7 +3631,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingHeroAnswerNote.
   ///
   /// In en, this message translates to:
-  /// **'Example product, checked by the same rules as the app.'**
+  /// **'Example product and example people, checked by the same rules as the app.'**
   String get landingHeroAnswerNote;
 
   /// No description provided for @landingHeroAnswerTitle.
@@ -3894,19 +3894,19 @@ abstract class AppLocalizations {
   /// No description provided for @landingTrustBody.
   ///
   /// In en, this message translates to:
-  /// **'Every answer comes from published nutrition rules. AI only puts the reason into plain words. It can never change the answer.'**
+  /// **'Every answer comes from nutrition rules we publish (see How we score). AI only puts the reason into plain words. It can never change the answer.'**
   String get landingTrustBody;
 
   /// No description provided for @landingTrustIndiaBody.
   ///
   /// In en, this message translates to:
-  /// **'Your profiles are stored in Mumbai. When an AI model sees health details, it runs in India, with names removed.'**
+  /// **'We store your profiles and health data in Mumbai, India. AI models that see health details are processed in India, and we remove names before sending. Crash reports and analytics never receive health data.'**
   String get landingTrustIndiaBody;
 
   /// No description provided for @landingTrustIndiaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your health data stays in India'**
+  /// **'Your health data is stored in India'**
   String get landingTrustIndiaTitle;
 
   /// No description provided for @landingTrustRulesLink.
@@ -3930,7 +3930,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingTrustUnknownBody.
   ///
   /// In en, this message translates to:
-  /// **'If we can\'t read the ingredients clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.'**
+  /// **'If an allergy or diet check needs the ingredients and we can\'t read them clearly, the answer is “{unknown}”, never OK. An allergy never gets an OK on a guess.'**
   String landingTrustUnknownBody(String unknown);
 
   /// No description provided for @landingTrustUnknownTitle.

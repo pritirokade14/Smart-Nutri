@@ -2004,7 +2004,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get landingGoalsPanelAllergyDiet =>
-      'एलर्जन चिह्नित करता है और शाकाहारी, वीगन और जैन जाँचता है। अगर हम सामग्री नहीं पढ़ पाते, तो साफ़ बताते हैं। कभी ठीक नहीं कहते।';
+      'एलर्जन चिह्नित करता है और शाकाहारी, वीगन और जैन जाँचता है। अगर हम सामग्री नहीं पढ़ पाते, तो साफ़ बताते हैं, और उस स्थिति में कभी ठीक नहीं कहते।';
 
   @override
   String get landingGoalsPanelEatBetter =>
@@ -2031,7 +2031,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get landingHeroAnswerNote =>
-      'उदाहरण उत्पाद, ऐप वाले नियमों से ही जाँचा गया।';
+      'उदाहरण उत्पाद और उदाहरण लोग, ऐप वाले नियमों से ही जाँचे गए।';
 
   @override
   String get landingHeroAnswerTitle => 'एक पैकेट। तीन जवाब।';
@@ -2185,14 +2185,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get landingTrustBody =>
-      'हर जवाब प्रकाशित पोषण नियमों से आता है। AI सिर्फ़ कारण को सरल शब्दों में बताता है। वह जवाब कभी नहीं बदल सकता।';
+      'हर जवाब उन पोषण नियमों से आता है जिन्हें हम प्रकाशित करते हैं (देखें: हम स्कोर कैसे देते हैं)। AI सिर्फ़ कारण को सरल शब्दों में बताता है। वह जवाब कभी नहीं बदल सकता।';
 
   @override
   String get landingTrustIndiaBody =>
-      'आपकी प्रोफ़ाइल मुंबई में रखी जाती हैं। जब कोई AI मॉडल स्वास्थ्य जानकारी देखता है, तो वह भारत में चलता है और नाम हटा दिए जाते हैं।';
+      'हम आपकी प्रोफ़ाइल और स्वास्थ्य डेटा मुंबई, भारत में रखते हैं। जो AI मॉडल स्वास्थ्य जानकारी देखते हैं, वे भारत में प्रोसेस होते हैं, और भेजने से पहले हम नाम हटा देते हैं। क्रैश रिपोर्ट और एनालिटिक्स को कभी स्वास्थ्य डेटा नहीं मिलता।';
 
   @override
-  String get landingTrustIndiaTitle => 'आपका स्वास्थ्य डेटा भारत में रहता है';
+  String get landingTrustIndiaTitle =>
+      'आपका स्वास्थ्य डेटा भारत में रखा जाता है';
 
   @override
   String get landingTrustRulesLink => 'पढ़ें कि हम स्कोर कैसे देते हैं';
@@ -2205,11 +2206,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String landingTrustUnknownBody(String unknown) {
-    return 'अगर हम सामग्री साफ़ नहीं पढ़ पाते, तो जवाब “$unknown” होता है, कभी ठीक नहीं। अंदाज़े पर किसी एलर्जी को कभी ठीक नहीं कहा जाता।';
+    return 'अगर किसी एलर्जी या डाइट जाँच के लिए सामग्री चाहिए और हम उसे साफ़ नहीं पढ़ पाते, तो जवाब “$unknown” होता है, कभी ठीक नहीं। अंदाज़े पर किसी एलर्जी को कभी ठीक नहीं कहा जाता।';
   }
 
   @override
-  String get landingTrustUnknownTitle => 'अनजान का मतलब सुरक्षित नहीं';
+  String get landingTrustUnknownTitle => 'अज्ञात का मतलब सुरक्षित नहीं';
 
   @override
   String get languageEn => 'English';

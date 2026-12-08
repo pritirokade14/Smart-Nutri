@@ -38,9 +38,10 @@
 /* Dark palette: the same semantic names, pointed at the generated
    color.dark.* tokens. Grade tiles keep their colours (Nutri-Score).
    The landing page (.lp) is a designed light page with its own deep
-   section, so the document stays light while it is shown. */
+   section, so the document (and its example verdict colours) stays light
+   while it is shown. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.lp)) {
     color-scheme: dark;
     --color-brand-primary: var(--color-dark-brand-primary);
     --color-brand-strong: var(--color-dark-brand-strong);
@@ -227,13 +228,6 @@
 
 /* "Forest" (landing v3, public layout only): the palette itself lives in
    src/app/forest.css, imported by the public layout. */
-
-/* The landing page is designed light-only: keep native controls light too. */
-@media (prefers-color-scheme: dark) {
-  :root:has(.lp) {
-    color-scheme: light;
-  }
-}
 
 /* Shared shell components (language switcher, disclaimer, links) pick up the
    palette through the token names they already use. */

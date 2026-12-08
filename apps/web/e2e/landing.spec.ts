@@ -146,3 +146,99 @@ test("on a phone the demo still switches products", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
   expect(problems).toEqual([]);
 });
+
+test.describe("dark OS setting", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("the landing page keeps the light verdict colours, and verdict text has at least 4.5:1 contrast", async ({
+    page,
+  }) => {
+    const problems = watch(page);
+    await page.goto("/en");
+    await expect(page.locator(".lp")).toBeAttached();
+    const okInDark = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-verdict-ok")
+        .trim(),
+    );
+    expect(okInDark).not.toBe("");
+
+    // Every text drawn in a verdict colour, against what is behind it
+    // (backgrounds composited up to the first opaque one).
+    const results = await page.evaluate(() => {
+      type Rgba = [number, number, number, number];
+      type Rgb = [number, number, number];
+      const rgba = (s: string): Rgba => {
+        const n = s.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
+        const k = s.startsWith("color(") ? 255 : 1;
+        return [(n[0] ?? 0) * k, (n[1] ?? 0) * k, (n[2] ?? 0) * k, n[3] ?? 1];
+      };
+      const over = (top: Rgba, under: Rgb): Rgb => [
+        top[0] * top[3] + under[0] * (1 - top[3]),
+        top[1] * top[3] + under[1] * (1 - top[3]),
+        top[2] * top[3] + under[2] * (1 - top[3]),
+      ];
+      const backdrop = (el: Element): Rgb => {
+        const layers: Rgba[] = [];
+        for (let e: Element | null = el; e; e = e.parentElement) {
+          const c = rgba(getComputedStyle(e).backgroundColor);
+          if (c[3] > 0) layers.push(c);
+          if (c[3] >= 1) break;
+        }
+        let base: Rgb = [255, 255, 255];
+        for (const l of layers.reverse()) base = over(l, base);
+        return base;
+      };
+      const lum = ([r, g, b]: Rgb) => {
+        const f = (v: number) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const out: { verdict: string; text: string; ratio: number }[] = [];
+      for (const el of document.querySelectorAll(".lp [data-verdict]")) {
+        const ownText = [...el.childNodes].some(
+          (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+        );
+        const textEl = ownText ? el : el.querySelector("span:last-child");
+        const text = textEl?.textContent?.trim();
+        if (!textEl || !text) continue;
+        // Only text drawn in the verdict colour.
+        const probe = document.createElement("span");
+        probe.style.color = "var(--verdict-color)";
+        el.append(probe);
+        const verdictColour = getComputedStyle(probe).color;
+        probe.remove();
+        const fg = getComputedStyle(textEl).color;
+        if (fg !== verdictColour) continue;
+        const bg = backdrop(textEl);
+        const [a, b] = [lum(over(rgba(fg), bg)), lum(bg)].sort((x, y) => y - x);
+        out.push({
+          verdict: el.getAttribute("data-verdict") ?? "",
+          text,
+          ratio: ((a ?? 0) + 0.05) / ((b ?? 0) + 0.05),
+        });
+      }
+      return out;
+    });
+    expect(results.length).toBeGreaterThan(5);
+    for (const r of results) {
+      expect(
+        r.ratio,
+        `${r.verdict} "${r.text}" contrast ${r.ratio.toFixed(2)}`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+
+    // The same verdict green as with a light OS setting.
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.reload();
+    const okInLight = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-verdict-ok")
+        .trim(),
+    );
+    expect(okInDark).toBe(okInLight);
+    expect(problems).toEqual([]);
+  });
+});

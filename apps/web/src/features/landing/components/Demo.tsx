@@ -250,7 +250,7 @@ export function Demo({ view }: { view: DemoView }) {
                           label={v.statusLabel}
                           className="lp-pop"
                         />
-                        <span className="text-sm font-semibold text-lp-acc">
+                        <span className="text-sm font-semibold text-lp-ink">
                           {t("show_why")}
                         </span>
                       </span>
@@ -284,7 +284,7 @@ export function Demo({ view }: { view: DemoView }) {
                           <p className="text-sm">{t("no_reasons")}</p>
                         )}
                       </div>
-                      <span className="pt-2 text-sm font-semibold text-lp-acc">
+                      <span className="pt-2 text-sm font-semibold text-lp-ink">
                         {t("hide_why")}
                       </span>
                     </div>
