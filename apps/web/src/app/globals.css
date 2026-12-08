@@ -10,6 +10,25 @@
      text-title (18px, derived from the md token), labels text-sm (14px). */
   --text-title: calc(var(--text-md) * 1.125);
   --text-title--line-height: 1.4;
+  /* Public-page headings: Plus Jakarta Sans (Latin), then Noto Sans
+     Devanagari glyph by glyph for hi and mr. */
+  --font-display:
+    var(--font-jakarta), var(--font-deva), var(--font-latin), ui-sans-serif,
+    system-ui, sans-serif;
+  /* "Forest" palette (landing v3): the values live on .forest (forest.css), so
+     these utilities only work inside the public layout. */
+  --color-lp-page: var(--lp-page);
+  --color-lp-ink: var(--lp-ink);
+  --color-lp-muted: var(--lp-muted);
+  --color-lp-acc: var(--lp-acc);
+  --color-lp-on: var(--lp-on);
+  --color-lp-soft: var(--lp-soft);
+  --color-lp-line: var(--lp-line);
+  --color-lp-card: var(--lp-card);
+  --color-lp-deep: var(--lp-deep);
+  --color-lp-deep-ink: var(--lp-deep-ink);
+  --color-lp-deep-muted: var(--lp-deep-muted);
+  --color-lp-hi: var(--lp-hi);
 }
 
 :root {
@@ -17,9 +36,12 @@
 }
 
 /* Dark palette: the same semantic names, pointed at the generated
-   color.dark.* tokens. Grade tiles keep their colours (Nutri-Score). */
+   color.dark.* tokens. Grade tiles keep their colours (Nutri-Score).
+   The landing page (.lp) is a designed light page with its own deep
+   section, so the document (and its example verdict colours) stays light
+   while it is shown. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.lp)) {
     color-scheme: dark;
     --color-brand-primary: var(--color-dark-brand-primary);
     --color-brand-strong: var(--color-dark-brand-strong);
@@ -201,5 +223,139 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+  }
+}
+
+/* "Forest" (landing v3, public layout only): the palette itself lives in
+   src/app/forest.css, imported by the public layout. */
+
+/* Shared shell components (language switcher, disclaimer, links) pick up the
+   palette through the token names they already use. */
+.forest-chrome,
+.lp {
+  --color-brand-primary: var(--lp-acc);
+  --color-brand-strong: var(--lp-ink);
+  --color-brand-on: var(--lp-on);
+  --color-brand-soft: var(--lp-soft);
+  --color-text-primary: var(--lp-ink);
+  --color-text-secondary: var(--lp-muted);
+  --color-surface-default: var(--lp-card);
+  --color-surface-canvas: var(--lp-page);
+  --color-surface-muted: var(--lp-soft);
+  --color-border-default: var(--lp-line);
+}
+
+/* Other public pages follow the system dark mode; their header and footer
+   turn deep green instead of staying light. */
+@media (prefers-color-scheme: dark) {
+  .forest:not(:has(.lp)) .forest-chrome {
+    --lp-page: var(--lp-deep);
+    --lp-card: var(--lp-deep);
+    --lp-soft: color-mix(in srgb, var(--lp-deep-ink) 10%, var(--lp-deep));
+    --lp-line: color-mix(in srgb, var(--lp-deep-ink) 18%, var(--lp-deep));
+    --lp-ink: var(--lp-deep-ink);
+    --lp-muted: var(--lp-deep-muted);
+    --lp-acc: var(--lp-deep-ink);
+    --lp-on: var(--lp-deep);
+  }
+}
+
+/* Public chrome (header, footer, buttons) in the Forest palette. In the
+   components layer so Tailwind utilities (hidden, sm:inline-flex) still win. */
+@layer components {
+  .forest:not(:has(.lp)) .lp-footer {
+    margin-top: 4rem;
+  }
+  .lp-header {
+    background: color-mix(in srgb, var(--lp-page) 84%, transparent);
+    backdrop-filter: blur(14px);
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease,
+      box-shadow 0.3s ease;
+  }
+  /* While the landing page's deep section is on screen. */
+  html[data-lp-deep] .lp-header {
+    --lp-page: var(--lp-deep);
+    --lp-card: var(--lp-deep);
+    --lp-ink: var(--lp-deep-ink);
+    --lp-muted: var(--lp-deep-muted);
+    --lp-line: color-mix(in srgb, var(--lp-deep-ink) 18%, var(--lp-deep));
+    --lp-soft: color-mix(in srgb, var(--lp-deep-ink) 10%, var(--lp-deep));
+    --lp-acc: var(--lp-deep-ink);
+    --lp-on: var(--lp-deep);
+  }
+  html[data-lp-scrolled] .lp-header,
+  .forest:not(:has(.lp)) .lp-header {
+    box-shadow: 0 1px 0 var(--lp-line);
+  }
+  .lp-header .lp-lang > svg {
+    display: none;
+  }
+  /* The wordmark's barcode: five bars, one in the highlight colour. */
+  .lp-mark {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 1.05em;
+  }
+  .lp-mark i {
+    display: block;
+    width: 2px;
+    background: currentColor;
+  }
+  .lp-mark i:nth-child(1) {
+    width: 4px;
+  }
+  .lp-mark i:nth-child(3) {
+    width: 3px;
+  }
+  .lp-mark i:nth-child(4) {
+    width: 4px;
+    background: var(--lp-hi);
+  }
+  .lp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    will-change: transform;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .lp-btn > span {
+    display: inline-block;
+    pointer-events: none;
+  }
+  .lp-btn-primary {
+    background: var(--lp-acc);
+    color: var(--lp-on);
+  }
+  .lp-btn-primary:hover {
+    background: var(--lp-ink);
+  }
+  html[data-lp-deep] .lp-header .lp-btn-primary:hover {
+    background: var(--lp-hi);
+    color: var(--lp-deep);
+  }
+  .lp-btn-ghost {
+    color: var(--lp-ink);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .lp-btn-ghost:hover {
+    background: var(--lp-soft);
+  }
+  .lp-btn-xl {
+    min-height: 4rem;
+    padding: 0 2.5rem;
+    font-size: 1.125rem;
   }
 }

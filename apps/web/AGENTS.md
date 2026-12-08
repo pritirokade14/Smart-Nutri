@@ -55,6 +55,7 @@ apps/web/
 - **Server Components by default.** Add `"use client"` only for interactivity (camera, recorder, forms, React Query). Keep client bundles small.
 - **Route groups:**
   - `(public)` pages must never show member names, conditions, verdicts or logs. Generic product info and the Nutri-Score are fine.
+  - **Exception (landing page examples):** a `(public)` page may show example verdicts only if they are rendered as-is from the API response fixtures in `packages/test-fixtures/responses` (never hand-typed or computed). They must be clearly labelled as examples, use example people only (no real member data), and must not show fixture names or IDs. The same verdict UI rules apply: the exact engine status, `unknown` never green, and "Information, not medical advice".
   - `(app)` pages require a session; middleware redirects to sign-in.
 - **Route segments are opaque.** Dynamic segments may hold only UUIDs or barcodes, never names, conditions or slugs: URL paths are sent to analytics.
 - **Never compute a verdict in the browser or on the web server.** Render exactly what the API returns.

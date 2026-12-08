@@ -148,8 +148,9 @@ describe("verdict tone CSS (globals.css)", () => {
       /var\(--color-(dark-)?verdict-(soft-)?ok\)/.test(r.body),
     );
     for (const r of usesOk) {
+      // The landing page (.lp) keeps the light verdict tokens in dark mode.
       const darkSwap =
-        r.selector === ":root" &&
+        (r.selector === ":root" || r.selector === ":root:not(:has(.lp))") &&
         /--color-verdict-ok:\s*var\(--color-dark-verdict-ok\)/.test(r.body);
       // [data-band="ok"] is the API's "within limit" band (meal summaries).
       expect(
